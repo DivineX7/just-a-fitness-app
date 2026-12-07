@@ -110,7 +110,14 @@ class _TrainingPageState extends State<TrainingPage> {
       final session =
           active ?? await widget.workoutStore.start(day: day, planId: plan?.id);
       if (!mounted) return;
-      setState(() => _active = session);
+      _workoutLoadRevision++;
+      setState(() {
+        _active = session;
+        _history = _history.where((item) => item.id != session.id).toList();
+        _historyEntries = _historyEntries
+            .where((entry) => entry.session.id != session.id)
+            .toList();
+      });
       await Navigator.of(context).push<void>(
         MaterialPageRoute(
           builder: (_) => ActiveWorkoutPage(
@@ -136,16 +143,17 @@ class _TrainingPageState extends State<TrainingPage> {
     }
   }
 
-  void _openHistory() {
-    Navigator.of(context).push<void>(
+  Future<void> _openHistory() async {
+    final resumed = await Navigator.of(context).push<WorkoutSession>(
       MaterialPageRoute(
         builder: (_) => WorkoutHistoryPage(
           store: widget.workoutStore,
           deviceStore: widget.deviceStore,
-          onCorrected: _loadWorkout,
+          onChanged: _loadWorkout,
         ),
       ),
     );
+    if (mounted && resumed != null) await _openWorkout(active: resumed);
   }
 
   Future<void> _createPlan() async {
@@ -293,9 +301,7 @@ class _TrainingPageState extends State<TrainingPage> {
       1,
       3,
     );
-    final showMore =
-        _historyEntries.length > limit ||
-        _historyEntries.any((entry) => entry.workoutsCount > 1);
+    final showMore = _historyEntries.length > limit;
 
     return SliverList.list(
       children: [
@@ -329,8 +335,10 @@ class _TrainingPageState extends State<TrainingPage> {
         for (final entry in _historyEntries.take(limit))
           WorkoutHistoryTile(
             entry: entry,
+            history: _history,
             store: widget.workoutStore,
-            onCorrected: _loadWorkout,
+            onChanged: _loadWorkout,
+            onResumed: (session) => _openWorkout(active: session),
           ),
       ],
     );

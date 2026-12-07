@@ -14,12 +14,22 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final device = find.text('Beinpresse links');
-    await tester.tap(device);
+    final training = find.text('Beine');
+    expect(training, findsOneWidget);
+    expect(find.textContaining('2 Übungen · 2 Sätze'), findsOneWidget);
+    await tester.tap(training);
     await tester.pumpAndSettle();
+    expect(find.text('Beinpresse links'), findsOneWidget);
+    expect(find.text('Beinbeuger'), findsOneWidget);
     expect(find.text('8 Wdh. · 30 kg'), findsOneWidget);
 
-    await tester.tap(find.text('Korrigieren'));
+    final firstExercise = find.ancestor(
+      of: find.text('Beinpresse links'),
+      matching: find.byType(Card),
+    );
+    await tester.tap(
+      find.descendant(of: firstExercise, matching: find.text('Korrigieren')),
+    );
     await tester.pumpAndSettle();
     await tester.enterText(
       find.widgetWithText(TextFormField, 'Wiederholungen'),
@@ -32,15 +42,78 @@ void main() {
 
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    await tester.tap(device);
+    await tester.tap(training);
     await tester.pumpAndSettle();
 
     expect(find.text('11 Wdh. · 30 kg'), findsOneWidget);
     expect(find.text('8 Wdh. · 30 kg'), findsNothing);
   });
+
+  testWidgets(
+    'saves an edited completion time and refreshes the session card',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 640);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      final store = _MemoryWorkoutStore();
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(2)),
+            child: child!,
+          ),
+          home: WorkoutHistoryPage(store: store),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Beine'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Trainingsoptionen'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Abschlusszeit bearbeiten'));
+      await tester.pumpAndSettle();
+      final hour = find.widgetWithText(TextField, 'Stunde');
+      final minute = find.widgetWithText(TextField, 'Minute');
+      await tester.ensureVisible(hour);
+      await tester.enterText(hour, '13');
+      await tester.ensureVisible(minute);
+      await tester.enterText(minute, '45');
+      final save = find.text('Speichern');
+      await tester.ensureVisible(save);
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+
+      expect(store.completedAt, DateTime(2020, 12, 5, 13, 45).toUtc());
+      expect(find.textContaining('13:45 Uhr'), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('13:45 Uhr'), findsOneWidget);
+    },
+  );
+
+  testWidgets('shows the session when searching for one of its exercises', (
+    tester,
+  ) async {
+    final store = _MemoryWorkoutStore();
+    await tester.pumpWidget(
+      MaterialApp(home: WorkoutHistoryPage(store: store)),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Beinbeuger');
+    await tester.pumpAndSettle();
+    expect(find.text('Beine'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'Rudern');
+    await tester.pumpAndSettle();
+    expect(find.text('Beine'), findsNothing);
+  });
 }
 
 class _MemoryWorkoutStore extends WorkoutStore {
+  DateTime completedAt = DateTime(2020, 12, 5, 11).toUtc();
   WorkoutSet set = const WorkoutSet(
     id: 'set-1',
     reps: 8,
@@ -50,8 +123,8 @@ class _MemoryWorkoutStore extends WorkoutStore {
 
   WorkoutSession get _session => WorkoutSession(
     id: 'workout-1',
-    startedAt: DateTime.utc(2026, 12, 5, 10),
-    completedAt: DateTime.utc(2026, 12, 5, 11),
+    startedAt: DateTime(2020, 12, 5, 10).toUtc(),
+    completedAt: completedAt,
     name: 'Beine',
     exercises: [
       WorkoutExercise(
@@ -63,11 +136,26 @@ class _MemoryWorkoutStore extends WorkoutStore {
         ),
         sets: [set],
       ),
+      const WorkoutExercise(
+        id: 'exercise-2',
+        source: PlanExerciseSource(name: 'Beinbeuger', exerciseId: 'leg-curl'),
+        sets: [WorkoutSet(id: 'set-2', reps: 10, completed: true)],
+      ),
     ],
   );
 
   @override
   Future<WorkoutData> load() async => WorkoutData(history: [_session]);
+
+  @override
+  Future<WorkoutSession> updateCompletionTime(
+    String sessionId,
+    DateTime completedAt,
+  ) async {
+    expect(sessionId, 'workout-1');
+    this.completedAt = completedAt;
+    return _session;
+  }
 
   @override
   Future<WorkoutSession> saveSet(

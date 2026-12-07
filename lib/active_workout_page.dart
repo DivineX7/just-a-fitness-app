@@ -93,10 +93,12 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
   );
 
   Future<void> _addSet(WorkoutExercise exercise) async {
-    final last = exercise.sets.last;
-    final row = _setKeys[(exercise.id, last.id)]?.currentState;
+    final last = exercise.sets.lastOrNull;
+    final row = last == null
+        ? null
+        : _setKeys[(exercise.id, last.id)]?.currentState;
     WorkoutSetValues? draft;
-    if (!last.completed && row != null) {
+    if (last != null && !last.completed && row != null) {
       draft = row._readDraftForCopy();
       if (draft == null) {
         _revealSet(exercise.id, last.id);
@@ -104,6 +106,7 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
       }
     }
     final useDraft =
+        last != null &&
         draft != null &&
         draft !=
             (
@@ -221,6 +224,67 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
     if (!mounted || values == null) return null;
     return _writeSet(exercise, set, values);
   });
+
+  Future<void> _removeSet(
+    WorkoutExercise exercise,
+    WorkoutSet set,
+    int number,
+  ) => _change(() async {
+    if (set.completed) {
+      final confirmed = await _confirmRemoval(
+        title: 'Satz löschen?',
+        message:
+            'Satz $number von „${exercise.source.name}“ wird aus diesem Training gelöscht.',
+        action: 'Satz löschen',
+      );
+      if (!mounted || !confirmed) return null;
+    }
+    return widget.store.removeSet(_session.id, exercise.id, set.id);
+  }, failure: 'Der Satz konnte nicht gelöscht werden.');
+
+  Future<void> _removeExercise(WorkoutExercise exercise) => _change(() async {
+    final confirmed = await _confirmRemoval(
+      title: 'Übung entfernen?',
+      message:
+          '„${exercise.source.name}“ und alle zugehörigen Sätze werden aus diesem Training entfernt.',
+      action: 'Übung entfernen',
+    );
+    if (!mounted || !confirmed) return null;
+    return widget.store.removeExercise(_session.id, exercise.id);
+  }, failure: 'Die Übung konnte nicht entfernt werden.');
+
+  Future<bool> _confirmRemoval({
+    required String title,
+    required String message,
+    required String action,
+  }) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        final colors = Theme.of(context).colorScheme;
+        return AlertDialog(
+          title: Text(title),
+          content: Text(message),
+          scrollable: true,
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Abbrechen'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              style: FilledButton.styleFrom(
+                backgroundColor: colors.error,
+                foregroundColor: colors.onError,
+              ),
+              child: Text(action),
+            ),
+          ],
+        );
+      },
+    );
+    return confirmed == true;
+  }
 
   Future<void> _configureRest() => _change(() async {
     const choices = [0, 30, 60, 90, 120, 180];
@@ -412,26 +476,43 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 12, 4),
-            child: Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 8,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  source.name,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                if (nextSet >= 0)
-                  TextButton.icon(
-                    style: TextButton.styleFrom(
-                      minimumSize: const Size(48, 48),
-                    ),
-                    onPressed: _busy
-                        ? null
-                        : () => _pickExercise(replacement: exercise),
-                    icon: const Icon(Icons.swap_horiz_rounded),
-                    label: const Text('Gerät tauschen'),
+                Expanded(
+                  child: Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 8,
+                    children: [
+                      Text(
+                        source.name,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      if (nextSet >= 0)
+                        TextButton.icon(
+                          style: TextButton.styleFrom(
+                            minimumSize: const Size(48, 48),
+                          ),
+                          onPressed: _busy
+                              ? null
+                              : () => _pickExercise(replacement: exercise),
+                          icon: const Icon(Icons.swap_horiz_rounded),
+                          label: const Text('Gerät tauschen'),
+                        ),
+                    ],
                   ),
+                ),
+                PopupMenuButton<bool>(
+                  enabled: !_busy,
+                  tooltip: 'Übungsoptionen',
+                  onSelected: (_) => _removeExercise(exercise),
+                  itemBuilder: (context) => const [
+                    PopupMenuItem(
+                      value: true,
+                      child: Text('Übung aus Training entfernen'),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
@@ -460,6 +541,9 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
                       () => _copyCurrentSet(exercise, set, draft),
                       failure: 'Der Satz konnte nicht kopiert werden.',
                     ),
+              onRemove: _busy
+                  ? null
+                  : () => _removeSet(exercise, set, index + 1),
             ),
           ],
           Padding(
@@ -511,6 +595,7 @@ class _WorkoutSetRow extends StatefulWidget {
     required this.onSave,
     required this.onCorrect,
     required this.onCopy,
+    required this.onRemove,
   });
 
   final WorkoutSet set;
@@ -521,6 +606,7 @@ class _WorkoutSetRow extends StatefulWidget {
   final ValueChanged<WorkoutSetValues>? onSave;
   final VoidCallback? onCorrect;
   final ValueChanged<WorkoutSetValues?>? onCopy;
+  final VoidCallback? onRemove;
 
   @override
   State<_WorkoutSetRow> createState() => _WorkoutSetRowState();
@@ -600,6 +686,11 @@ class _WorkoutSetRowState extends State<_WorkoutSetRow>
       onPressed: widget.onCopy == null ? null : _copy,
       icon: const Icon(Icons.content_copy_rounded),
     );
+    final remove = IconButton(
+      tooltip: '$label löschen',
+      onPressed: widget.onRemove,
+      icon: const Icon(Icons.delete_outline_rounded),
+    );
     if (set.completed) {
       final values = formatWorkoutSet(
         set,
@@ -637,6 +728,7 @@ class _WorkoutSetRowState extends State<_WorkoutSetRow>
                   onPressed: widget.onCorrect,
                   child: const Text('Korrigieren'),
                 ),
+                remove,
               ],
             ),
           ],
@@ -668,6 +760,7 @@ class _WorkoutSetRowState extends State<_WorkoutSetRow>
               children: [
                 Expanded(child: Text(label, style: theme.textTheme.titleSmall)),
                 copy,
+                remove,
               ],
             ),
             if (previous.isNotEmpty)

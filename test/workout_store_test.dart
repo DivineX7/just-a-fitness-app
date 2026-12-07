@@ -498,6 +498,231 @@ void main() {
     expect(archivedOriginal.weightKg, 0);
     expect(archivedOriginal.completed, isTrue);
   });
+
+  test(
+    'removes sets from the active exercise and can add to it after reloading',
+    () async {
+      final day = _day('push', _firstPress);
+      await _recordWorkout(store(), day, reps: 12, weight: 40);
+      final archived = (await store().load()).history.single;
+      final archivedExercise = archived.exercises.single;
+      final archivedSet = archivedExercise.sets.single;
+      now = now.add(const Duration(days: 1));
+
+      final session = await store().start(day: day);
+      final exercise = session.exercises.single;
+      final first = exercise.sets.first;
+      final second = exercise.sets.last;
+      await store().setRestSeconds(session.id, 60);
+      final saved = await store().saveSet(
+        session.id,
+        exercise.id,
+        first.id,
+        reps: 8,
+        weightKg: 35,
+      );
+
+      await expectLater(
+        store().removeSet(archived.id, archivedExercise.id, archivedSet.id),
+        throwsStateError,
+      );
+      final withoutOpenSet = await store().removeSet(
+        session.id,
+        exercise.id,
+        second.id,
+      );
+      expect(withoutOpenSet.exercises.single.sets.single.id, first.id);
+      expect(withoutOpenSet.restEndsAt, saved.restEndsAt);
+      expect(withoutOpenSet.restEndsAt, isNotNull);
+
+      await store().removeSet(session.id, exercise.id, first.id);
+      final reloaded = await store().load();
+      expect(reloaded.history.single.toJson(), archived.toJson());
+      final empty = reloaded.active!;
+      expect(empty.id, session.id);
+      expect(empty.exercises.single.id, exercise.id);
+      expect(empty.exercises.single.sets, isEmpty);
+      expect(empty.restEndsAt, isNull);
+      expect(empty.restSeconds, 60);
+      await expectLater(store().finish(session.id), throwsStateError);
+
+      final restored = await store().addSet(session.id, exercise.id);
+      expect(restored.exercises.single.id, exercise.id);
+      final replacement = restored.exercises.single.sets.single;
+      expect(replacement.id, isNot(first.id));
+      expect(replacement.completed, isFalse);
+      expect((replacement.reps, replacement.weightKg), (12, 40.0));
+      expect(
+        (replacement.previousReps, replacement.previousWeightKg),
+        (12, 40.0),
+      );
+    },
+  );
+
+  test('removes exact exercise instances and retains the plan', () async {
+    final day = _day('push', _firstPress);
+    final plan = TrainingPlan(id: 'plan', name: 'Beintraining', days: [day]);
+    final planStore = TrainingPlanStore(
+      directoryProvider: () async => directory,
+    );
+    await planStore.save(plan);
+    var session = await store().start(day: day, planId: plan.id);
+    session = await store().addExercise(session.id, _firstPress);
+    final planned = session.exercises.first;
+    final extra = session.exercises.last;
+
+    await store().setRestSeconds(session.id, 90);
+    await store().saveSet(
+      session.id,
+      planned.id,
+      planned.sets.first.id,
+      reps: 8,
+      weightKg: 30,
+    );
+    final saved = await store().saveSet(
+      session.id,
+      extra.id,
+      extra.sets.single.id,
+      reps: 6,
+      weightKg: 40,
+    );
+    await expectLater(
+      store().removeSet(session.id, extra.id, planned.sets.first.id),
+      throwsStateError,
+    );
+
+    final retained = await store().removeExercise(session.id, planned.id);
+    expect(retained.exercises.single.id, extra.id);
+    expect(retained.exercises.single.sets.single.weightKg, 40);
+    expect(retained.restEndsAt, saved.restEndsAt);
+    await expectLater(
+      store().removeExercise(session.id, planned.id),
+      throwsStateError,
+    );
+    await store().removeExercise(session.id, extra.id);
+
+    final empty = (await store().load()).active!;
+    expect(empty.id, session.id);
+    expect(empty.planId, plan.id);
+    expect(empty.exercises, isEmpty);
+    expect(empty.restEndsAt, isNull);
+    expect(empty.restSeconds, 90);
+    expect((await planStore.load()).single.toJson(), plan.toJson());
+
+    final resumed = await store().addExercise(session.id, _secondPress);
+    expect(resumed.exercises.single.source.deviceId, _secondPress.deviceId);
+    expect(resumed.exercises.single.sets.single.completed, isFalse);
+  });
+
+  test('changes the completion time and persists the new order', () async {
+    await _recordWorkout(store(), _day('push', _firstPress), reps: 8);
+    final first = (await store().load()).history.single;
+    now = now.add(const Duration(hours: 1));
+    await _recordWorkout(store(), _day('push', _firstPress), reps: 9);
+    final second = (await store().load()).history.first;
+    final correctedTime = now.add(const Duration(minutes: 10));
+
+    final updated = await store().updateCompletionTime(
+      first.id,
+      correctedTime.toLocal(),
+    );
+    expect(updated.completedAt, correctedTime);
+    expect(updated.completedAt!.isUtc, isTrue);
+    expect(updated.startedAt, first.startedAt);
+    expect(updated.toJson()['exercises'], first.toJson()['exercises']);
+    await expectLater(
+      store().updateCompletionTime(
+        first.id,
+        first.startedAt.subtract(const Duration(seconds: 1)),
+      ),
+      throwsArgumentError,
+    );
+
+    final reloaded = await store().load();
+    expect(reloaded.history.map((workout) => workout.id), [
+      first.id,
+      second.id,
+    ]);
+    expect(reloaded.history.first.completedAt, correctedTime);
+  });
+
+  test('deletes only the selected completed training', () async {
+    await _recordWorkout(store(), _day('push', _firstPress), reps: 8);
+    final first = (await store().load()).history.single;
+    now = now.add(const Duration(days: 1));
+    await _recordWorkout(store(), _day('push', _firstPress), reps: 9);
+    final second = (await store().load()).history.first;
+    final active = await store().start();
+
+    await store().deleteCompletedWorkout(first.id);
+    await expectLater(
+      store().deleteCompletedWorkout(active.id),
+      throwsStateError,
+    );
+    await expectLater(
+      store().deleteCompletedWorkout(first.id),
+      throwsStateError,
+    );
+
+    final reloaded = await store().load();
+    expect(reloaded.active!.toJson(), active.toJson());
+    expect(reloaded.history.single.toJson(), second.toJson());
+  });
+
+  test('moves a completed training to active and finishes it once', () async {
+    final session = await store().start(
+      day: _day('push', _firstPress),
+      planId: 'plan',
+    );
+    final exercise = session.exercises.single;
+    final originalSet = exercise.sets.first;
+    await store().setRestSeconds(session.id, 90);
+    await store().saveSet(
+      session.id,
+      exercise.id,
+      originalSet.id,
+      reps: 8,
+      weightKg: 32.5,
+    );
+    now = now.add(const Duration(minutes: 30));
+    final finished = await store().finish(session.id);
+    final active = await store().start();
+
+    await expectLater(store().reopenWorkout(finished.id), throwsStateError);
+    final unchanged = await store().load();
+    expect(unchanged.active!.id, active.id);
+    expect(unchanged.history.single.toJson(), finished.toJson());
+    await store().discard(active.id);
+
+    final reopened = await store().reopenWorkout(finished.id);
+    expect(reopened.id, finished.id);
+    expect(reopened.name, finished.name);
+    expect(reopened.planId, 'plan');
+    expect(reopened.dayId, 'push');
+    expect(reopened.startedAt, finished.startedAt);
+    expect(reopened.completedAt, isNull);
+    expect(reopened.restEndsAt, isNull);
+    expect(reopened.restSeconds, 90);
+    expect(reopened.exercises.single.id, exercise.id);
+    expect(reopened.toJson()['exercises'], finished.toJson()['exercises']);
+    final reloaded = await store().load();
+    expect(reloaded.active!.toJson(), reopened.toJson());
+    expect(reloaded.history, isEmpty);
+
+    final extended = await store().addSet(reopened.id, exercise.id);
+    final newSet = extended.exercises.single.sets.last;
+    await store().saveSet(reopened.id, exercise.id, newSet.id, reps: 7);
+    now = now.add(const Duration(minutes: 30));
+    await store().finish(reopened.id);
+    final history = await store().load();
+    expect(history.active, isNull);
+    expect(history.history.single.id, finished.id);
+    expect(history.history.single.completedAt, now);
+    expect(
+      history.history.single.exercises.single.sets.map((set) => set.reps),
+      [8, 7],
+    );
+  });
 }
 
 const _firstPress = PlanExerciseSource(

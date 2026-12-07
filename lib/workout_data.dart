@@ -185,6 +185,7 @@ class WorkoutSession {
     DateTime? completedAt,
     int? restSeconds,
     DateTime? restEndsAt,
+    bool clearCompletion = false,
     bool clearRest = false,
   }) => WorkoutSession(
     id: id,
@@ -192,7 +193,7 @@ class WorkoutSession {
     planId: planId,
     dayId: dayId,
     startedAt: startedAt,
-    completedAt: completedAt ?? this.completedAt,
+    completedAt: clearCompletion ? null : completedAt ?? this.completedAt,
     exercises: exercises == null
         ? this.exercises
         : List.unmodifiable(exercises),
@@ -285,14 +286,44 @@ class WorkoutStore {
   Future<WorkoutSession> addSet(String sessionId, String exerciseId) =>
       _updateActive(
         sessionId,
-        (_, session) => session._updated(
+        (data, session) => session._updated(
           exercises: _replaceExercise(
             session,
             exerciseId,
-            (exercise) => [exercise._withCopiedSet(exercise.sets.last)],
+            (exercise) => [
+              exercise.sets.isEmpty
+                  ? _newExercise(
+                      data.history,
+                      session.dayId,
+                      exercise.source,
+                      id: exercise.id,
+                    )
+                  : exercise._withCopiedSet(exercise.sets.last),
+            ],
           ),
         ),
       );
+
+  Future<WorkoutSession> removeSet(
+    String sessionId,
+    String exerciseId,
+    String setId,
+  ) => _updateActive(sessionId, (_, session) {
+    final exercises = _replaceExercise(session, exerciseId, (exercise) {
+      final sets = [...exercise.sets];
+      final index = sets.indexWhere((set) => set.id == setId);
+      if (index < 0) throw StateError('Der Satz wurde nicht gefunden.');
+      sets.removeAt(index);
+      return [exercise._withSets(sets)];
+    });
+    return _afterRemoval(session, exercises);
+  });
+
+  Future<WorkoutSession> removeExercise(String sessionId, String exerciseId) =>
+      _updateActive(sessionId, (_, session) {
+        final exercises = _replaceExercise(session, exerciseId, (_) => []);
+        return _afterRemoval(session, exercises);
+      });
 
   Future<WorkoutSession> copyCurrentSet(
     String sessionId,
@@ -561,9 +592,58 @@ class WorkoutStore {
     );
     return (
       data: WorkoutData(
-        history: List.unmodifiable([finished, ...data.history]),
+        history: _newestCompletedFirst([finished, ...data.history]),
       ),
       value: finished,
+    );
+  });
+
+  Future<WorkoutSession> updateCompletionTime(
+    String sessionId,
+    DateTime completedAt,
+  ) => _change((data) {
+    final index = _completedWorkoutIndex(data, sessionId);
+    final workout = data.history[index];
+    if (completedAt.isBefore(workout.startedAt)) {
+      throw ArgumentError('Das Trainingsende liegt vor dem Trainingsbeginn.');
+    }
+
+    final updated = workout._updated(completedAt: completedAt.toUtc());
+    final history = [...data.history]..[index] = updated;
+    return (
+      data: WorkoutData(
+        active: data.active,
+        history: _newestCompletedFirst(history),
+      ),
+      value: updated,
+    );
+  });
+
+  Future<void> deleteCompletedWorkout(String sessionId) =>
+      _change<void>((data) {
+        final history = [...data.history]
+          ..removeAt(_completedWorkoutIndex(data, sessionId));
+        return (
+          data: WorkoutData(
+            active: data.active,
+            history: List.unmodifiable(history),
+          ),
+          value: null,
+        );
+      });
+
+  Future<WorkoutSession> reopenWorkout(String sessionId) => _change((data) {
+    if (data.active != null) {
+      throw StateError('Es läuft bereits ein Training.');
+    }
+
+    final history = [...data.history];
+    final reopened = history
+        .removeAt(_completedWorkoutIndex(data, sessionId))
+        ._updated(clearCompletion: true, clearRest: true);
+    return (
+      data: WorkoutData(active: reopened, history: List.unmodifiable(history)),
+      value: reopened,
     );
   });
 
@@ -634,6 +714,25 @@ WorkoutSession _requireActive(WorkoutData data, String sessionId) {
   return active;
 }
 
+int _completedWorkoutIndex(WorkoutData data, String sessionId) {
+  final index = data.history.indexWhere((workout) => workout.id == sessionId);
+  if (index < 0) {
+    throw StateError('Das abgeschlossene Training wurde nicht gefunden.');
+  }
+  return index;
+}
+
+List<WorkoutSession> _newestCompletedFirst(List<WorkoutSession> history) {
+  final ordered = history.indexed.toList()
+    ..sort((first, second) {
+      final byCompletion = second.$2.completedAt!.compareTo(
+        first.$2.completedAt!,
+      );
+      return byCompletion != 0 ? byCompletion : first.$1.compareTo(second.$1);
+    });
+  return List.unmodifiable(ordered.map((entry) => entry.$2));
+}
+
 List<WorkoutExercise> _replaceExercise(
   WorkoutSession session,
   String exerciseId,
@@ -646,6 +745,22 @@ List<WorkoutExercise> _replaceExercise(
     ...replace(session.exercises[index]),
     ...session.exercises.skip(index + 1),
   ];
+}
+
+WorkoutSession _afterRemoval(
+  WorkoutSession session,
+  List<WorkoutExercise> exercises,
+) {
+  bool hasSavedSets(WorkoutExercise exercise) =>
+      exercise.sets.any((set) => set.completed);
+
+  return session._updated(
+    exercises: exercises,
+    clearRest:
+        session.restEndsAt != null &&
+        session.exercises.any(hasSavedSets) &&
+        !exercises.any(hasSavedSets),
+  );
 }
 
 WorkoutExercise _plannedWorkoutExercise(
@@ -671,6 +786,7 @@ WorkoutExercise _newExercise(
   List<WorkoutSession> history,
   String? dayId,
   PlanExerciseSource source, {
+  String? id,
   int count = 1,
   int? reps,
   double? weightKg,
@@ -682,7 +798,7 @@ WorkoutExercise _newExercise(
   final previous = _previousSets(history, dayId, checkedSource);
   final tracking = checkedSource.tracking;
   return WorkoutExercise(
-    id: newTrainingPlanId(),
+    id: id ?? newTrainingPlanId(),
     source: checkedSource,
     sets: List.unmodifiable([
       for (var index = 0; index < count; index++)
