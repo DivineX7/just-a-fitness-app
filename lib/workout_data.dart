@@ -1,0 +1,812 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'exercise_tracking.dart';
+import 'local_fitness_storage.dart';
+import 'training_plan_data.dart';
+
+class WorkoutSet {
+  const WorkoutSet({
+    required this.id,
+    this.reps,
+    this.weightKg,
+    this.durationSeconds,
+    this.distanceKm,
+    this.completed = false,
+    this.previousReps,
+    this.previousWeightKg,
+    this.previousDurationSeconds,
+    this.previousDistanceKm,
+  });
+
+  final String id;
+  final int? reps;
+  final double? weightKg;
+  final int? durationSeconds;
+  final double? distanceKm;
+  final bool completed;
+  final int? previousReps;
+  final double? previousWeightKg;
+  final int? previousDurationSeconds;
+  final double? previousDistanceKm;
+
+  factory WorkoutSet._fromJson(Object? value, PlanExerciseSource source) {
+    final json = _record(value);
+    final completed = json['completed'];
+    if (completed is! bool) throw _invalidWorkout;
+
+    final set = WorkoutSet(
+      id: _text(json['id']),
+      reps: _optionalPositiveInteger(json['reps']),
+      weightKg: _weight(json['weightKg']),
+      durationSeconds: _optionalPositiveInteger(json['durationSeconds']),
+      distanceKm: _distance(json['distanceKm']),
+      completed: completed,
+      previousReps: _optionalPositiveInteger(json['previousReps']),
+      previousWeightKg: _weight(json['previousWeightKg']),
+      previousDurationSeconds: _optionalPositiveInteger(
+        json['previousDurationSeconds'],
+      ),
+      previousDistanceKm: _distance(json['previousDistanceKm']),
+    );
+    source.validateMeasurements(
+      reps: set.reps,
+      weightKg: set.weightKg,
+      durationSeconds: set.durationSeconds,
+      distanceKm: set.distanceKm,
+      allowMissingTimedMetrics: !completed,
+    );
+    final tracking = source.tracking;
+    if ((!tracking.usesReps && set.previousReps != null) ||
+        (!tracking.usesWeight && set.previousWeightKg != null) ||
+        (!tracking.usesDuration && set.previousDurationSeconds != null) ||
+        (!tracking.usesDistance && set.previousDistanceKm != null)) {
+      throw _invalidWorkout;
+    }
+    return set;
+  }
+
+  Map<String, Object?> _toJson() => {
+    'id': id,
+    'reps': reps,
+    'weightKg': weightKg,
+    'completed': completed,
+    'previousReps': previousReps,
+    'previousWeightKg': previousWeightKg,
+    if (durationSeconds != null) 'durationSeconds': durationSeconds,
+    if (distanceKm != null) 'distanceKm': distanceKm,
+    if (previousDurationSeconds != null)
+      'previousDurationSeconds': previousDurationSeconds,
+    if (previousDistanceKm != null) 'previousDistanceKm': previousDistanceKm,
+  };
+}
+
+class WorkoutExercise {
+  const WorkoutExercise({
+    required this.id,
+    required this.source,
+    required this.sets,
+  });
+
+  final String id;
+  final PlanExerciseSource source;
+  final List<WorkoutSet> sets;
+
+  factory WorkoutExercise._fromJson(Object? value) {
+    final json = _record(value);
+    final source = PlanExerciseSource.fromJson(json['source']);
+    return WorkoutExercise(
+      id: _text(json['id']),
+      source: source,
+      sets: _readList(
+        json['sets'],
+        (value) => WorkoutSet._fromJson(value, source),
+      ),
+    );
+  }
+
+  Map<String, Object?> _toJson() => {
+    'id': id,
+    'source': source.toJson(),
+    'sets': sets.map((set) => set._toJson()).toList(),
+  };
+
+  WorkoutExercise _withSets(Iterable<WorkoutSet> updated) =>
+      WorkoutExercise(id: id, source: source, sets: List.unmodifiable(updated));
+
+  WorkoutExercise _withCopiedSet(WorkoutSet original) => _withSets([
+    ...sets,
+    WorkoutSet(
+      id: newTrainingPlanId(),
+      reps: original.reps,
+      weightKg: original.weightKg,
+      durationSeconds: original.durationSeconds,
+      distanceKm: original.distanceKm,
+    ),
+  ]);
+}
+
+class WorkoutSession {
+  const WorkoutSession({
+    required this.id,
+    required this.name,
+    this.planId,
+    this.dayId,
+    required this.startedAt,
+    this.completedAt,
+    this.exercises = const [],
+    this.restSeconds = 0,
+    this.restEndsAt,
+  });
+
+  final String id;
+  final String name;
+  final String? planId;
+  final String? dayId;
+  final DateTime startedAt;
+  final DateTime? completedAt;
+  final List<WorkoutExercise> exercises;
+  final int restSeconds;
+  final DateTime? restEndsAt;
+
+  factory WorkoutSession.fromJson(Object? value) {
+    final json = _record(value);
+    final restSeconds = json['restSeconds'];
+    if (restSeconds is! int || restSeconds < 0) throw _invalidWorkout;
+
+    return WorkoutSession(
+      id: _text(json['id']),
+      name: _text(json['name']),
+      planId: _optionalText(json['planId']),
+      dayId: _optionalText(json['dayId']),
+      startedAt: _dateTime(json['startedAt']),
+      completedAt: _optionalDateTime(json['completedAt']),
+      exercises: _readList(json['exercises'], WorkoutExercise._fromJson),
+      restSeconds: restSeconds,
+      restEndsAt: _optionalDateTime(json['restEndsAt']),
+    );
+  }
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'name': name,
+    'planId': planId,
+    'dayId': dayId,
+    'startedAt': startedAt.toIso8601String(),
+    'completedAt': completedAt?.toIso8601String(),
+    'exercises': exercises.map((exercise) => exercise._toJson()).toList(),
+    'restSeconds': restSeconds,
+    'restEndsAt': restEndsAt?.toIso8601String(),
+  };
+
+  WorkoutSession _updated({
+    Iterable<WorkoutExercise>? exercises,
+    DateTime? completedAt,
+    int? restSeconds,
+    DateTime? restEndsAt,
+    bool clearRest = false,
+  }) => WorkoutSession(
+    id: id,
+    name: name,
+    planId: planId,
+    dayId: dayId,
+    startedAt: startedAt,
+    completedAt: completedAt ?? this.completedAt,
+    exercises: exercises == null
+        ? this.exercises
+        : List.unmodifiable(exercises),
+    restSeconds: restSeconds ?? this.restSeconds,
+    restEndsAt: clearRest ? null : restEndsAt ?? this.restEndsAt,
+  );
+}
+
+class WorkoutData {
+  const WorkoutData({this.active, this.history = const []});
+
+  final WorkoutSession? active;
+  final List<WorkoutSession> history;
+}
+
+bool sameWorkoutSource(PlanExerciseSource first, PlanExerciseSource second) =>
+    first.exerciseId == second.exerciseId && first.deviceId == second.deviceId;
+
+bool _sameMeasurementSource(
+  PlanExerciseSource first,
+  PlanExerciseSource second,
+) =>
+    sameWorkoutSource(first, second) &&
+    first.tracking == second.tracking &&
+    first.loadMode == second.loadMode;
+
+List<WorkoutSet> completedSetsForSource(
+  WorkoutSession session,
+  PlanExerciseSource source,
+) => [
+  for (final exercise in session.exercises)
+    if (_sameMeasurementSource(exercise.source, source))
+      ...exercise.sets.where((set) => set.completed),
+];
+
+class WorkoutStore {
+  WorkoutStore({
+    Future<Directory> Function()? directoryProvider,
+    DateTime Function()? clock,
+  }) : _storage = LocalFitnessStorage(directoryProvider: directoryProvider),
+       _clock = clock ?? DateTime.now;
+
+  static const _version = 1;
+
+  final LocalFitnessStorage _storage;
+  final DateTime Function() _clock;
+
+  DateTime get _now => _clock().toUtc();
+
+  Future<WorkoutData> load() => _storage.run(readSnapshot);
+
+  Future<WorkoutSession> start({TrainingDay? day, String? planId}) {
+    return _change((data) {
+      if (data.active != null) {
+        throw StateError('Es läuft bereits ein Training.');
+      }
+
+      final dayId = _optionalText(day?.id);
+      final session = WorkoutSession(
+        id: newTrainingPlanId(),
+        name: day == null ? 'Freies Training' : _text(day.name),
+        planId: day == null ? null : _optionalText(planId),
+        dayId: dayId,
+        startedAt: _now,
+        exercises: List.unmodifiable([
+          for (final planned in day?.exercises ?? const <PlannedExercise>[])
+            _plannedWorkoutExercise(data.history, dayId, planned),
+        ]),
+      );
+      return (
+        data: WorkoutData(active: session, history: data.history),
+        value: session,
+      );
+    });
+  }
+
+  Future<WorkoutSession> addExercise(
+    String sessionId,
+    PlanExerciseSource source,
+  ) => _updateActive(
+    sessionId,
+    (data, session) => session._updated(
+      exercises: [
+        ...session.exercises,
+        _newExercise(data.history, session.dayId, source),
+      ],
+    ),
+  );
+
+  Future<WorkoutSession> addSet(String sessionId, String exerciseId) =>
+      _updateActive(
+        sessionId,
+        (_, session) => session._updated(
+          exercises: _replaceExercise(
+            session,
+            exerciseId,
+            (exercise) => [exercise._withCopiedSet(exercise.sets.last)],
+          ),
+        ),
+      );
+
+  Future<WorkoutSession> copyCurrentSet(
+    String sessionId,
+    String exerciseId,
+    String sourceSetId, {
+    int? reps,
+    double? weightKg,
+    int? durationSeconds,
+    double? distanceKm,
+    bool useDraftValues = false,
+  }) => _updateActive(sessionId, (_, session) {
+    final exercises = _replaceExercise(session, exerciseId, (exercise) {
+      final original = exercise.sets.firstWhere(
+        (set) => set.id == sourceSetId,
+        orElse: () => throw StateError('Der Satz wurde nicht gefunden.'),
+      );
+      if (!useDraftValues) return [exercise._withCopiedSet(original)];
+      if (original.completed) {
+        throw StateError('Der Satz wurde bereits gespeichert.');
+      }
+      exercise.source.validateMeasurements(
+        reps: reps,
+        weightKg: weightKg,
+        durationSeconds: durationSeconds,
+        distanceKm: distanceKm,
+        allowMissingTimedMetrics: true,
+      );
+      return [
+        exercise._withCopiedSet(
+          WorkoutSet(
+            id: original.id,
+            reps: reps,
+            weightKg: weightKg,
+            durationSeconds: durationSeconds,
+            distanceKm: distanceKm,
+          ),
+        ),
+      ];
+    });
+    return session._updated(exercises: exercises);
+  });
+
+  Future<WorkoutSession> copyLastSet(String sessionId, String exerciseId) =>
+      _updateActive(sessionId, (_, session) {
+        final exercises = _replaceExercise(session, exerciseId, (exercise) {
+          final saved = exercise.sets.lastWhere(
+            (set) => set.completed,
+            orElse: () =>
+                throw StateError('Es wurde noch kein Satz gespeichert.'),
+          );
+          return [exercise._withCopiedSet(saved)];
+        });
+        return session._updated(exercises: exercises);
+      });
+
+  Future<WorkoutSession> copySet(
+    String sessionId,
+    String exerciseId, {
+    required String sourceSessionId,
+    required String sourceSetId,
+  }) => _updateActive(sessionId, (data, session) {
+    final sourceSession = sourceSessionId == session.id
+        ? session
+        : data.history.firstWhere(
+            (item) => item.id == sourceSessionId,
+            orElse: () =>
+                throw StateError('Das Training wurde nicht gefunden.'),
+          );
+    final exercises = _replaceExercise(session, exerciseId, (exercise) {
+      final saved = completedSetsForSource(sourceSession, exercise.source)
+          .firstWhere(
+            (set) => set.id == sourceSetId,
+            orElse: () => throw StateError('Der Satz ist nicht verfügbar.'),
+          );
+      return [exercise._withCopiedSet(saved)];
+    });
+    return session._updated(exercises: exercises);
+  });
+
+  Future<WorkoutSession> saveSet(
+    String sessionId,
+    String exerciseId,
+    String setId, {
+    required int reps,
+    double? weightKg,
+  }) => _saveMetrics(
+    sessionId,
+    exerciseId,
+    setId,
+    reps: reps,
+    weightKg: weightKg,
+  );
+
+  Future<WorkoutSession> saveMeasuredSet(
+    String sessionId,
+    String exerciseId,
+    String setId, {
+    required int durationSeconds,
+    double? distanceKm,
+    double? weightKg,
+  }) => _saveMetrics(
+    sessionId,
+    exerciseId,
+    setId,
+    durationSeconds: durationSeconds,
+    distanceKm: distanceKm,
+    weightKg: weightKg,
+  );
+
+  Future<WorkoutSession> _saveMetrics(
+    String sessionId,
+    String exerciseId,
+    String setId, {
+    int? reps,
+    double? weightKg,
+    int? durationSeconds,
+    double? distanceKm,
+  }) => _change((data) {
+    final isActive = data.active?.id == sessionId;
+    final historyIndex = isActive
+        ? -1
+        : data.history.indexWhere((item) => item.id == sessionId);
+    if (!isActive && historyIndex < 0) {
+      throw StateError('Das Training wurde nicht gefunden.');
+    }
+    final session = isActive ? data.active! : data.history[historyIndex];
+    var startRest = false;
+    final exercises = _replaceExercise(session, exerciseId, (exercise) {
+      final sets = [...exercise.sets];
+      final index = sets.indexWhere((set) => set.id == setId);
+      if (index < 0) throw StateError('Der Satz wurde nicht gefunden.');
+      final old = sets[index];
+      if (!old.completed && !isActive) {
+        throw StateError('Der Satz wurde nicht absolviert.');
+      }
+      exercise.source.validateMeasurements(
+        reps: reps,
+        weightKg: weightKg,
+        durationSeconds: durationSeconds,
+        distanceKm: distanceKm,
+      );
+      startRest = !old.completed && session.restSeconds > 0;
+      sets[index] = WorkoutSet(
+        id: old.id,
+        reps: reps,
+        weightKg: weightKg,
+        durationSeconds: durationSeconds,
+        distanceKm: distanceKm,
+        completed: true,
+        previousReps: old.previousReps,
+        previousWeightKg: old.previousWeightKg,
+        previousDurationSeconds: old.previousDurationSeconds,
+        previousDistanceKm: old.previousDistanceKm,
+      );
+      return [exercise._withSets(sets)];
+    });
+
+    final updated = session._updated(
+      exercises: exercises,
+      restEndsAt: startRest
+          ? _now.add(Duration(seconds: session.restSeconds))
+          : null,
+    );
+    if (isActive) {
+      return (
+        data: WorkoutData(active: updated, history: data.history),
+        value: updated,
+      );
+    }
+    final history = [...data.history]..[historyIndex] = updated;
+    return (
+      data: WorkoutData(
+        active: data.active,
+        history: List.unmodifiable(history),
+      ),
+      value: updated,
+    );
+  });
+
+  Future<WorkoutSession> swapExercise(
+    String sessionId,
+    String exerciseId,
+    PlanExerciseSource source,
+  ) => _updateActive(sessionId, (data, session) {
+    final replacementSource = PlanExerciseSource.fromJson(source.toJson());
+    final exercises = _replaceExercise(session, exerciseId, (exercise) {
+      if (_sameMeasurementSource(exercise.source, replacementSource)) {
+        return [exercise];
+      }
+
+      final pending = exercise.sets.where((set) => !set.completed).toList();
+      if (pending.isEmpty) {
+        throw StateError('Alle Sätze dieser Übung sind abgeschlossen.');
+      }
+
+      final completed = exercise.sets.where((set) => set.completed).toList();
+      final previous = _previousSets(
+        data.history,
+        session.dayId,
+        replacementSource,
+      );
+      final tracking = replacementSource.tracking;
+      final sameTracking = tracking == exercise.source.tracking;
+      final replacement = WorkoutExercise(
+        id: completed.isEmpty ? exercise.id : newTrainingPlanId(),
+        source: replacementSource,
+        sets: List.unmodifiable([
+          for (var index = 0; index < pending.length; index++)
+            _suggestedSet(
+              previous,
+              index,
+              reps: tracking.usesReps ? pending[index].reps ?? 10 : null,
+              durationSeconds: sameTracking
+                  ? pending[index].durationSeconds
+                  : _defaultDuration(tracking),
+              distanceKm: sameTracking ? pending[index].distanceKm : null,
+            ),
+        ]),
+      );
+      return [
+        if (completed.isNotEmpty) exercise._withSets(completed),
+        replacement,
+      ];
+    });
+    return session._updated(exercises: exercises);
+  });
+
+  Future<WorkoutSession> setRestSeconds(String sessionId, int seconds) =>
+      _updateActive(sessionId, (_, session) {
+        if (seconds < 0) throw ArgumentError.value(seconds, 'seconds');
+        return session._updated(restSeconds: seconds, clearRest: seconds == 0);
+      });
+
+  Future<WorkoutSession> adjustRest(
+    String sessionId, {
+    int seconds = 0,
+    bool skip = false,
+  }) => _updateActive(sessionId, (_, session) {
+    final deadline = session.restEndsAt;
+    if (skip) return session._updated(clearRest: true);
+    if (deadline == null || seconds == 0) return session;
+    final now = _now;
+    final base = deadline.isAfter(now) ? deadline : now;
+    final adjusted = base.add(Duration(seconds: seconds));
+    return session._updated(
+      restEndsAt: adjusted,
+      clearRest: !adjusted.isAfter(now),
+    );
+  });
+
+  Future<WorkoutSession> finish(String sessionId) => _change((data) {
+    final active = _requireActive(data, sessionId);
+    final exercises = [
+      for (final exercise in active.exercises)
+        if (exercise.sets.any((set) => set.completed))
+          exercise._withSets(exercise.sets.where((set) => set.completed)),
+    ];
+    if (exercises.isEmpty) {
+      throw StateError('Speichere zuerst mindestens einen Satz.');
+    }
+
+    final finished = active._updated(
+      exercises: exercises,
+      completedAt: _now,
+      clearRest: true,
+    );
+    return (
+      data: WorkoutData(
+        history: List.unmodifiable([finished, ...data.history]),
+      ),
+      value: finished,
+    );
+  });
+
+  Future<void> discard(String sessionId) async {
+    await _change((data) {
+      _requireActive(data, sessionId);
+      return (data: WorkoutData(history: data.history), value: null);
+    });
+  }
+
+  Future<WorkoutSession> _updateActive(
+    String sessionId,
+    WorkoutSession Function(WorkoutData, WorkoutSession) update,
+  ) => _change((data) {
+    final updated = update(data, _requireActive(data, sessionId));
+    return (
+      data: WorkoutData(active: updated, history: data.history),
+      value: updated,
+    );
+  });
+
+  Future<T> _change<T>(
+    ({WorkoutData data, T value}) Function(WorkoutData) update,
+  ) => _storage.run((directory) async {
+    final result = update(await readSnapshot(directory));
+    await writeLocalData(
+      localDataFile(directory, 'workouts.json'),
+      encodeSnapshot(result.data),
+    );
+    return result.value;
+  });
+
+  static Uint8List encodeSnapshot(WorkoutData data) => utf8.encode(
+    jsonEncode({
+      'version': _version,
+      'active': data.active?.toJson(),
+      'history': data.history.map((session) => session.toJson()).toList(),
+    }),
+  );
+
+  static Future<WorkoutData> readSnapshot(Directory directory) async {
+    final file = localDataFile(directory, 'workouts.json');
+    if (!await file.exists()) return const WorkoutData();
+    final json = _record(jsonDecode(await file.readAsString()));
+    if (json['version'] != _version) {
+      throw const FormatException(
+        'Die Version der Trainingsdaten ist unbekannt.',
+      );
+    }
+
+    final active = json['active'] == null
+        ? null
+        : WorkoutSession.fromJson(json['active']);
+    final history = _readList(json['history'], WorkoutSession.fromJson);
+    if (active?.completedAt != null ||
+        history.any((session) => session.completedAt == null)) {
+      throw _invalidWorkout;
+    }
+    return WorkoutData(active: active, history: history);
+  }
+}
+
+WorkoutSession _requireActive(WorkoutData data, String sessionId) {
+  final active = data.active;
+  if (active == null || active.id != sessionId) {
+    throw StateError('Dieses Training läuft nicht mehr.');
+  }
+  return active;
+}
+
+List<WorkoutExercise> _replaceExercise(
+  WorkoutSession session,
+  String exerciseId,
+  List<WorkoutExercise> Function(WorkoutExercise) replace,
+) {
+  final index = session.exercises.indexWhere((entry) => entry.id == exerciseId);
+  if (index < 0) throw StateError('Die Übung wurde nicht gefunden.');
+  return [
+    ...session.exercises.take(index),
+    ...replace(session.exercises[index]),
+    ...session.exercises.skip(index + 1),
+  ];
+}
+
+WorkoutExercise _plannedWorkoutExercise(
+  List<WorkoutSession> history,
+  String? dayId,
+  PlannedExercise planned,
+) {
+  planned.validateTargets();
+  return _newExercise(
+    history,
+    dayId,
+    planned.source,
+    count: planned.sets,
+    reps: planned.reps,
+    weightKg: planned.targetWeightKg,
+    durationSeconds: planned.targetDurationSeconds,
+    distanceKm: planned.targetDistanceKm,
+    setTargets: planned.setTargets,
+  );
+}
+
+WorkoutExercise _newExercise(
+  List<WorkoutSession> history,
+  String? dayId,
+  PlanExerciseSource source, {
+  int count = 1,
+  int? reps,
+  double? weightKg,
+  int? durationSeconds,
+  double? distanceKm,
+  List<PlannedSetTarget>? setTargets,
+}) {
+  final checkedSource = PlanExerciseSource.fromJson(source.toJson());
+  final previous = _previousSets(history, dayId, checkedSource);
+  final tracking = checkedSource.tracking;
+  return WorkoutExercise(
+    id: newTrainingPlanId(),
+    source: checkedSource,
+    sets: List.unmodifiable([
+      for (var index = 0; index < count; index++)
+        _suggestedSet(
+          previous,
+          index,
+          reps: tracking.usesReps ? reps ?? 10 : null,
+          weightKg: weightKg,
+          durationSeconds: durationSeconds ?? _defaultDuration(tracking),
+          distanceKm: distanceKm,
+          plannedTarget: setTargets?[index],
+        ),
+    ]),
+  );
+}
+
+int? _defaultDuration(ExerciseTracking tracking) =>
+    tracking.usesDuration && !tracking.usesDistance ? 30 : null;
+
+List<WorkoutSet> _previousSets(
+  List<WorkoutSession> history,
+  String? dayId,
+  PlanExerciseSource source,
+) {
+  List<WorkoutSet> mostRecent = const [];
+  for (final session in history) {
+    final matches = completedSetsForSource(session, source);
+    if (matches.isEmpty) continue;
+    if (dayId == null || session.dayId == dayId) return matches;
+    if (mostRecent.isEmpty) mostRecent = matches;
+  }
+  return mostRecent;
+}
+
+WorkoutSet _suggestedSet(
+  List<WorkoutSet> previous,
+  int index, {
+  int? reps,
+  double? weightKg,
+  int? durationSeconds,
+  double? distanceKm,
+  PlannedSetTarget? plannedTarget,
+}) {
+  final past = previous.isEmpty
+      ? null
+      : previous[index < previous.length ? index : previous.length - 1];
+  if (plannedTarget != null) {
+    reps = plannedTarget.reps;
+    weightKg = plannedTarget.weightKg;
+    durationSeconds = plannedTarget.durationSeconds;
+    distanceKm = plannedTarget.distanceKm;
+  } else if (past != null) {
+    reps = past.reps;
+    weightKg = past.weightKg;
+    durationSeconds = past.durationSeconds;
+    distanceKm = past.distanceKm;
+  }
+  return WorkoutSet(
+    id: newTrainingPlanId(),
+    reps: reps,
+    weightKg: weightKg,
+    durationSeconds: durationSeconds,
+    distanceKm: distanceKm,
+    previousReps: past?.reps,
+    previousWeightKg: past?.weightKg,
+    previousDurationSeconds: past?.durationSeconds,
+    previousDistanceKm: past?.distanceKm,
+  );
+}
+
+const _invalidWorkout = FormatException(
+  'Die gespeicherten Trainingsdaten sind ungültig.',
+);
+
+Map<String, Object?> _record(Object? value) {
+  if (value is! Map<String, Object?>) throw _invalidWorkout;
+  return value;
+}
+
+List<T> _readList<T>(Object? value, T Function(Object?) decode) {
+  if (value is! List<Object?>) throw _invalidWorkout;
+  return List.unmodifiable(value.map(decode));
+}
+
+String _text(Object? value) {
+  if (value is! String || value.trim().isEmpty) throw _invalidWorkout;
+  return value.trim();
+}
+
+String? _optionalText(Object? value) => value == null ? null : _text(value);
+
+int _positiveInteger(Object? value) {
+  if (value is! int || value < 1) {
+    throw const FormatException(
+      'Sätze und Wiederholungen müssen positiv sein.',
+    );
+  }
+  return value;
+}
+
+int? _optionalPositiveInteger(Object? value) =>
+    value == null ? null : _positiveInteger(value);
+
+double? _weight(Object? value) {
+  if (value == null) return null;
+  if (value is! num || !value.isFinite || value < 0) {
+    throw const FormatException('Das Gewicht ist ungültig.');
+  }
+  return value.toDouble();
+}
+
+double? _distance(Object? value) {
+  if (value == null) return null;
+  if (value is! num || !value.isFinite || value <= 0) {
+    throw const FormatException('Die Strecke ist ungültig.');
+  }
+  return value.toDouble();
+}
+
+DateTime _dateTime(Object? value) {
+  final parsed = DateTime.tryParse(_text(value));
+  if (parsed == null) throw _invalidWorkout;
+  return parsed;
+}
+
+DateTime? _optionalDateTime(Object? value) =>
+    value == null ? null : _dateTime(value);

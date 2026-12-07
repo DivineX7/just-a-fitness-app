@@ -1,0 +1,2 @@
+# Keep the upstream snapshot byte-identical to its recorded checksum.
+/exercises.json -text

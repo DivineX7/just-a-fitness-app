@@ -1,0 +1,2243 @@
+wger-Übungsbilder
+
+Quelle der Bildmetadaten: https://wger.de/api/v2/exerciseimage/?limit=500
+Quelle der Übungszuordnung: https://raw.githubusercontent.com/rfivesix/OpenExerciseDB/main/snapshot/wger-2026-09-02.json.gz
+OpenExerciseDB-Katalog: https://rfivesix.github.io/OpenExerciseDB/exercises.json
+Abrufdatum: 2026-12-05
+Bilddateien: 381 | Übungen: 272
+
+Die Übungen sind über wger-UUID und die übereinstimmende numerische wger-ID zugeordnet.
+Die App enthält verkleinerte Vorschaubilder von wger, soweit verfügbar, sonst die Originaldatei.
+Die Lizenz jedes Bildes gilt wie unten genannt. wger ist die Quelle, wenn im Datensatz kein Urhebername hinterlegt ist.
+Die Autorhistorie und weitere Quellenangaben sind dort aufgeführt, wo sie von wger geliefert werden.
+
+12 | Adduktoren-Maschine | assets/catalog/images/wger-12-570.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/12/4a42cc6f-648d-40cc-a72a-c49dd47e1667.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/12/4a42cc6f-648d-40cc-a72a-c49dd47e1667.webp.400x400_q85.png
+
+31 | Axe Hold | assets/catalog/images/wger-31-665.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/31/92f6451b-f89d-49d6-9531-8970ea420d97.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/31/92f6451b-f89d-49d6-9531-8970ea420d97.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+41 | Rollout mit der Langhantel | assets/catalog/images/wger-41-674.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/41/34b37423-269f-43d4-9d29-d2a90eeaa6b4.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/41/34b37423-269f-43d4-9d29-d2a90eeaa6b4.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+50 | Langhantel-Trizepsstrecken | assets/catalog/images/wger-50-359.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/50/695ced5c-9961-4076-add2-cb250d01089e.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/50/695ced5c-9961-4076-add2-cb250d01089e.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+50 | Langhantel-Trizepsstrecken | assets/catalog/images/wger-50-360.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/50/44cf2c72-a78a-4d5e-a8b5-a02c6ea61fb4.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/50/44cf2c72-a78a-4d5e-a8b5-a02c6ea61fb4.jpg.400x400_q85.jpg
+Autorhistorie: Franpol
+
+50 | Langhantel-Trizepsstrecken | assets/catalog/images/wger-50-361.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/50/60c68ac5-70c7-4ed6-bfc1-99bed63a472a.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/50/60c68ac5-70c7-4ed6-bfc1-99bed63a472a.jpg.400x400_q85.jpg
+Autorhistorie: Franpol
+
+50 | Langhantel-Trizepsstrecken | assets/catalog/images/wger-50-366.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/50/69b519d8-4861-4bb1-b504-3887aa30e7d8.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/50/69b519d8-4861-4bb1-b504-3887aa30e7d8.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+51 | Langhantel-Handgelenkcurl | assets/catalog/images/wger-51-567.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/51/f1730f56-7aca-4566-8338-3e42b1bee6e1.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/51/f1730f56-7aca-4566-8338-3e42b1bee6e1.webp.400x400_q85.png
+
+73 | Langhantel-Bankdrücken | assets/catalog/images/wger-73-68.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/192/Bench-press-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/192/Bench-press-1.png.400x400_q85.png
+
+73 | Langhantel-Bankdrücken | assets/catalog/images/wger-73-70.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/192/Bench-press-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/192/Bench-press-2.png.400x400_q85.png
+
+75 | Kurzhantel-Bankdrücken | assets/catalog/images/wger-75-113.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/97/Dumbbell-bench-press-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/97/Dumbbell-bench-press-1.png.400x400_q85.jpg
+
+75 | Kurzhantel-Bankdrücken | assets/catalog/images/wger-75-703.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/75/7b700f5d-17fc-41a9-bd41-e98e45c15768.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/75/7b700f5d-17fc-41a9-bd41-e98e45c15768.png.400x400_q85.png
+Originaltitel: Press De Banca Con Mancuernas
+Von wger als KI-generiert gekennzeichnet.
+
+75 | Kurzhantel-Bankdrücken | assets/catalog/images/wger-75-114.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/97/Dumbbell-bench-press-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/97/Dumbbell-bench-press-2.png.400x400_q85.jpg
+
+76 | Enges Bankdrücken | assets/catalog/images/wger-76-15.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/88/Narrow-grip-bench-press-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/88/Narrow-grip-bench-press-1.png.400x400_q85.png
+
+76 | Enges Bankdrücken | assets/catalog/images/wger-76-648.png
+nishant0712 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/76/9abec4e4-90ba-44f9-9e6e-5e35f7273078.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/76/9abec4e4-90ba-44f9-9e6e-5e35f7273078.png.400x400_q85.png
+Autorhistorie: nishant0712
+
+76 | Enges Bankdrücken | assets/catalog/images/wger-76-16.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/88/Narrow-grip-bench-press-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/88/Narrow-grip-bench-press-2.png.400x400_q85.png
+
+79 | Vorgebeugtes High Pull | assets/catalog/images/wger-79-680.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/79/da58dfbf-748a-461b-891e-3d6bc9cc4be2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/79/da58dfbf-748a-461b-891e-3d6bc9cc4be2.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+81 | Einarmiges Kurzhantelrudern | assets/catalog/images/wger-81-410.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/81/a751a438-ae2d-4751-8d61-cef0e9292174.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/81/a751a438-ae2d-4751-8d61-cef0e9292174.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+83 | Vorgebeugtes Langhantelrudern | assets/catalog/images/wger-83-84.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/109/Barbell-rear-delt-row-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/109/Barbell-rear-delt-row-1.png.400x400_q85.jpg
+
+83 | Vorgebeugtes Langhantelrudern | assets/catalog/images/wger-83-90.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/109/Barbell-rear-delt-row-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/109/Barbell-rear-delt-row-2.png.400x400_q85.jpg
+
+84 | Vorgebeugtes Langhantelrudern im Untergriff | assets/catalog/images/wger-84-91.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/110/Reverse-grip-bent-over-rows-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/110/Reverse-grip-bent-over-rows-1.png.400x400_q85.jpg
+
+84 | Vorgebeugtes Langhantelrudern im Untergriff | assets/catalog/images/wger-84-92.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/110/Reverse-grip-bent-over-rows-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/110/Reverse-grip-bent-over-rows-2.png.400x400_q85.jpg
+
+91 | Langhantel-Bizepscurls | assets/catalog/images/wger-91-27.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/74/Bicep-curls-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/74/Bicep-curls-1.png.400x400_q85.png
+
+91 | Langhantel-Bizepscurls | assets/catalog/images/wger-91-28.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/74/Bicep-curls-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/74/Bicep-curls-2.png.400x400_q85.png
+
+92 | Kurzhantel-Bizepscurls | assets/catalog/images/wger-92-23.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/81/Biceps-curl-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/81/Biceps-curl-1.png.400x400_q85.png
+
+92 | Kurzhantel-Bizepscurls | assets/catalog/images/wger-92-24.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/81/Biceps-curl-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/81/Biceps-curl-2.png.400x400_q85.png
+
+94 | Bizeps-Curls mit SZ-Stange | assets/catalog/images/wger-94-379.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/94/6dee2f60-aea2-4f2d-9bf6-aef50c4f9483.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/94/6dee2f60-aea2-4f2d-9bf6-aef50c4f9483.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+95 | Bizeps-Curls am Kabelzug | assets/catalog/images/wger-95-19.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/129/Standing-biceps-curl-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/129/Standing-biceps-curl-1.png.400x400_q85.png
+
+95 | Bizeps-Curls am Kabelzug | assets/catalog/images/wger-95-20.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/129/Standing-biceps-curl-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/129/Standing-biceps-curl-2.png.400x400_q85.png
+
+129 | Brustpresse | assets/catalog/images/wger-129-593.jpg
+roneydya | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/129/b263c968-e067-4750-916a-d8758a7df23e.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/129/b263c968-e067-4750-916a-d8758a7df23e.webp.400x400_q85.jpg
+Originaltitel: machine chess press
+Urheberprofil: https://fitnessvolt.com/wp-content/uploads/2020/01/machine-chest-press-exercise.jpg.webp
+Bearbeitungsquelle: https://fitnessvolt.com/wp-content/uploads/2020/01/machine-chest-press-exercise.jpg.webp
+Autorhistorie: roneydya
+
+129 | Brustpresse | assets/catalog/images/wger-129-681.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/129/dbad8cd0-5eeb-4de2-8d9e-80c7770735fd.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/129/dbad8cd0-5eeb-4de2-8d9e-80c7770735fd.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+135 | Butterfly | assets/catalog/images/wger-135-111.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/98/Butterfly-machine-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/98/Butterfly-machine-2.png.400x400_q85.jpg
+
+135 | Butterfly | assets/catalog/images/wger-135-112.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/98/Butterfly-machine-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/98/Butterfly-machine-1.png.400x400_q85.jpg
+
+142 | Außenrotation am Kabelzug | assets/catalog/images/wger-142-744.jpg
+gustavo5 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/142/b84ecc74-b636-48c3-9f42-b725b8a584ae.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/142/b84ecc74-b636-48c3-9f42-b725b8a584ae.webp.400x400_q85.jpg
+Autorhistorie: gustavo5
+
+146 | Wadendrücken an der Beinpresse | assets/catalog/images/wger-146-562.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/146/8b284904-d072-4381-a256-4c81d8fd9c1f.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/146/8b284904-d072-4381-a256-4c81d8fd9c1f.png.400x400_q85.jpg
+
+152 | Klimmzug im Untergriff (Chin-up) | assets/catalog/images/wger-152-73.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/152/6c1a7459-266d-491a-bd50-7cbaea2bc771.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/152/6c1a7459-266d-491a-bd50-7cbaea2bc771.png.400x400_q85.png
+
+152 | Klimmzug im Untergriff (Chin-up) | assets/catalog/images/wger-152-75.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/152/b2c5a9f9-8beb-41f7-841c-9664d22a427e.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/152/b2c5a9f9-8beb-41f7-841c-9664d22a427e.png.400x400_q85.png
+
+158 | Latzug mit engem Griff | assets/catalog/images/wger-158-391.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/158/0d51a0f2-622f-434b-beb8-1a003c54712a.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/158/0d51a0f2-622f-434b-beb8-1a003c54712a.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+158 | Latzug mit engem Griff | assets/catalog/images/wger-158-572.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/158/02e8a7c3-dc67-434e-a4bc-77fdecf84b49.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/158/02e8a7c3-dc67-434e-a4bc-77fdecf84b49.webp.400x400_q85.png
+
+161 | Kurzhantel-Überzüge | assets/catalog/images/wger-161-682.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/161/b9b1803e-2817-40bf-8ac7-e398ca86d8b4.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/161/b9b1803e-2817-40bf-8ac7-e398ca86d8b4.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+167 | Crunch | assets/catalog/images/wger-167-3.png
+wger | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/91/Crunches-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/91/Crunches-1.png.400x400_q85.png
+
+167 | Crunch | assets/catalog/images/wger-167-4.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/91/Crunches-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/91/Crunches-2.png.400x400_q85.png
+
+171 | Crunches an Negativbank | assets/catalog/images/wger-171-135.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/56/Decline-crunch-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/56/Decline-crunch-1.png.400x400_q85.png
+
+171 | Crunches an Negativbank | assets/catalog/images/wger-171-136.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/56/Decline-crunch-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/56/Decline-crunch-2.png.400x400_q85.png
+
+184 | Kreuzheben | assets/catalog/images/wger-184-332.jpg
+philip | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/184/1709c405-620a-4d07-9658-fade2b66a2df.jpeg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/184/1709c405-620a-4d07-9658-fade2b66a2df.jpeg.400x400_q85.jpg
+Autorhistorie: philip
+
+185 | Langhantel-Negativbankdrücken | assets/catalog/images/wger-185-115.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/100/Decline-bench-press-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/100/Decline-bench-press-1.png.400x400_q85.jpg
+
+185 | Langhantel-Negativbankdrücken | assets/catalog/images/wger-185-116.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/100/Decline-bench-press-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/100/Decline-bench-press-2.png.400x400_q85.jpg
+
+194 | Dips | assets/catalog/images/wger-194-211.png
+cshep442 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/194/34600351-8b0b-4cb0-8daa-583537be15b0.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/194/34600351-8b0b-4cb0-8daa-583537be15b0.png.400x400_q85.png
+Autorhistorie: cshep442
+
+197 | Dips zwischen zwei Bänken | assets/catalog/images/wger-197-35.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/83/Bench-dips-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/83/Bench-dips-1.png.400x400_q85.png
+
+197 | Dips zwischen zwei Bänken | assets/catalog/images/wger-197-36.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/83/Bench-dips-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/83/Bench-dips-2.png.400x400_q85.png
+
+203 | Goblet Squat mit Kurzhantel | assets/catalog/images/wger-203-328.jpg
+philip | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/203/1c052351-2af0-4227-aeb0-244008e4b0a8.jpeg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/203/1c052351-2af0-4227-aeb0-244008e4b0a8.jpeg.400x400_q85.jpg
+Autorhistorie: philip
+
+203 | Goblet Squat mit Kurzhantel | assets/catalog/images/wger-203-329.jpg
+philip | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/203/2ab30113-4e08-4d39-9d23-d901ce2c0971.jpeg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/203/2ab30113-4e08-4d39-9d23-d901ce2c0971.jpeg.400x400_q85.jpg
+Autorhistorie: philip
+
+204 | Schrägbank-Bizepscurls mit Kurzhanteln | assets/catalog/images/wger-204-745.jpg
+gustavo5 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/204/f1dbf953-4f0c-4a92-8927-a06b932489b1.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/204/f1dbf953-4f0c-4a92-8927-a06b932489b1.webp.400x400_q85.jpg
+Autorhistorie: gustavo5
+
+204 | Schrägbank-Bizepscurls mit Kurzhanteln | assets/catalog/images/wger-204-734.jpg
+yuhonas/free-exercise-db | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
+Original: https://wger.de/media/exercise-images/204/83c52f8a-afc9-4fe2-b2ac-3f89f25958e5.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/204/83c52f8a-afc9-4fe2-b2ac-3f89f25958e5.jpg.400x400_q85.jpg
+Originaltitel: Incline Dumbbell Curl
+Objektseite: https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Incline_Dumbbell_Curl
+Autorhistorie: yuhonas/free-exercise-db
+
+204 | Schrägbank-Bizepscurls mit Kurzhanteln | assets/catalog/images/wger-204-735.jpg
+yuhonas/free-exercise-db | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
+Original: https://wger.de/media/exercise-images/204/ba0f511b-708f-439d-8a51-522221be7ca7.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/204/ba0f511b-708f-439d-8a51-522221be7ca7.jpg.400x400_q85.jpg
+Originaltitel: Incline Dumbbell Curl
+Objektseite: https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Incline_Dumbbell_Curl
+Autorhistorie: yuhonas/free-exercise-db
+
+206 | Ausfallschritte im Gehen mit Kurzhanteln | assets/catalog/images/wger-206-121.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/113/Walking-lunges-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/113/Walking-lunges-1.png.400x400_q85.jpg
+
+206 | Ausfallschritte im Gehen mit Kurzhanteln | assets/catalog/images/wger-206-652.jpg
+nishant0712 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/206/6ec66efd-e74f-4142-bed1-0a0ac74e3294.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/206/6ec66efd-e74f-4142-bed1-0a0ac74e3294.png.400x400_q85.jpg
+Autorhistorie: nishant0712
+
+206 | Ausfallschritte im Gehen mit Kurzhanteln | assets/catalog/images/wger-206-122.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/113/Walking-lunges-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/113/Walking-lunges-2.png.400x400_q85.jpg
+
+206 | Ausfallschritte im Gehen mit Kurzhanteln | assets/catalog/images/wger-206-123.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/113/Walking-lunges-3.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/113/Walking-lunges-3.png.400x400_q85.jpg
+
+206 | Ausfallschritte im Gehen mit Kurzhanteln | assets/catalog/images/wger-206-124.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/113/Walking-lunges-4.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/113/Walking-lunges-4.png.400x400_q85.jpg
+
+237 | Kabelzug-Fliegende | assets/catalog/images/wger-237-119.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/122/Incline-cable-flyes-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/122/Incline-cable-flyes-1.png.400x400_q85.jpg
+
+237 | Kabelzug-Fliegende | assets/catalog/images/wger-237-120.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/122/Incline-cable-flyes-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/122/Incline-cable-flyes-2.png.400x400_q85.jpg
+
+238 | Kurzhantel-Fliegende auf der Flachbank | assets/catalog/images/wger-238-212.jpg
+cshep442 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/238/2fc242d3-5bdd-4f97-99bd-678adb8c96fc.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/238/2fc242d3-5bdd-4f97-99bd-678adb8c96fc.png.400x400_q85.jpg
+Autorhistorie: cshep442
+
+238 | Kurzhantel-Fliegende auf der Flachbank | assets/catalog/images/wger-238-213.jpg
+cshep442 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/238/c6464fb3-1924-4ff1-adfa-fd36da9b5d13.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/238/c6464fb3-1924-4ff1-adfa-fd36da9b5d13.png.400x400_q85.jpg
+Autorhistorie: cshep442
+
+246 | French-Press mit SZ-Stange | assets/catalog/images/wger-246-60.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/84/Lying-close-grip-triceps-press-to-chin-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/84/Lying-close-grip-triceps-press-to-chin-1.png.400x400_q85.png
+
+246 | French-Press mit SZ-Stange | assets/catalog/images/wger-246-61.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/84/Lying-close-grip-triceps-press-to-chin-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/84/Lying-close-grip-triceps-press-to-chin-2.png.400x400_q85.png
+
+256 | Frontheben mit Kurzhanteln | assets/catalog/images/wger-256-337.jpg
+philip | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/256/b7def5bc-2352-499b-b9e5-fff741003831.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/256/b7def5bc-2352-499b-b9e5-fff741003831.png.400x400_q85.jpg
+Autorhistorie: philip
+
+257 | Frontkniebeuge | assets/catalog/images/wger-257-149.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/191/Front-squat-1-857x1024.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/191/Front-squat-1-857x1024.png.400x400_q85.png
+
+257 | Frontkniebeuge | assets/catalog/images/wger-257-150.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/191/Front-squat-2-857x1024.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/191/Front-squat-2-857x1024.png.400x400_q85.png
+
+265 | Hüftheben (Glute Bridge) | assets/catalog/images/wger-265-712.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/265/7528acb4-b2cc-4b75-b6ae-d514cbd4f78b.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/265/7528acb4-b2cc-4b75-b6ae-d514cbd4f78b.png.400x400_q85.png
+
+272 | Hammercurls | assets/catalog/images/wger-272-47.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/86/Bicep-hammer-curl-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/86/Bicep-hammer-curl-1.png.400x400_q85.png
+
+272 | Hammercurls | assets/catalog/images/wger-272-48.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/86/Bicep-hammer-curl-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/86/Bicep-hammer-curl-2.png.400x400_q85.png
+
+275 | Hammercurls am Seil | assets/catalog/images/wger-275-51.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/138/Hammer-curls-with-rope-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/138/Hammer-curls-with-rope-1.png.400x400_q85.png
+
+275 | Hammercurls am Seil | assets/catalog/images/wger-275-52.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/138/Hammer-curls-with-rope-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/138/Hammer-curls-with-rope-2.png.400x400_q85.png
+
+279 | Unterarm-Gripper | assets/catalog/images/wger-279-566.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/279/36605bc8-d7e1-43e1-87c1-b9cb50db62b2.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/279/36605bc8-d7e1-43e1-87c1-b9cb50db62b2.webp.400x400_q85.png
+
+282 | Handstand-Liegestütz | assets/catalog/images/wger-282-670.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/282/f6121ac9-330e-4ed7-8219-91ce246bf871.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/282/f6121ac9-330e-4ed7-8219-91ce246bf871.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+285 | Hohe Knie-Sprünge | assets/catalog/images/wger-285-683.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/285/4141e8b2-d9f2-4597-8ef0-7768127fd0ec.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/285/4141e8b2-d9f2-4597-8ef0-7768127fd0ec.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+294 | Langhantel-Hip-Thrust | assets/catalog/images/wger-294-747.jpg
+gustavo5 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/294/dadbda04-7720-4f0f-8dd6-2d6c919bf875.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/294/dadbda04-7720-4f0f-8dd6-2d6c919bf875.webp.400x400_q85.jpg
+Autorhistorie: gustavo5
+
+297 | Hollow Hold | assets/catalog/images/wger-297-702.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/297/b10d3341-baa8-49ab-b462-5b3529389aac.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/297/b10d3341-baa8-49ab-b462-5b3529389aac.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+301 | Hyperextensions | assets/catalog/images/wger-301-748.jpg
+gustavo5 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/301/b5007ea0-4544-4c26-b34a-96d987c7c0cd.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/301/b5007ea0-4544-4c26-b34a-96d987c7c0cd.webp.400x400_q85.jpg
+Autorhistorie: gustavo5
+
+301 | Hyperextensions | assets/catalog/images/wger-301-11.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/128/Hyperextensions-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/128/Hyperextensions-1.png.400x400_q85.png
+
+301 | Hyperextensions | assets/catalog/images/wger-301-12.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/128/Hyperextensions-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/128/Hyperextensions-2.png.400x400_q85.png
+
+301 | Hyperextensions | assets/catalog/images/wger-301-719.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/301/2d5c2f99-b8ff-4095-b515-4c2a85afde70.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/301/2d5c2f99-b8ff-4095-b515-4c2a85afde70.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+308 | Kurzhantel-Fliegende auf der Schrägbank | assets/catalog/images/wger-308-732.jpg
+yuhonas/free-exercise-db | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
+Original: https://wger.de/media/exercise-images/308/2ca22a0a-9843-4bb4-9d12-faf5c8c89180.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/308/2ca22a0a-9843-4bb4-9d12-faf5c8c89180.jpg.400x400_q85.jpg
+Originaltitel: Incline Dumbbell Flyes
+Objektseite: https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Incline_Dumbbell_Flyes
+Autorhistorie: yuhonas/free-exercise-db
+
+308 | Kurzhantel-Fliegende auf der Schrägbank | assets/catalog/images/wger-308-733.jpg
+yuhonas/free-exercise-db | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
+Original: https://wger.de/media/exercise-images/308/dd825dd1-8b8c-4db1-bbdd-f2c81e65b7ff.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/308/dd825dd1-8b8c-4db1-bbdd-f2c81e65b7ff.jpg.400x400_q85.jpg
+Originaltitel: Incline Dumbbell Flyes
+Objektseite: https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Incline_Dumbbell_Flyes
+Autorhistorie: yuhonas/free-exercise-db
+
+320 | Hampelmann | assets/catalog/images/wger-320-694.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/320/6c9124b6-3551-47a8-9c22-20141c8b9c53.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/320/6c9124b6-3551-47a8-9c22-20141c8b9c53.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+320 | Hampelmann | assets/catalog/images/wger-320-695.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/320/85a075aa-53ff-4d61-bad3-5f47e14e0f8e.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/320/85a075aa-53ff-4d61-bad3-5f47e14e0f8e.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+323 | Kabelcross | assets/catalog/images/wger-323-127.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/71/Cable-crossover-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/71/Cable-crossover-2.png.400x400_q85.jpg
+
+323 | Kabelcross | assets/catalog/images/wger-323-128.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/71/Cable-crossover-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/71/Cable-crossover-1.png.400x400_q85.jpg
+
+348 | Seitheben mit Kurzhanteln | assets/catalog/images/wger-348-177.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/148/lateral-dumbbell-raises-large-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/148/lateral-dumbbell-raises-large-2.png.400x400_q85.jpg
+
+348 | Seitheben mit Kurzhanteln | assets/catalog/images/wger-348-178.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/148/lateral-dumbbell-raises-large-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/148/lateral-dumbbell-raises-large-1.png.400x400_q85.jpg
+
+349 | Einarmiges Seitheben am Kabelzug | assets/catalog/images/wger-349-338.png
+philip | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/349/9d969203-9cb6-4d47-9c31-fef53bfe1de5.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/349/9d969203-9cb6-4d47-9c31-fef53bfe1de5.png.400x400_q85.png
+Autorhistorie: philip
+
+349 | Einarmiges Seitheben am Kabelzug | assets/catalog/images/wger-349-339.png
+philip | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/349/8dc5ad63-a93a-496f-9473-ac414236e58d.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/349/8dc5ad63-a93a-496f-9473-ac414236e58d.png.400x400_q85.png
+Autorhistorie: philip
+
+349 | Einarmiges Seitheben am Kabelzug | assets/catalog/images/wger-349-340.png
+philip | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/349/7359ab6a-72a4-4ed8-b7da-35d57aaa2199.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/349/7359ab6a-72a4-4ed8-b7da-35d57aaa2199.png.400x400_q85.png
+Autorhistorie: philip
+
+349 | Einarmiges Seitheben am Kabelzug | assets/catalog/images/wger-349-341.png
+philip | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/349/d74d171e-d39a-4c13-bbcd-6821bc94d424.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/349/d74d171e-d39a-4c13-bbcd-6821bc94d424.png.400x400_q85.png
+Autorhistorie: philip
+
+364 | Beinbeuger | assets/catalog/images/wger-364-399.png
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/364/b318dde9-f5f2-489f-940a-cd864affb9e3.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/364/b318dde9-f5f2-489f-940a-cd864affb9e3.png.400x400_q85.png
+Autorhistorie: Franpol
+
+365 | Beinbeuger Liegend | assets/catalog/images/wger-365-746.jpg
+gustavo5 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/365/ee228556-1fc1-4c0b-8b85-839d24e2675e.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/365/ee228556-1fc1-4c0b-8b85-839d24e2675e.webp.400x400_q85.jpg
+Autorhistorie: gustavo5
+
+365 | Beinbeuger Liegend | assets/catalog/images/wger-365-179.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/154/lying-leg-curl-machine-large-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/154/lying-leg-curl-machine-large-1.png.400x400_q85.jpg
+
+365 | Beinbeuger Liegend | assets/catalog/images/wger-365-180.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/154/lying-leg-curl-machine-large-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/154/lying-leg-curl-machine-large-2.png.400x400_q85.jpg
+
+366 | Beinbeugen sitzend | assets/catalog/images/wger-366-749.jpg
+gustavo5 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/366/f6f9b3c7-0039-4e59-b764-571d290e72ec.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/366/f6f9b3c7-0039-4e59-b764-571d290e72ec.webp.400x400_q85.jpg
+Autorhistorie: gustavo5
+
+366 | Beinbeugen sitzend | assets/catalog/images/wger-366-181.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/117/seated-leg-curl-large-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/117/seated-leg-curl-large-1.png.400x400_q85.jpg
+
+366 | Beinbeugen sitzend | assets/catalog/images/wger-366-182.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/117/seated-leg-curl-large-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/117/seated-leg-curl-large-2.png.400x400_q85.jpg
+
+367 | Beinbeuger Stehend | assets/catalog/images/wger-367-183.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/118/standing-leg-curls-large-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/118/standing-leg-curls-large-1.png.400x400_q85.jpg
+
+367 | Beinbeuger Stehend | assets/catalog/images/wger-367-184.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/118/standing-leg-curls-large-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/118/standing-leg-curls-large-2.png.400x400_q85.jpg
+
+369 | Beinstrecker (Leg Extension) | assets/catalog/images/wger-369-750.jpg
+gustavo5 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/369/3f31c84f-a6d9-4476-924e-c3766f006798.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/369/3f31c84f-a6d9-4476-924e-c3766f006798.webp.400x400_q85.jpg
+Autorhistorie: gustavo5
+
+369 | Beinstrecker (Leg Extension) | assets/catalog/images/wger-369-386.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/369/78c915d1-e46d-4d30-8124-65d68664c3ef.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/369/78c915d1-e46d-4d30-8124-65d68664c3ef.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+369 | Beinstrecker (Leg Extension) | assets/catalog/images/wger-369-569.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/369/4d621b17-f6cb-4107-97c0-9f44e9a2dbc6.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/369/4d621b17-f6cb-4107-97c0-9f44e9a2dbc6.webp.400x400_q85.png
+
+371 | Beinpresse | assets/catalog/images/wger-371-573.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/371/d2136f96-3a43-4d4c-9944-1919c4ca1ce1.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/371/d2136f96-3a43-4d4c-9944-1919c4ca1ce1.webp.400x400_q85.png
+
+373 | Beinpresse (enger Stand) | assets/catalog/images/wger-373-384.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/373/60e2aa21-1910-40d3-9fed-babfee06dd48.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/373/60e2aa21-1910-40d3-9fed-babfee06dd48.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+375 | Kniebeuge an Hackenschmidtmaschine | assets/catalog/images/wger-375-125.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/130/Narrow-stance-hack-squats-1-1024x721.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/130/Narrow-stance-hack-squats-1-1024x721.png.400x400_q85.png
+
+375 | Kniebeuge an Hackenschmidtmaschine | assets/catalog/images/wger-375-126.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/130/Narrow-stance-hack-squats-2-1024x721.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/130/Narrow-stance-hack-squats-2-1024x721.png.400x400_q85.png
+
+377 | Beinheben im Liegen | assets/catalog/images/wger-377-139.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/125/Leg-raises-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/125/Leg-raises-2.png.400x400_q85.png
+
+377 | Beinheben im Liegen | assets/catalog/images/wger-377-140.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/125/Leg-raises-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/125/Leg-raises-1.png.400x400_q85.png
+
+394 | Sitzendes Rudern am Kabelzug (breiter Griff) | assets/catalog/images/wger-394-718.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/394/5e0c015f-9e4c-4034-beea-b0afbf15d0bd.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/394/5e0c015f-9e4c-4034-beea-b0afbf15d0bd.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+394 | Sitzendes Rudern am Kabelzug (breiter Griff) | assets/catalog/images/wger-394-143.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/143/Cable-seated-rows-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/143/Cable-seated-rows-2.png.400x400_q85.jpg
+
+394 | Sitzendes Rudern am Kabelzug (breiter Griff) | assets/catalog/images/wger-394-144.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/143/Cable-seated-rows-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/143/Cable-seated-rows-1.png.400x400_q85.jpg
+
+418 | Military Press mit SZ-Stange | assets/catalog/images/wger-418-371.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/418/fa2a2207-43cb-4dc0-bc2a-039e32544790.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/418/fa2a2207-43cb-4dc0-bc2a-039e32544790.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+427 | Crunch an der Negativbank | assets/catalog/images/wger-427-7.png
+wger | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/93/Decline-crunch-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/93/Decline-crunch-1.png.400x400_q85.png
+
+427 | Crunch an der Negativbank | assets/catalog/images/wger-427-8.png
+wger | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/93/Decline-crunch-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/93/Decline-crunch-2.png.400x400_q85.png
+
+454 | Pike-Liegestütze | assets/catalog/images/wger-454-697.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/454/447f3c17-405f-46e0-b138-65c2a8caaab0.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/454/447f3c17-405f-46e0-b138-65c2a8caaab0.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+456 | Einbeinige Kniebeuge (Pistol Squat) | assets/catalog/images/wger-456-432.jpg
+wakanda90 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/456/3b681e59-377b-40db-9113-ca5873ce084b.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/456/3b681e59-377b-40db-9113-ca5873ce084b.jpg.400x400_q85.jpg
+Autorhistorie: wakanda90
+
+456 | Einbeinige Kniebeuge (Pistol Squat) | assets/catalog/images/wger-456-433.jpg
+wakanda90 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/456/c51d875b-0c07-495e-a7cf-08893a9f125d.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/456/c51d875b-0c07-495e-a7cf-08893a9f125d.jpg.400x400_q85.jpg
+Autorhistorie: wakanda90
+
+456 | Einbeinige Kniebeuge (Pistol Squat) | assets/catalog/images/wger-456-434.jpg
+wakanda90 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/456/93716d06-c378-49b8-820a-8bf3e1d7e45c.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/456/93716d06-c378-49b8-820a-8bf3e1d7e45c.jpg.400x400_q85.jpg
+Autorhistorie: wakanda90
+
+456 | Einbeinige Kniebeuge (Pistol Squat) | assets/catalog/images/wger-456-435.jpg
+wakanda90 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/456/b8f007b1-d43f-416d-a44b-fb3c15291414.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/456/b8f007b1-d43f-416d-a44b-fb3c15291414.jpg.400x400_q85.jpg
+Autorhistorie: wakanda90
+
+458 | Unterarmstütz (Plank) | assets/catalog/images/wger-458-346.png
+utkb | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/458/b7bd9c28-9f1d-4647-bd17-ab6a3adf5770.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/458/b7bd9c28-9f1d-4647-bd17-ab6a3adf5770.png.400x400_q85.png
+Autorhistorie: utkb
+
+458 | Unterarmstütz (Plank) | assets/catalog/images/wger-458-347.png
+utkb | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/458/902e6836-394e-458b-b94e-101d714294e2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/458/902e6836-394e-458b-b94e-101d714294e2.png.400x400_q85.png
+Autorhistorie: utkb
+
+458 | Unterarmstütz (Plank) | assets/catalog/images/wger-458-348.png
+utkb | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/458/d1ca4a79-f299-4e70-a391-3e9526c3b141.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/458/d1ca4a79-f299-4e70-a391-3e9526c3b141.png.400x400_q85.png
+Autorhistorie: utkb
+
+458 | Unterarmstütz (Plank) | assets/catalog/images/wger-458-349.png
+utkb | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/458/b180ce8b-a2c2-40da-924f-998d97aebb63.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/458/b180ce8b-a2c2-40da-924f-998d97aebb63.png.400x400_q85.png
+Autorhistorie: utkb
+
+458 | Unterarmstütz (Plank) | assets/catalog/images/wger-458-350.png
+utkb | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/458/167db646-9acb-4426-a383-c7e7dc92e3ec.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/458/167db646-9acb-4426-a383-c7e7dc92e3ec.png.400x400_q85.png
+Autorhistorie: utkb
+
+458 | Unterarmstütz (Plank) | assets/catalog/images/wger-458-351.png
+utkb | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/458/e13f92a4-69ae-4043-ae1f-70f155a53024.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/458/e13f92a4-69ae-4043-ae1f-70f155a53024.png.400x400_q85.png
+Autorhistorie: utkb
+
+458 | Unterarmstütz (Plank) | assets/catalog/images/wger-458-352.png
+utkb | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/458/bce9a15d-d080-4fb0-bc30-f80778b38793.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/458/bce9a15d-d080-4fb0-bc30-f80778b38793.png.400x400_q85.png
+Autorhistorie: utkb
+
+458 | Unterarmstütz (Plank) | assets/catalog/images/wger-458-353.png
+utkb | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/458/2c43d623-5898-4669-b5f8-eb3e1c38cd29.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/458/2c43d623-5898-4669-b5f8-eb3e1c38cd29.png.400x400_q85.png
+Autorhistorie: utkb
+
+458 | Unterarmstütz (Plank) | assets/catalog/images/wger-458-354.png
+utkb | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/458/122735cf-f940-4de8-aa30-49a1da148319.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/458/122735cf-f940-4de8-aa30-49a1da148319.png.400x400_q85.png
+Autorhistorie: utkb
+
+465 | Scott-Curls mit SZ-Stange | assets/catalog/images/wger-465-93.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/193/Preacher-curl-3-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/193/Preacher-curl-3-1.png.400x400_q85.png
+
+465 | Scott-Curls mit SZ-Stange | assets/catalog/images/wger-465-94.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/193/Preacher-curl-3-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/193/Preacher-curl-3-2.png.400x400_q85.png
+
+475 | Klimmzug | assets/catalog/images/wger-475-323.jpg
+Imobard | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/475/b0554016-16fd-4dbe-be47-a2a17d16ae0e.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/475/b0554016-16fd-4dbe-be47-a2a17d16ae0e.jpg.400x400_q85.jpg
+Autorhistorie: Imobard
+
+478 | Push Press mit Kurzhanteln | assets/catalog/images/wger-478-331.jpg
+philip | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/478/70a2d72c-a822-45f3-8de2-54ea85951b84.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/478/70a2d72c-a822-45f3-8de2-54ea85951b84.jpg.400x400_q85.jpg
+Autorhistorie: philip
+
+484 | Rack-Pull | assets/catalog/images/wger-484-145.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/161/Dead-lifts-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/161/Dead-lifts-2.png.400x400_q85.jpg
+
+484 | Rack-Pull | assets/catalog/images/wger-484-146.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/161/Dead-lifts-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/161/Dead-lifts-1.png.400x400_q85.jpg
+
+487 | Vorgebeugtes Seitheben im Sitzen | assets/catalog/images/wger-487-218.jpg
+cshep442 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/487/ad724e5c-b1ed-49e8-9279-a17545b0dd0b.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/487/ad724e5c-b1ed-49e8-9279-a17545b0dd0b.png.400x400_q85.jpg
+Autorhistorie: cshep442
+
+487 | Vorgebeugtes Seitheben im Sitzen | assets/catalog/images/wger-487-219.jpg
+cshep442 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/487/692c598c-0493-42a5-be8b-b9d2e9adcd00.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/487/692c598c-0493-42a5-be8b-b9d2e9adcd00.png.400x400_q85.jpg
+Autorhistorie: cshep442
+
+507 | Rumänisches Kreuzheben | assets/catalog/images/wger-507-715.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/507/13d526ab-12fc-461e-828a-051dd7c13fb1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/507/13d526ab-12fc-461e-828a-051dd7c13fb1.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+513 | T-Bar-Rudern (breit) | assets/catalog/images/wger-513-77.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/106/T-bar-row-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/106/T-bar-row-1.png.400x400_q85.png
+
+513 | T-Bar-Rudern (breit) | assets/catalog/images/wger-513-79.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/106/T-bar-row-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/106/T-bar-row-2.png.400x400_q85.png
+
+537 | Kurzhantel-Schrägbankdrücken | assets/catalog/images/wger-537-105.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/16/Incline-press-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/16/Incline-press-1.png.400x400_q85.png
+
+537 | Kurzhantel-Schrägbankdrücken | assets/catalog/images/wger-537-457.jpg
+erikocobra | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/537/9f3c7817-3e3d-417d-8b08-2c0a1aa5fe03.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/537/9f3c7817-3e3d-417d-8b08-2c0a1aa5fe03.jpg.400x400_q85.jpg
+Originaltitel: Incline Dumbbell Press
+Autorhistorie: erikocobra
+
+537 | Kurzhantel-Schrägbankdrücken | assets/catalog/images/wger-537-704.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/537/d44aeb87-d654-4033-ad2a-368946b0a97e.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/537/d44aeb87-d654-4033-ad2a-368946b0a97e.png.400x400_q85.png
+Originaltitel: Press Inclinado Con Mancuernas
+Von wger als KI-generiert gekennzeichnet.
+
+537 | Kurzhantel-Schrägbankdrücken | assets/catalog/images/wger-537-106.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/16/Incline-press-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/16/Incline-press-2.png.400x400_q85.png
+
+538 | Langhantel-Schrägbankdrücken | assets/catalog/images/wger-538-129.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/41/Incline-bench-press-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/41/Incline-bench-press-1.png.400x400_q85.jpg
+
+538 | Langhantel-Schrägbankdrücken | assets/catalog/images/wger-538-130.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/41/Incline-bench-press-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/41/Incline-bench-press-2.png.400x400_q85.jpg
+
+538 | Langhantel-Schrägbankdrücken | assets/catalog/images/wger-538-387.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/538/a1c23996-c8aa-42e3-9dfc-bed0654d849f.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/538/a1c23996-c8aa-42e3-9dfc-bed0654d849f.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+539 | Schrägbankdrücken an der Multipresse | assets/catalog/images/wger-539-107.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/61/Close-grip-bench-press-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/61/Close-grip-bench-press-1.png.400x400_q85.png
+
+539 | Schrägbankdrücken an der Multipresse | assets/catalog/images/wger-539-108.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/61/Close-grip-bench-press-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/61/Close-grip-bench-press-2.png.400x400_q85.png
+
+543 | Schulterdrücken an der Maschine | assets/catalog/images/wger-543-195.png
+wger.de | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/53/Shoulder-press-machine-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/53/Shoulder-press-machine-2.png.400x400_q85.png
+
+543 | Schulterdrücken an der Maschine | assets/catalog/images/wger-543-196.png
+wger.de | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/53/Shoulder-press-machine-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/53/Shoulder-press-machine-1.png.400x400_q85.png
+
+566 | Schulterdrücken (Langhantel) | assets/catalog/images/wger-566-171.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/119/seated-barbell-shoulder-press-large-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/119/seated-barbell-shoulder-press-large-1.png.400x400_q85.jpg
+
+566 | Schulterdrücken (Langhantel) | assets/catalog/images/wger-566-172.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/119/seated-barbell-shoulder-press-large-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/119/seated-barbell-shoulder-press-large-2.png.400x400_q85.jpg
+
+567 | Schulterdrücken mit Kurzhanteln | assets/catalog/images/wger-567-173.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/123/dumbbell-shoulder-press-large-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/123/dumbbell-shoulder-press-large-1.png.400x400_q85.jpg
+
+567 | Schulterdrücken mit Kurzhanteln | assets/catalog/images/wger-567-174.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/123/dumbbell-shoulder-press-large-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/123/dumbbell-shoulder-press-large-2.png.400x400_q85.jpg
+
+570 | Schulterzucken | assets/catalog/images/wger-570-658.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/570/68b4a33f-40f1-4dda-b56c-a2e20ed13903.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/570/68b4a33f-40f1-4dda-b56c-a2e20ed13903.jpg.400x400_q85.png
+
+571 | Shrugs mit Langhantel | assets/catalog/images/wger-571-43.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/150/Barbell-shrugs-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/150/Barbell-shrugs-1.png.400x400_q85.png
+
+571 | Shrugs mit Langhantel | assets/catalog/images/wger-571-44.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/150/Barbell-shrugs-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/150/Barbell-shrugs-2.png.400x400_q85.png
+
+572 | Shrugs mit Kurzhanteln | assets/catalog/images/wger-572-39.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/151/Dumbbell-shrugs-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/151/Dumbbell-shrugs-2.png.400x400_q85.jpg
+
+572 | Shrugs mit Kurzhanteln | assets/catalog/images/wger-572-585.jpg
+AlucardEvil40 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/572/9e730259-1dcd-4b5e-b4cc-9ebc0cfda75c.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/572/9e730259-1dcd-4b5e-b4cc-9ebc0cfda75c.webp.400x400_q85.jpg
+Autorhistorie: AlucardEvil40
+
+572 | Shrugs mit Kurzhanteln | assets/catalog/images/wger-572-40.jpg
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/151/Dumbbell-shrugs-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/151/Dumbbell-shrugs-1.png.400x400_q85.jpg
+
+576 | Seitlicher Crunch | assets/catalog/images/wger-576-147.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/176/Cross-body-crunch-1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/176/Cross-body-crunch-1.png.400x400_q85.png
+
+576 | Seitlicher Crunch | assets/catalog/images/wger-576-148.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/176/Cross-body-crunch-2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/176/Cross-body-crunch-2.png.400x400_q85.png
+
+622 | Stehendes Wadenheben | assets/catalog/images/wger-622-437.jpg
+clafal | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/622/9a429bd0-afd3-4ad0-8043-e9beec901c81.jpeg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/622/9a429bd0-afd3-4ad0-8043-e9beec901c81.jpeg.400x400_q85.jpg
+Autorhistorie: clafal
+
+622 | Stehendes Wadenheben | assets/catalog/images/wger-622-438.jpg
+clafal | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/622/d6d57067-97de-462e-a8bb-15228d730323.jpeg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/622/d6d57067-97de-462e-a8bb-15228d730323.jpeg.400x400_q85.jpg
+Autorhistorie: clafal
+
+622 | Stehendes Wadenheben | assets/catalog/images/wger-622-439.jpg
+clafal | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/622/0705bc22-fadd-4c19-9c94-649a0b1f927f.jpeg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/622/0705bc22-fadd-4c19-9c94-649a0b1f927f.jpeg.400x400_q85.jpg
+Autorhistorie: clafal
+
+630 | Sumo-Kreuzheben | assets/catalog/images/wger-630-571.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/630/b0f0c7d8-5878-4d9e-b820-21acc013741d.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/630/b0f0c7d8-5878-4d9e-b820-21acc013741d.webp.400x400_q85.png
+
+659 | Trizeps-Seildrücken am Kabelzug | assets/catalog/images/wger-659-395.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/659/a60452f1-e2ea-43fe-baa6-c1a2208d060c.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/659/a60452f1-e2ea-43fe-baa6-c1a2208d060c.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+691 | Aufrechtes Rudern an der Multipresse | assets/catalog/images/wger-691-416.jpg
+anto.kreegyr | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/691/297d4ce1-7e9e-4adb-8f5c-7d54054be885.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/691/297d4ce1-7e9e-4adb-8f5c-7d54054be885.jpg.400x400_q85.jpg
+Autorhistorie: anto.kreegyr
+
+691 | Aufrechtes Rudern an der Multipresse | assets/catalog/images/wger-691-417.jpg
+anto.kreegyr | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/691/72bb8231-8994-453f-8a3f-85b061dcffb8.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/691/72bb8231-8994-453f-8a3f-85b061dcffb8.jpg.400x400_q85.jpg
+Autorhistorie: anto.kreegyr
+
+691 | Aufrechtes Rudern an der Multipresse | assets/catalog/images/wger-691-418.jpg
+anto.kreegyr | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/691/141711a2-58dc-47f7-b30c-968256953198.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/691/141711a2-58dc-47f7-b30c-968256953198.jpg.400x400_q85.jpg
+Autorhistorie: anto.kreegyr
+
+693 | Aufrechtes Rudern mit SZ-Stange | assets/catalog/images/wger-693-564.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/693/05c91bd2-7814-40b6-b2d1-51ae942b8321.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/693/05c91bd2-7814-40b6-b2d1-51ae942b8321.png.400x400_q85.jpg
+
+694 | Aufrechtes Rudern mit Kurzhanteln | assets/catalog/images/wger-694-220.jpg
+cshep442 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/694/119e6823-6960-4341-a9e1-aaf78d7fb57c.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/694/119e6823-6960-4341-a9e1-aaf78d7fb57c.png.400x400_q85.jpg
+Autorhistorie: cshep442
+
+694 | Aufrechtes Rudern mit Kurzhanteln | assets/catalog/images/wger-694-221.jpg
+cshep442 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/694/2e69c005-b241-4806-8557-fc5a4d5ee44d.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/694/2e69c005-b241-4806-8557-fc5a4d5ee44d.png.400x400_q85.jpg
+Autorhistorie: cshep442
+
+804 | Sloper-Hängen am Fingerboard | assets/catalog/images/wger-804-673.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/804/6f4b8bd9-fa05-49de-870b-1f79b595ce89.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/804/6f4b8bd9-fa05-49de-870b-1f79b595ce89.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+805 | Trizeps-Seildrücken am Kabelzug | assets/catalog/images/wger-805-666.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/805/7a437824-e2cc-46e1-804a-674f0ea31d25.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/805/7a437824-e2cc-46e1-804a-674f0ea31d25.png.400x400_q85.png
+
+822 | Reverse Butterfly am Kabel | assets/catalog/images/wger-822-216.jpg
+cshep442 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/822/74affc0d-03b6-4f33-b5f4-a822a2615f68.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/822/74affc0d-03b6-4f33-b5f4-a822a2615f68.png.400x400_q85.jpg
+Autorhistorie: cshep442
+
+822 | Reverse Butterfly am Kabel | assets/catalog/images/wger-822-217.jpg
+cshep442 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/822/6a770e5d-cd62-4754-a18c-eebe2103d7c5.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/822/6a770e5d-cd62-4754-a18c-eebe2103d7c5.png.400x400_q85.jpg
+Autorhistorie: cshep442
+
+828 | Reverse Fly auf der Schrägbank | assets/catalog/images/wger-828-214.jpg
+cshep442 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/828/2e959dab-f39b-4c7c-9063-eb43064ab5eb.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/828/2e959dab-f39b-4c7c-9063-eb43064ab5eb.png.400x400_q85.jpg
+Autorhistorie: cshep442
+
+828 | Reverse Fly auf der Schrägbank | assets/catalog/images/wger-828-215.jpg
+cshep442 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/828/abfc7700-fadf-4f2d-ac84-e045e590a2fe.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/828/abfc7700-fadf-4f2d-ac84-e045e590a2fe.png.400x400_q85.jpg
+Autorhistorie: cshep442
+
+909 | Reverse Nordic Curl | assets/catalog/images/wger-909-677.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/909/159222d9-c1e4-46ae-89ee-6a2dfaab978d.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/909/159222d9-c1e4-46ae-89ee-6a2dfaab978d.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+912 | Kabelzug-Curls mit gerader Stange | assets/catalog/images/wger-912-679.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/912/e10a034f-6370-4dd6-b1c2-416b27844529.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/912/e10a034f-6370-4dd6-b1c2-416b27844529.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+915 | Lenkrad-Drehen (Bus Drivers) | assets/catalog/images/wger-915-692.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/915/fe8ebece-dff8-4700-b84c-9110e2e074f5.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/915/fe8ebece-dff8-4700-b84c-9110e2e074f5.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+916 | Schulterdrücken an der Multipresse | assets/catalog/images/wger-916-693.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/916/9bf7555a-fec6-43a9-b343-aae496744e5e.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/916/9bf7555a-fec6-43a9-b343-aae496744e5e.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+925 | Schrägbankdrücken an der Multipresse | assets/catalog/images/wger-925-690.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/925/67dbb1c9-b378-46f9-adb6-1f55b3d3007a.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/925/67dbb1c9-b378-46f9-adb6-1f55b3d3007a.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+926 | Butterfly-Maschine | assets/catalog/images/wger-926-691.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/926/ae9deb5d-a1e9-4c30-b1e3-c128ba5d4969.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/926/ae9deb5d-a1e9-4c30-b1e3-c128ba5d4969.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+927 | Fliegende am Schlingentrainer (TRX Chest Fly) | assets/catalog/images/wger-927-248.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/927/7b392101-9c47-4693-935e-a88b1887eec5.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/927/7b392101-9c47-4693-935e-a88b1887eec5.jpg.400x400_q85.jpg
+
+957 | Arm- und Beinheben im Vierfüßlerstand (Bird Dog) | assets/catalog/images/wger-957-271.png
+utkb | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/957/0fd94587-6021-4763-856e-7227f5fcba2a.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/957/0fd94587-6021-4763-856e-7227f5fcba2a.png.400x400_q85.png
+Autorhistorie: utkb
+
+958 | TRX-Bizepscurl | assets/catalog/images/wger-958-429.jpg
+cynomops | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/958/947ac249-475d-44ed-bed3-8dc433374f59.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/958/947ac249-475d-44ed-bed3-8dc433374f59.png.400x400_q85.jpg
+Autorhistorie: cynomops
+
+958 | TRX-Bizepscurl | assets/catalog/images/wger-958-430.jpg
+cynomops | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/958/95f2bbc4-2f95-476d-a9b8-81b333fe2ef5.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/958/95f2bbc4-2f95-476d-a9b8-81b333fe2ef5.png.400x400_q85.jpg
+Autorhistorie: cynomops
+
+958 | TRX-Bizepscurl | assets/catalog/images/wger-958-431.jpg
+cynomops | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/958/dfad24f7-3f6f-497c-8436-7dfd909bca3f.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/958/dfad24f7-3f6f-497c-8436-7dfd909bca3f.png.400x400_q85.jpg
+Autorhistorie: cynomops
+
+959 | TRX-Rudern | assets/catalog/images/wger-959-272.png
+clafal | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/959/53a5e008-bc31-4ee0-9463-69a858c2ec18.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/959/53a5e008-bc31-4ee0-9463-69a858c2ec18.png.400x400_q85.png
+Autorhistorie: clafal
+
+960 | Kettlebell Swing | assets/catalog/images/wger-960-669.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/960/da4d0560-da89-4bb5-b91f-746458fb04ad.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/960/da4d0560-da89-4bb5-b91f-746458fb04ad.png.400x400_q85.png
+
+975 | Einarmiger Kettlebell-Curl | assets/catalog/images/wger-975-668.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/975/41d9267a-99bc-4e94-b1c4-0e39fe7a968f.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/975/41d9267a-99bc-4e94-b1c4-0e39fe7a968f.png.400x400_q85.png
+
+976 | Klappmesser-Crunch mit Medizinball | assets/catalog/images/wger-976-671.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/976/94649ea6-bf58-4fd9-90c1-b2ec96ee20cd.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/976/94649ea6-bf58-4fd9-90c1-b2ec96ee20cd.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+977 | Box Squat | assets/catalog/images/wger-977-672.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/977/3124c091-6395-4377-96c5-56048b627ceb.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/977/3124c091-6395-4377-96c5-56048b627ceb.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+978 | Knieheben an der Klimmzugstange | assets/catalog/images/wger-978-664.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/978/d3ffe51f-7eb8-4cc9-9eae-105847af3005.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/978/d3ffe51f-7eb8-4cc9-9eae-105847af3005.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+979 | Beinheben an der Klimmzugstange | assets/catalog/images/wger-979-678.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/979/27097a3a-5749-428d-b94c-6082afe390f6.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/979/27097a3a-5749-428d-b94c-6082afe390f6.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+981 | Step-ups (Aufsteiger) | assets/catalog/images/wger-981-667.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/981/f9377a7e-eb58-4cca-b805-2d36863aeb03.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/981/f9377a7e-eb58-4cca-b805-2d36863aeb03.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+983 | High Knees (Kniehebellauf) | assets/catalog/images/wger-983-676.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/983/16245344-9957-4a24-8d61-f9939ed5f964.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/983/16245344-9957-4a24-8d61-f9939ed5f964.png.400x400_q85.png
+
+984 | Ausfallschritte (Lunges) | assets/catalog/images/wger-984-364.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/984/5c7ffe68-e7b2-47f3-a22a-f9cc28640432.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/984/5c7ffe68-e7b2-47f3-a22a-f9cc28640432.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+988 | Bulgarian Split Squat (links) | assets/catalog/images/wger-988-383.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/988/6283b258-a4d7-4833-84f7-a38987022d3d.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/988/6283b258-a4d7-4833-84f7-a38987022d3d.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+990 | Glute Kickback im Vierfüßlerstand | assets/catalog/images/wger-990-675.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/990/de20457c-914a-45c9-8cf9-0ad9739759a1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/990/de20457c-914a-45c9-8cf9-0ad9739759a1.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+999 | Reverse Lunges (Ausfallschritte nach hinten) | assets/catalog/images/wger-999-335.jpg
+philip | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/999/d0931eb3-8db0-4049-bb08-aa4036072056.jfif
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/999/d0931eb3-8db0-4049-bb08-aa4036072056.jfif.400x400_q85.jpg
+Autorhistorie: philip
+
+999 | Reverse Lunges (Ausfallschritte nach hinten) | assets/catalog/images/wger-999-336.jpg
+philip | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/999/8548b2d2-004d-48b4-95fd-b1b25f4e53d0.jfif
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/999/8548b2d2-004d-48b4-95fd-b1b25f4e53d0.jfif.400x400_q85.jpg
+Autorhistorie: philip
+
+1000 | Dips am Boden | assets/catalog/images/wger-1000-388.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1000/553266a8-a972-48c5-a014-b12afac66f65.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1000/553266a8-a972-48c5-a014-b12afac66f65.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+1002 | Kindhaltung (Child's Pose) | assets/catalog/images/wger-1002-684.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1002/ddf91765-8045-4087-bece-de17f33332ce.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1002/ddf91765-8045-4087-bece-de17f33332ce.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+1003 | Kettlebell-Kreuzheben | assets/catalog/images/wger-1003-685.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1003/772d6e47-3865-4944-9255-7435d0b06782.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1003/772d6e47-3865-4944-9255-7435d0b06782.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+1003 | Kettlebell-Kreuzheben | assets/catalog/images/wger-1003-686.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1003/a2b47fa8-79b4-4a21-920b-48765f562bc4.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1003/a2b47fa8-79b4-4a21-920b-48765f562bc4.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+1007 | Kopf drehen (Halswirbelsäulen-Rotation) | assets/catalog/images/wger-1007-687.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1007/757846d3-78e4-4068-bbca-62e567372c94.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1007/757846d3-78e4-4068-bbca-62e567372c94.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+1012 | Abwechselnde Kurzhantel-Bizepscurls | assets/catalog/images/wger-1012-406.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1012/8270fdb8-28f1-4eff-b410-af8642085b3f.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1012/8270fdb8-28f1-4eff-b410-af8642085b3f.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+1018 | Kopfneigen | assets/catalog/images/wger-1018-688.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1018/5bbd3879-b6fc-4aaa-9e8e-33ae9a688112.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1018/5bbd3879-b6fc-4aaa-9e8e-33ae9a688112.png.400x400_q85.png
+
+1018 | Kopfneigen | assets/catalog/images/wger-1018-689.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1018/5f84cb9b-2d3a-48ff-87ec-b3d3950841f1.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1018/5f84cb9b-2d3a-48ff-87ec-b3d3950841f1.png.400x400_q85.png
+
+1022 | Einarmiges Kurzhantelrudern im Stütz (Plank to Row) | assets/catalog/images/wger-1022-273.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1022/f74644fa-f43e-46bd-8603-6e3a2ee8ee2d.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1022/f74644fa-f43e-46bd-8603-6e3a2ee8ee2d.jpg.400x400_q85.jpg
+
+1022 | Einarmiges Kurzhantelrudern im Stütz (Plank to Row) | assets/catalog/images/wger-1022-274.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1022/eef8fb9d-ae72-4e23-81da-4d62f2734332.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1022/eef8fb9d-ae72-4e23-81da-4d62f2734332.jpg.400x400_q85.jpg
+
+1080 | Hindu-Liegestütze | assets/catalog/images/wger-1080-322.jpg
+Imobard | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1080/c4bf7ba1-6058-4d14-928f-7187885d5d57.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1080/c4bf7ba1-6058-4d14-928f-7187885d5d57.webp.400x400_q85.jpg
+Autorhistorie: Imobard
+
+1084 | Kurzhantel-Bodendrücken (Floor Press) | assets/catalog/images/wger-1084-324.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1084/91dd5a95-1c45-46f2-a074-de41b6ad599b.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1084/91dd5a95-1c45-46f2-a074-de41b6ad599b.jpg.400x400_q85.jpg
+
+1086 | Liegestütze mit engem Griff | assets/catalog/images/wger-1086-326.jpg
+philip | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1086/b2ee8d9b-0480-4992-8494-c223b37c2696.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1086/b2ee8d9b-0480-4992-8494-c223b37c2696.jpg.400x400_q85.jpg
+Autorhistorie: philip
+
+1087 | Hang Power Cleans mit Kurzhanteln | assets/catalog/images/wger-1087-327.jpg
+philip | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1087/d85f4e02-b20c-457c-bdfb-0b00e2d14150.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1087/d85f4e02-b20c-457c-bdfb-0b00e2d14150.jpg.400x400_q85.jpg
+Autorhistorie: philip
+
+1088 | Sumo-Kreuzheben mit Kurzhantel | assets/catalog/images/wger-1088-330.jpg
+philip | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1088/9f66b288-ce8f-4154-ba80-78fee267263c.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1088/9f66b288-ce8f-4154-ba80-78fee267263c.jpg.400x400_q85.jpg
+Autorhistorie: philip
+
+1089 | Russian Twist mit Medizinball | assets/catalog/images/wger-1089-333.jpg
+clafal | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1089/49f51716-535d-41dd-aeb5-cff5bb906bc1.jpeg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1089/49f51716-535d-41dd-aeb5-cff5bb906bc1.jpeg.400x400_q85.jpg
+Autorhistorie: clafal
+
+1091 | Plank Shoulder Taps (Schultertippen im Stütz) | assets/catalog/images/wger-1091-334.jpg
+clafal | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1091/50c8912d-54ef-46c9-99d1-633b6196aa1e.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1091/50c8912d-54ef-46c9-99d1-633b6196aa1e.jpg.400x400_q85.jpg
+Autorhistorie: clafal
+
+1098 | Vorgebeugtes Seitheben sitzend (Reverse Fly) | assets/catalog/images/wger-1098-342.jpg
+philip | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1098/fa5328a2-64cb-4afb-a283-b3d948ddaf3f.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1098/fa5328a2-64cb-4afb-a283-b3d948ddaf3f.jpg.400x400_q85.jpg
+Autorhistorie: philip
+
+1100 | Wall Balls (Medizinball-Wandwurf) | assets/catalog/images/wger-1100-343.jpg
+philip | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1100/ab203e0c-8220-4537-987c-871eb259d687.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1100/ab203e0c-8220-4537-987c-871eb259d687.jpg.400x400_q85.jpg
+Autorhistorie: philip
+
+1105 | Knieanziehen sitzend (Seated Knee Tuck) | assets/catalog/images/wger-1105-344.png
+utkb | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1105/36776818-799a-40bf-9eca-aebb3aa5008f.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1105/36776818-799a-40bf-9eca-aebb3aa5008f.png.400x400_q85.png
+Autorhistorie: utkb
+
+1109 | Konzentrationscurl am Kabelzug | assets/catalog/images/wger-1109-378.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1109/00b0a0bf-c14a-4f13-bb14-62c09030a1aa.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1109/00b0a0bf-c14a-4f13-bb14-62c09030a1aa.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+1112 | Decline-Liegestütze (Füße erhöht) | assets/catalog/images/wger-1112-357.png
+anon1337 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1112/81f40bee-4adf-4317-8476-1a87706e3031.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1112/81f40bee-4adf-4317-8476-1a87706e3031.png.400x400_q85.png
+Autorhistorie: anon1337
+
+1117 | Sitzendes Rudern am Kabelzug | assets/catalog/images/wger-1117-370.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1117/2555c4c3-a84d-47db-b83b-cbf721f12e45.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1117/2555c4c3-a84d-47db-b83b-cbf721f12e45.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+1117 | Sitzendes Rudern am Kabelzug | assets/catalog/images/wger-1117-374.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1117/e74255c0-67a0-4309-b78d-2d79e6ff8c11.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1117/e74255c0-67a0-4309-b78d-2d79e6ff8c11.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+1119 | Maschinenrudern im engen Griff | assets/catalog/images/wger-1119-376.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1119/9b138ad2-5b80-42a8-bfff-93a960444ffe.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1119/9b138ad2-5b80-42a8-bfff-93a960444ffe.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+1120 | Maschinenrudern im engen Untergriff | assets/catalog/images/wger-1120-377.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1120/df9a5256-e977-44d0-bc9c-b53253faeb22.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1120/df9a5256-e977-44d0-bc9c-b53253faeb22.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+1127 | Latzug mit engem Untergriff | assets/catalog/images/wger-1127-392.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1127/4942b7c0-6bda-4983-88e5-86547c3d445e.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1127/4942b7c0-6bda-4983-88e5-86547c3d445e.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+1131 | Gesäßstrecken am Kabelzug | assets/catalog/images/wger-1131-397.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1131/3bcf3024-2dcc-4995-9694-55aa2c2e4a9a.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1131/3bcf3024-2dcc-4995-9694-55aa2c2e4a9a.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+1136 | Latzug zur Brust mit neutralem Griff | assets/catalog/images/wger-1136-402.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1136/5778a8e9-c606-4843-89c8-9d9469eeb6e4.PNG
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1136/5778a8e9-c606-4843-89c8-9d9469eeb6e4.PNG.400x400_q85.jpg
+Autorhistorie: Franpol
+
+1137 | Überzüge am Kabelzug | assets/catalog/images/wger-1137-403.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1137/42f22229-c0a0-4bfc-aca6-66fe5e1ab10d.PNG
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1137/42f22229-c0a0-4bfc-aca6-66fe5e1ab10d.PNG.400x400_q85.jpg
+Autorhistorie: Franpol
+
+1138 | Latzug auf der Schrägbank | assets/catalog/images/wger-1138-404.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1138/6c35fd79-ef35-4cf3-abf5-9c969457b8d4.PNG
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1138/6c35fd79-ef35-4cf3-abf5-9c969457b8d4.PNG.400x400_q85.jpg
+Autorhistorie: Franpol
+
+1141 | Arabeske | assets/catalog/images/wger-1141-409.jpg
+cleen | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1141/c7be1cd1-46c5-4a86-a114-5f0fe861c3e0.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1141/c7be1cd1-46c5-4a86-a114-5f0fe861c3e0.jpg.400x400_q85.jpg
+Autorhistorie: cleen
+
+1143 | Rückenstrecken an der Maschine | assets/catalog/images/wger-1143-412.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1143/6e21cb6c-da09-4bcd-b9d2-1ef75237b763.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1143/6e21cb6c-da09-4bcd-b9d2-1ef75237b763.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+1185 | Trizepsdrücken am Kabelzug | assets/catalog/images/wger-1185-415.jpg
+anto.kreegyr | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1185/c5ca283d-8958-4fd8-9d59-a3f52a3ac66b.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1185/c5ca283d-8958-4fd8-9d59-a3f52a3ac66b.jpg.400x400_q85.jpg
+Autorhistorie: anto.kreegyr
+
+1186 | Einarmiges Kabelrudern vorgebeugt | assets/catalog/images/wger-1186-419.jpg
+anto.kreegyr | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1186/1987a039-cf35-437e-bbdc-40c53dd7d053.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1186/1987a039-cf35-437e-bbdc-40c53dd7d053.jpg.400x400_q85.jpg
+Autorhistorie: anto.kreegyr
+
+1188 | Seitbeugen mit Kurzhantel | assets/catalog/images/wger-1188-421.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1188/43e714e4-b736-4f3a-8ab4-97821fdff86a.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1188/43e714e4-b736-4f3a-8ab4-97821fdff86a.jpg.400x400_q85.jpg
+
+1192 | Alternierende Bizeps-Curls mit Kurzhanteln | assets/catalog/images/wger-1192-425.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1192/651a4535-8210-4dbd-8f06-61d95fdd9963.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1192/651a4535-8210-4dbd-8f06-61d95fdd9963.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+1193 | Russian Twist mit Kurzhantel | assets/catalog/images/wger-1193-426.png
+lion | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1193/70ca5d80-3847-4a8c-8882-c6e9e485e29e.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1193/70ca5d80-3847-4a8c-8882-c6e9e485e29e.png.400x400_q85.png
+Autorhistorie: lion
+
+1194 | Pallof Press am Kabelzug | assets/catalog/images/wger-1194-717.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1194/34c03421-0803-4859-a2b0-5710f2bd94cd.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1194/34c03421-0803-4859-a2b0-5710f2bd94cd.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+1194 | Pallof Press am Kabelzug | assets/catalog/images/wger-1194-427.png
+prevail90 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1194/074e1766-4208-4a67-a211-9721772d99b0.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1194/074e1766-4208-4a67-a211-9721772d99b0.png.400x400_q85.png
+Autorhistorie: prevail90
+
+1194 | Pallof Press am Kabelzug | assets/catalog/images/wger-1194-716.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1194/0506cb82-b7d6-4e1a-92c9-cfbcfbcd5776.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1194/0506cb82-b7d6-4e1a-92c9-cfbcfbcd5776.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+1198 | Körpergewichtsrudern (Inverted Row) | assets/catalog/images/wger-1198-428.jpg
+Gavru | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1198/864906ac-4ac7-4e52-a886-c6bb97950a9f.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1198/864906ac-4ac7-4e52-a886-c6bb97950a9f.jpg.400x400_q85.jpg
+Autorhistorie: Gavru
+
+1217 | Finger-Liegestütze | assets/catalog/images/wger-1217-440.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1217/590e65db-de60-4727-b7eb-55f80af56043.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1217/590e65db-de60-4727-b7eb-55f80af56043.png.400x400_q85.png
+
+1223 | Klatschen über Kopf | assets/catalog/images/wger-1223-441.png
+Lynn_McIntyre | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1223/bf20836a-23b0-4f50-8b98-cfdd97684527.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1223/bf20836a-23b0-4f50-8b98-cfdd97684527.webp.400x400_q85.png
+Originaltitel: Claps over the head
+Objektseite: https://www.lyfta.app/exercise/overhead-clap--9mu
+Autorhistorie: Lynn_McIntyre
+
+1226 | Kurzhantel-Bizeps-Curl mit Schulterdrücken | assets/catalog/images/wger-1226-444.jpg
+Lynn_McIntyre | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1226/a6154dbd-67a0-4a36-8748-0f5af3865e83.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1226/a6154dbd-67a0-4a36-8748-0f5af3865e83.jpg.400x400_q85.jpg
+Originaltitel: Dumbbell bicep curl to press
+Objektseite: https://www.google.it/search?hl=it&q=Dumbbell+bicep+curl+to+press&tbm=isch&dpr=2#imgrc=aTrt8hKAWIbPzM&imgdii=Pqr5Qm81Bk-vkM
+Autorhistorie: Lynn_McIntyre
+
+1230 | Trizepsdehnung links | assets/catalog/images/wger-1230-448.jpg
+anonymous | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1230/9fd1e2fd-f2c4-432d-b3ae-5e5f24085777.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1230/9fd1e2fd-f2c4-432d-b3ae-5e5f24085777.webp.400x400_q85.jpg
+Autorhistorie: anonymous
+
+1231 | Trizepsdehnung rechts | assets/catalog/images/wger-1231-449.jpg
+anonymous | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1231/b10457ce-5fa5-4d20-a32f-3c7100c6a9d9.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1231/b10457ce-5fa5-4d20-a32f-3c7100c6a9d9.webp.400x400_q85.jpg
+Autorhistorie: anonymous
+
+1232 | Stehende Bizepsdehnung links | assets/catalog/images/wger-1232-450.jpg
+anonymous | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1232/2b6de046-5806-49e3-bf36-b6fae16af021.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1232/2b6de046-5806-49e3-bf36-b6fae16af021.png.400x400_q85.jpg
+Autorhistorie: anonymous
+
+1233 | Stehende Bizepsdehnung rechts | assets/catalog/images/wger-1233-451.jpg
+anonymous | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1233/d7d6f9e1-7834-4cca-bd3b-f9def33ff44d.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1233/d7d6f9e1-7834-4cca-bd3b-f9def33ff44d.png.400x400_q85.jpg
+Autorhistorie: anonymous
+
+1239 | Stehende Wadendehnung | assets/catalog/images/wger-1239-452.jpg
+erikocobra | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1239/5026373a-a7b4-4e26-a0aa-c46634205196.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1239/5026373a-a7b4-4e26-a0aa-c46634205196.jpg.400x400_q85.jpg
+Originaltitel: Standing Calf Stretch
+Urheberprofil: https://www.flickr.com/photos/mdandersonfocused/
+Objektseite: https://www.flickr.com/photos/mdandersonfocused/
+Autorhistorie: erikocobra
+
+1243 | Beidbeiniges Wadenheben | assets/catalog/images/wger-1243-453.jpg
+erikocobra | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1243/53d4fabe-c994-4907-873f-8d82813a9832.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1243/53d4fabe-c994-4907-873f-8d82813a9832.png.400x400_q85.jpg
+Originaltitel: Double Leg Calf Raise
+Objektseite: https://commons.wikimedia.org/wiki/File:Exercise_Heel_Raise_Two_Legs.png
+Autorhistorie: erikocobra
+
+1274 | Wadendehnung sitzend | assets/catalog/images/wger-1274-454.png
+erikocobra | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1274/bcffdf52-3c36-4b0c-b787-fb84f20bf82d.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1274/bcffdf52-3c36-4b0c-b787-fb84f20bf82d.png.400x400_q85.png
+Originaltitel: Seated Calf Stretch (Dorsiflexion)
+Objektseite: https://www.tims.nhs.uk/wp-content/uploads/2020/06/6.18-TIMS-Calf-Muscle-Injury-Draft.pdf
+Autorhistorie: erikocobra
+
+1275 | Plantarflexions-Dehnung mit Band | assets/catalog/images/wger-1275-455.jpg
+erikocobra | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1275/0652d306-93eb-42f0-b564-7c3261ea809a.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1275/0652d306-93eb-42f0-b564-7c3261ea809a.png.400x400_q85.jpg
+Autorhistorie: erikocobra
+
+1283 | Schrägbank-Kurzhantelrudern mit Brustauflage | assets/catalog/images/wger-1283-459.jpg
+carlos3c | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1283/e7262f70-7512-408a-8d00-4c499ef632fc.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1283/e7262f70-7512-408a-8d00-4c499ef632fc.jpg.400x400_q85.jpg
+Objektseite: https://hivamf.tistory.com/entry/%EC%9D%B8%ED%81%B4%EB%9D%BC%EC%9D%B8-%EB%B2%A4%EC%B9%98-%EB%8D%A4%EB%B2%A8-%EB%A1%9C%EC%9A%B0Incline-Bench-Dumbbell-Row
+Autorhistorie: carlos3c
+
+1285 | Anfersen | assets/catalog/images/wger-1285-460.jpg
+painDpice | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1285/1ab8005d-41e4-4505-9a7d-5277d59bb3cd.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1285/1ab8005d-41e4-4505-9a7d-5277d59bb3cd.jpg.400x400_q85.jpg
+Originaltitel: Extension de genoux
+Objektseite: https://www.ete-indien-editions.fr/articles/comment-bien-echauffer-quand-on-est-senior/
+Autorhistorie: painDpice
+
+1290 | Langhantel-Curls im Obergriff | assets/catalog/images/wger-1290-423.jpg
+Franpol | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1290/c05818bf-1c81-46df-9f24-42e354265388.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1290/c05818bf-1c81-46df-9f24-42e354265388.png.400x400_q85.jpg
+Autorhistorie: Franpol
+
+1296 | Low-Cable Crossover | assets/catalog/images/wger-1296-462.jpg
+JackSparrow | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1296/c42782fe-337a-44f4-9079-7f6dedab4885.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1296/c42782fe-337a-44f4-9079-7f6dedab4885.png.400x400_q85.jpg
+Autorhistorie: JackSparrow
+
+1298 | Trizepsstrecken über Kreuz am hohen Kabelzug | assets/catalog/images/wger-1298-464.jpg
+JackSparrow | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1298/ec4b83ec-5a8f-4303-9050-99ec4389bc2a.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1298/ec4b83ec-5a8f-4303-9050-99ec4389bc2a.png.400x400_q85.jpg
+Autorhistorie: JackSparrow
+
+1307 | Unterarmstütz (Plank) | assets/catalog/images/wger-1307-714.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1307/321d796a-f394-40b8-a1ea-874bbed6ecee.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1307/321d796a-f394-40b8-a1ea-874bbed6ecee.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+1325 | Seitlicher Abdruck | assets/catalog/images/wger-1325-476.jpg
+cleen | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1325/d8372291-6725-452a-9711-6321c061e354.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1325/d8372291-6725-452a-9711-6321c061e354.jpg.400x400_q85.jpg
+Autorhistorie: cleen
+
+1333 | Unterarm-Curls im Untergriff | assets/catalog/images/wger-1333-481.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1333/89f43354-32e3-473a-9bcf-caca51f1a8e3.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1333/89f43354-32e3-473a-9bcf-caca51f1a8e3.webp.400x400_q85.png
+
+1336 | Trizepsdrücken über Kopf mit Kurzhantel | assets/catalog/images/wger-1336-484.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1336/ebf88217-df26-4ef7-94cb-f0c2220c6abe.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1336/ebf88217-df26-4ef7-94cb-f0c2220c6abe.webp.400x400_q85.png
+
+1338 | Frontheben mit Kurzhanteln | assets/catalog/images/wger-1338-486.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1338/9d157b4d-5af0-43c1-bd34-f52144ba1b54.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1338/9d157b4d-5af0-43c1-bd34-f52144ba1b54.webp.400x400_q85.png
+
+1348 | Rückenstrecken (Hyperextensions) | assets/catalog/images/wger-1348-496.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1348/a3769120-2445-49f2-97d3-afc1238bfc2a.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1348/a3769120-2445-49f2-97d3-afc1238bfc2a.webp.400x400_q85.png
+
+1353 | Hex Press mit Kurzhanteln | assets/catalog/images/wger-1353-501.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1353/138cb483-7d4d-4519-b029-63e4269810a6.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1353/138cb483-7d4d-4519-b029-63e4269810a6.webp.400x400_q85.png
+
+1363 | Faszienrolle (Blackroll) | assets/catalog/images/wger-1363-504.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1363/1dba566b-e799-4bde-abb0-c011a3c75e52.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1363/1dba566b-e799-4bde-abb0-c011a3c75e52.webp.400x400_q85.png
+
+1377 | Rumpfdrehung im Stehen | assets/catalog/images/wger-1377-513.jpg
+brucem | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1377/12e7a231-d36a-4992-bf57-ff7bfe0f3ae4.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1377/12e7a231-d36a-4992-bf57-ff7bfe0f3ae4.jpg.400x400_q85.jpg
+Originaltitel: Standing Torso Twist
+Objektseite: https://workoutguru.fit/exercises/standing-torso-twist-female-video-exercise-guide-tips-735512/
+Autorhistorie: brucem
+
+1378 | Seitheben am Kabelzug (einarmig) | assets/catalog/images/wger-1378-514.jpg
+carlos3c | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1378/7c1fcf34-fb7e-45e7-a0c1-51f296235315.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1378/7c1fcf34-fb7e-45e7-a0c1-51f296235315.jpg.400x400_q85.jpg
+Originaltitel: Girl doing one arm shoulder raise
+Urheberprofil: https://www.flickr.com/photos/ptpioneer/48317524901/
+Objektseite: https://commons.wikimedia.org/wiki/File:Girl_doing_one_arm_shoulder_raise.jpg
+Autorhistorie: carlos3c
+
+1387 | Hamstring-Kicks | assets/catalog/images/wger-1387-519.jpg
+captive0592 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1387/a2cf7eda-5540-4105-b30e-1c2f2679a6c7.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1387/a2cf7eda-5540-4105-b30e-1c2f2679a6c7.png.400x400_q85.jpg
+Originaltitel: raised leg
+Autorhistorie: captive0592
+
+1392 | Good Morning mit Körpergewicht | assets/catalog/images/wger-1392-66.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/1392/a02c9c7d-f42d-43e0-9946-1b99b014daee.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1392/a02c9c7d-f42d-43e0-9946-1b99b014daee.png.400x400_q85.png
+
+1392 | Good Morning mit Körpergewicht | assets/catalog/images/wger-1392-67.png
+Everkinetic | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/deed.en
+Original: https://wger.de/media/exercise-images/1392/af848376-3db3-4b16-a056-4aa936d49da4.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1392/af848376-3db3-4b16-a056-4aa936d49da4.png.400x400_q85.png
+
+1448 | Sitzender W-Curl mit Kurzhanteln | assets/catalog/images/wger-1448-561.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1448/2184e68c-32b5-413f-a7c1-4a2d1bb98c35.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1448/2184e68c-32b5-413f-a7c1-4a2d1bb98c35.png.400x400_q85.png
+
+1452 | Knie-zur-Brust-Dehnung | assets/catalog/images/wger-1452-639.png
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1452/85a6b9de-4eec-445b-8ebb-f1950b076aba.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1452/85a6b9de-4eec-445b-8ebb-f1950b076aba.png.400x400_q85.png
+Autorhistorie: Davidgj32
+
+1479 | Sit-Up mit Ellenbogenstoß | assets/catalog/images/wger-1479-565.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1479/0305d98e-0887-4c0c-8992-7c220814efc2.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1479/0305d98e-0887-4c0c-8992-7c220814efc2.webp.400x400_q85.png
+
+1521 | Pendel-Hackenschmidt | assets/catalog/images/wger-1521-523.jpg
+polloperro | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1521/e4e4aa78-3c96-4b1d-95c0-f9f73a0779d0.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1521/e4e4aa78-3c96-4b1d-95c0-f9f73a0779d0.webp.400x400_q85.jpg
+Autorhistorie: polloperro
+
+1551 | Liegestütz | assets/catalog/images/wger-1551-524.jpg
+Settebello | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1551/a6a9e561-3965-45c6-9f2b-ee671e1a3a45.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1551/a6a9e561-3965-45c6-9f2b-ee671e1a3a45.png.400x400_q85.jpg
+Originaltitel: Push-Up
+Autorhistorie: Settebello
+
+1554 | Liegestütz mit Klatschen | assets/catalog/images/wger-1554-526.jpg
+Settebello | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1554/49207a62-8799-4b47-8c0b-7bde02926f3d.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1554/49207a62-8799-4b47-8c0b-7bde02926f3d.png.400x400_q85.jpg
+Originaltitel: Clap Push-Up
+Autorhistorie: Settebello
+
+1556 | Devil's Press | assets/catalog/images/wger-1556-528.jpg
+Settebello | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1556/a23c820b-e08b-4911-a6a4-80f16c15d2e0.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1556/a23c820b-e08b-4911-a6a4-80f16c15d2e0.png.400x400_q85.jpg
+Originaltitel: Devil’s Press
+Autorhistorie: Settebello
+
+1567 | Hammercurl mit Kurzhanteln, abwechselnd | assets/catalog/images/wger-1567-539.png
+Mariano_O | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1567/0a8c155c-a48e-47e8-9df3-e39f025c6cad.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1567/0a8c155c-a48e-47e8-9df3-e39f025c6cad.png.400x400_q85.png
+Urheberprofil: https://www.simplyfitness.com/es/pages/hammer-curl
+Objektseite: https://www.simplyfitness.com/es/pages/hammer-curl
+Bearbeitungsquelle: https://www.simplyfitness.com/es/pages/hammer-curl
+Autorhistorie: Mariano_O
+
+1572 | Bird Dog | assets/catalog/images/wger-1572-545.jpg
+Settebello | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1572/3d14e761-a73d-49da-8804-f3016a7573ff.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1572/3d14e761-a73d-49da-8804-f3016a7573ff.png.400x400_q85.jpg
+Originaltitel: Bird Dog
+Autorhistorie: Settebello
+
+1573 | Bauchroller | assets/catalog/images/wger-1573-659.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1573/a9ab402b-61ef-4d60-b91a-df52bf7f41a9.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1573/a9ab402b-61ef-4d60-b91a-df52bf7f41a9.jpg.400x400_q85.png
+
+1573 | Bauchroller | assets/catalog/images/wger-1573-657.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1573/662db55d-68d0-4297-8215-3dcf6c21c778.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1573/662db55d-68d0-4297-8215-3dcf6c21c778.jpg.400x400_q85.png
+
+1573 | Bauchroller | assets/catalog/images/wger-1573-660.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1573/b8efea91-8fcb-4926-82a9-76c62b16925f.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1573/b8efea91-8fcb-4926-82a9-76c62b16925f.jpg.400x400_q85.png
+
+1581 | Kurzhantel-Scapular-Press (Trapez-Press) | assets/catalog/images/wger-1581-546.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1581/b71a6710-5798-4639-ac5a-22a2cdae2036.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1581/b71a6710-5798-4639-ac5a-22a2cdae2036.jpg.400x400_q85.jpg
+Objektseite: https://orthop.washington.edu/patient-care/articles/shoulder/home-exercises-for-the-unstable-shoulder.html
+
+1582 | Innenrotation in Seitenlage | assets/catalog/images/wger-1582-547.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1582/5094fe30-eea2-4269-b0de-4b8a20558fd7.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1582/5094fe30-eea2-4269-b0de-4b8a20558fd7.png.400x400_q85.jpg
+
+1604 | Seitlicher Ausfallschritt mit Kettlebell und Slider | assets/catalog/images/wger-1604-550.jpg
+RiccaBaro | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1604/7695428e-bfed-4021-b987-498d93153995.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1604/7695428e-bfed-4021-b987-498d93153995.png.400x400_q85.jpg
+Autorhistorie: RiccaBaro
+
+1612 | Sumo-Kreuzheben mit Kettlebell | assets/catalog/images/wger-1612-551.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1612/3dc33f57-2786-4305-8b91-e011d7055923.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1612/3dc33f57-2786-4305-8b91-e011d7055923.jpg.400x400_q85.jpg
+Originaltitel: Kettlebell sumo deadlift 1
+
+1612 | Sumo-Kreuzheben mit Kettlebell | assets/catalog/images/wger-1612-552.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1612/e719b872-d122-4e2d-be17-bd2babfe457a.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1612/e719b872-d122-4e2d-be17-bd2babfe457a.jpg.400x400_q85.jpg
+Originaltitel: Kettlebell Sumo deadlift 2
+
+1613 | Glute Kickback mit Widerstandsband | assets/catalog/images/wger-1613-553.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1613/a851fe9d-771f-44da-82f0-799e02ae3fd1.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1613/a851fe9d-771f-44da-82f0-799e02ae3fd1.jpg.400x400_q85.jpg
+Originaltitel: Patada de glúteo con banda elastica
+
+1615 | Laufband-Cardio | assets/catalog/images/wger-1615-556.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1615/7792295c-83b6-4ea8-9353-ce02f0ad2559.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1615/7792295c-83b6-4ea8-9353-ce02f0ad2559.jpg.400x400_q85.jpg
+Originaltitel: Treadmill
+
+1616 | Donkey Kicks mit Kurzhantel | assets/catalog/images/wger-1616-557.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1616/97e6fd98-2ca6-486f-b9b2-f0499fe38044.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1616/97e6fd98-2ca6-486f-b9b2-f0499fe38044.jpg.400x400_q85.jpg
+Originaltitel: Patada de burro con mancuerna
+
+1618 | Cardio auf dem Heimtrainer | assets/catalog/images/wger-1618-559.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1618/c18baedc-ff98-4fb2-b4f5-38a05c12f637.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1618/c18baedc-ff98-4fb2-b4f5-38a05c12f637.png.400x400_q85.png
+Originaltitel: Bicicleta estatica
+
+1620 | Sitzendes Wadenheben mit Kurzhanteln | assets/catalog/images/wger-1620-560.jpg
+AlucardEvil40 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1620/edd40e39-e337-4460-a8dd-6127d40ddd16.jpeg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1620/edd40e39-e337-4460-a8dd-6127d40ddd16.jpeg.400x400_q85.jpg
+Originaltitel: seated-dumbbell-calf-raise
+Objektseite: https://training.fit/exercise/seated-dumbbell-calf-raise/
+Autorhistorie: AlucardEvil40
+
+1621 | Einarmiges Rudern am Kabelzug | assets/catalog/images/wger-1621-521.jpg
+technofer | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1621/ca1bc68d-9c36-4dd3-8ec4-496c57b5c564.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1621/ca1bc68d-9c36-4dd3-8ec4-496c57b5c564.jpg.400x400_q85.jpg
+Originaltitel: remada unilateral
+Autorhistorie: technofer
+
+1621 | Einarmiges Rudern am Kabelzug | assets/catalog/images/wger-1621-576.png
+Rottekongen | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1621/1bf3ee54-207c-4b53-b057-15adc1dd6128.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1621/1bf3ee54-207c-4b53-b057-15adc1dd6128.png.400x400_q85.png
+Originaltitel: Unilateral cable row
+Autorhistorie: Rottekongen
+
+1634 | Kabel-Pullover-Rudern mit Seil | assets/catalog/images/wger-1634-574.png
+Rottekongen | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1634/9a4704d3-1b25-43e3-b244-3885f4d3db87.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1634/9a4704d3-1b25-43e3-b244-3885f4d3db87.png.400x400_q85.png
+Originaltitel: cable pullover/row
+Autorhistorie: Rottekongen
+
+1635 | Modifizierter Latzug | assets/catalog/images/wger-1635-575.png
+Rottekongen | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1635/b8c34e3a-7474-41ea-99e3-8d7fdb1e12d6.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1635/b8c34e3a-7474-41ea-99e3-8d7fdb1e12d6.png.400x400_q85.png
+Originaltitel: modified pulldown
+Autorhistorie: Rottekongen
+
+1637 | Einarmiges Rudern | assets/catalog/images/wger-1637-577.png
+Rottekongen | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1637/a1fbe83a-a3e5-49f6-a2c2-5d5b533c2be8.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1637/a1fbe83a-a3e5-49f6-a2c2-5d5b533c2be8.png.400x400_q85.png
+Originaltitel: single arm row
+Autorhistorie: Rottekongen
+
+1638 | Umsetzen und Drücken mit der Langhantel | assets/catalog/images/wger-1638-578.jpg
+Rottekongen | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1638/046c09b0-c35d-48d0-a552-39dd49f956d2.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1638/046c09b0-c35d-48d0-a552-39dd49f956d2.webp.400x400_q85.jpg
+Originaltitel: barbell clean and press
+Autorhistorie: Rottekongen
+
+1639 | Face Pull mit Kurzhanteln in vorgebeugter Haltung | assets/catalog/images/wger-1639-579.jpg
+AlucardEvil40 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1639/8927346e-f5ca-4795-bdf1-5ac9309401e7.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1639/8927346e-f5ca-4795-bdf1-5ac9309401e7.webp.400x400_q85.jpg
+Objektseite: https://liftmanual.com/dumbbell-bent-over-face-pull/
+Autorhistorie: AlucardEvil40
+
+1640 | Frontkniebeuge mit Kurzhanteln | assets/catalog/images/wger-1640-580.jpg
+AlucardEvil40 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1640/bdea82f1-15ef-4649-8b5a-1303cfc178e7.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1640/bdea82f1-15ef-4649-8b5a-1303cfc178e7.webp.400x400_q85.jpg
+Autorhistorie: AlucardEvil40
+
+1641 | Einbeiniges Kreuzheben mit Kettlebell | assets/catalog/images/wger-1641-581.jpg
+AlucardEvil40 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1641/68d9488d-2596-420f-be0f-52aa70732c83.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1641/68d9488d-2596-420f-be0f-52aa70732c83.webp.400x400_q85.jpg
+Autorhistorie: AlucardEvil40
+
+1642 | Hip Thrust mit Kurzhantel | assets/catalog/images/wger-1642-582.jpg
+AlucardEvil40 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1642/a81ad922-caf5-47f8-99b4-640cb0717436.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1642/a81ad922-caf5-47f8-99b4-640cb0717436.webp.400x400_q85.jpg
+Autorhistorie: AlucardEvil40
+
+1648 | Hantelscheiben-Crunch | assets/catalog/images/wger-1648-586.jpg
+AlucardEvil40 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1648/63ae02d6-6dd9-4e9e-84da-d4905e78a33c.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1648/63ae02d6-6dd9-4e9e-84da-d4905e78a33c.jpg.400x400_q85.jpg
+Autorhistorie: AlucardEvil40
+
+1650 | Seitneigung mit Kurzhantel | assets/catalog/images/wger-1650-588.jpg
+AlucardEvil40 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1650/1d7a5336-ec0b-4898-a474-78ba32789bf3.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1650/1d7a5336-ec0b-4898-a474-78ba32789bf3.webp.400x400_q85.jpg
+Autorhistorie: AlucardEvil40
+
+1651 | Rückwärtiger Ausfallschritt mit Kurzhanteln | assets/catalog/images/wger-1651-589.jpg
+AlucardEvil40 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1651/04ab2679-a04d-4d05-9c85-0d36e898328c.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1651/04ab2679-a04d-4d05-9c85-0d36e898328c.webp.400x400_q85.jpg
+Autorhistorie: AlucardEvil40
+
+1652 | Rumänisches Kreuzheben mit Kurzhanteln | assets/catalog/images/wger-1652-590.jpg
+AlucardEvil40 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1652/0306c8c0-70cc-45d4-92de-6fa72ceaa834.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1652/0306c8c0-70cc-45d4-92de-6fa72ceaa834.webp.400x400_q85.jpg
+Autorhistorie: AlucardEvil40
+
+1653 | Seitliche Kniebeuge mit Kurzhantel | assets/catalog/images/wger-1653-591.jpg
+AlucardEvil40 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1653/c10c4e17-1e14-4cf9-930b-cc3a614f15dd.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1653/c10c4e17-1e14-4cf9-930b-cc3a614f15dd.webp.400x400_q85.jpg
+Autorhistorie: AlucardEvil40
+
+1654 | Seitheben an der Maschine | assets/catalog/images/wger-1654-592.jpg
+roneydya | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1654/aa724a58-b3b5-4522-b278-1155416236a5.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1654/aa724a58-b3b5-4522-b278-1155416236a5.jpg.400x400_q85.jpg
+Originaltitel: Lateral wise
+Urheberprofil: https://fitnessvolt.com/wp-content/uploads/2022/11/Machine-Lateral-Raise-Exercise-Target-Muscle-750x500.jpg
+Objektseite: https://fitnessvolt.com/wp-content/uploads/2022/11/Machine-Lateral-Raise-Exercise-Target-Muscle-750x500.jpg
+Autorhistorie: roneydya
+
+1706 | Bulgarian Split Squat mit Kurzhanteln | assets/catalog/images/wger-1706-597.jpg
+AlucardEvil40 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1706/0c5243cc-2539-4005-aee0-d3a8c5d3a32c.jfif
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1706/0c5243cc-2539-4005-aee0-d3a8c5d3a32c.jfif.400x400_q85.jpg
+Autorhistorie: AlucardEvil40
+
+1725 | Rudern im Sitzen (Maschine) | assets/catalog/images/wger-1725-598.jpg
+barry | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1725/f0ebd44e-b8e1-400c-b598-ca371f3a07af.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1725/f0ebd44e-b8e1-400c-b598-ca371f3a07af.png.400x400_q85.jpg
+Autorhistorie: barry
+
+1726 | Überzug mit gestreckten Armen am Kabelzug | assets/catalog/images/wger-1726-599.jpg
+barry | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1726/2e7e541b-5f55-405a-ae78-3e71b3f42db4.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1726/2e7e541b-5f55-405a-ae78-3e71b3f42db4.png.400x400_q85.jpg
+Autorhistorie: barry
+
+1732 | Face Pulls mit Widerstandsband | assets/catalog/images/wger-1732-600.jpg
+54str | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1732/d13b9adb-968e-4f73-95e6-b16690bcf616.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1732/d13b9adb-968e-4f73-95e6-b16690bcf616.jpg.400x400_q85.jpg
+Originaltitel: Face pulls with yellow/green band
+Autorhistorie: 54str
+
+1733 | Isometrische Kniebeuge bis zum Muskelversagen | assets/catalog/images/wger-1733-601.jpg
+Tierrasverdes | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1733/4ef77069-beb2-4504-a4f3-b181d5f35212.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1733/4ef77069-beb2-4504-a4f3-b181d5f35212.png.400x400_q85.jpg
+Originaltitel: Sentadilla isometrica
+Autorhistorie: Tierrasverdes
+
+1734 | Einbeiniger Ausfallschritt mit Kettlebell | assets/catalog/images/wger-1734-602.jpg
+Tierrasverdes | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1734/782e2fbb-1267-476d-a817-14f3b83e0564.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1734/782e2fbb-1267-476d-a817-14f3b83e0564.png.400x400_q85.jpg
+Originaltitel: Zancada con pesa rusa a una pierna
+Autorhistorie: Tierrasverdes
+
+1735 | Einbeinige Beinpresse seitlich für das Gesäß | assets/catalog/images/wger-1735-603.jpg
+Tierrasverdes | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1735/43bca7d9-2333-43f3-8554-2d0b39fa2a07.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1735/43bca7d9-2333-43f3-8554-2d0b39fa2a07.png.400x400_q85.jpg
+Originaltitel: Press de gluteo a una pierna
+Autorhistorie: Tierrasverdes
+
+1736 | Einbeiniges Kreuzheben mit Kurzhantel | assets/catalog/images/wger-1736-604.jpg
+Tierrasverdes | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1736/aa724cc5-c485-4f3e-9d2a-0c6ae4baefbe.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1736/aa724cc5-c485-4f3e-9d2a-0c6ae4baefbe.png.400x400_q85.jpg
+Originaltitel: Peso muerto a una pierna con mancuerna
+Autorhistorie: Tierrasverdes
+
+1738 | Klimmzüge im neutralen Griff oder TRX-Rudern | assets/catalog/images/wger-1738-605.jpg
+54str | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1738/0529acdf-ede8-42a2-a3e5-8d0c57b7a0e1.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1738/0529acdf-ede8-42a2-a3e5-8d0c57b7a0e1.jpg.400x400_q85.jpg
+Autorhistorie: 54str
+
+1745 | Frontheben am Kabelzug mit kurzer Stange | assets/catalog/images/wger-1745-607.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1745/9c92843a-6b90-428b-a868-9af4b11bad38.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1745/9c92843a-6b90-428b-a868-9af4b11bad38.jpg.400x400_q85.jpg
+
+1747 | Kniebeuge an der Multipresse | assets/catalog/images/wger-1747-609.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1747/af9647dd-04ec-4adf-9c07-4e33edb77277.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1747/af9647dd-04ec-4adf-9c07-4e33edb77277.jpg.400x400_q85.jpg
+Originaltitel: Sentadilla multipower
+
+1748 | Hüftabduktion an der Maschine | assets/catalog/images/wger-1748-610.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1748/923a3ff7-c269-49bd-9f03-697151a40f06.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1748/923a3ff7-c269-49bd-9f03-697151a40f06.jpg.400x400_q85.jpg
+Originaltitel: Abduccion en maquina
+
+1801 | Tiefe Kniebeuge mit Langhantel | assets/catalog/images/wger-1801-615.jpg
+Workout Guru | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1801/60043328-1cfb-4289-9865-aaf64d5aaa28.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1801/60043328-1cfb-4289-9865-aaf64d5aaa28.jpg.400x400_q85.jpg
+Originaltitel: Barbell Squat
+Bearbeitungsquelle: https://workoutguru.fit/exercises/barbell-full-squat-video-exercise-guide-tips-004312/
+Autorhistorie: Workout Guru
+
+1801 | Tiefe Kniebeuge mit Langhantel | assets/catalog/images/wger-1801-616.jpg
+Workout Guru | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1801/68720d5e-f422-47ac-81e4-c7b51144d302.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1801/68720d5e-f422-47ac-81e4-c7b51144d302.jpg.400x400_q85.jpg
+Originaltitel: Barbell Squat (Female)
+Bearbeitungsquelle: https://workoutguru.fit/exercises/barbell-squat-female-video-exercise-guide-tips-359312/
+Autorhistorie: Workout Guru
+
+1804 | Wippen in die Sprunggelenk-Dorsalflexion | assets/catalog/images/wger-1804-617.jpg
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1804/691c69b8-c3db-4177-8435-dd3a97d88542.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1804/691c69b8-c3db-4177-8435-dd3a97d88542.webp.400x400_q85.jpg
+Autorhistorie: Davidgj32
+
+1824 | Tate Press mit Kurzhanteln | assets/catalog/images/wger-1824-736.jpg
+yuhonas/free-exercise-db | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
+Original: https://wger.de/media/exercise-images/1824/8e0dfec1-026e-4f95-926b-056d6c6c1333.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1824/8e0dfec1-026e-4f95-926b-056d6c6c1333.jpg.400x400_q85.jpg
+Originaltitel: Tate Press
+Objektseite: https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Tate_Press
+Autorhistorie: yuhonas/free-exercise-db
+
+1824 | Tate Press mit Kurzhanteln | assets/catalog/images/wger-1824-737.jpg
+yuhonas/free-exercise-db | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
+Original: https://wger.de/media/exercise-images/1824/0197fece-314f-4be6-b45e-79b7fe355054.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1824/0197fece-314f-4be6-b45e-79b7fe355054.jpg.400x400_q85.jpg
+Originaltitel: Tate Press
+Objektseite: https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Tate_Press
+Autorhistorie: yuhonas/free-exercise-db
+
+1830 | Ausfallschritt nach hinten mit Langhantel | assets/catalog/images/wger-1830-619.jpg
+hans | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1830/3b6c547c-ab3d-4472-93cf-561710279eab.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1830/3b6c547c-ab3d-4472-93cf-561710279eab.jpg.400x400_q85.jpg
+Autorhistorie: hans
+
+1831 | Hammer-Strength-Bankdrücken negativ (Decline) | assets/catalog/images/wger-1831-620.jpg
+hans | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1831/2d9d509f-707b-4132-961e-91a2459ca198.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1831/2d9d509f-707b-4132-961e-91a2459ca198.jpg.400x400_q85.jpg
+Autorhistorie: hans
+
+1835 | Sitzende Schulter-Außenrotation mit Kurzhantel | assets/catalog/images/wger-1835-621.jpg
+Nick E | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1835/ca4a0b7e-9fdd-4173-843a-f0392824abe1.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1835/ca4a0b7e-9fdd-4173-843a-f0392824abe1.jpg.400x400_q85.jpg
+Urheberprofil: https://www.nick-e.com
+Autorhistorie: Nick E
+
+1854 | Faszienrolle Wade | assets/catalog/images/wger-1854-622.jpg
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1854/ccd3c18e-c864-426f-8176-15dce14305e3.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1854/ccd3c18e-c864-426f-8176-15dce14305e3.webp.400x400_q85.jpg
+Autorhistorie: Davidgj32
+
+1855 | Faszienrolle Beinbeuger | assets/catalog/images/wger-1855-623.jpg
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1855/a6597ed8-1613-4458-ba56-4b63bc946a35.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1855/a6597ed8-1613-4458-ba56-4b63bc946a35.webp.400x400_q85.jpg
+Autorhistorie: Davidgj32
+
+1856 | Faszienrolle vorderer Schienbeinmuskel | assets/catalog/images/wger-1856-624.jpg
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1856/19c31c63-4968-4887-b8e6-4127be27fdde.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1856/19c31c63-4968-4887-b8e6-4127be27fdde.jpg.400x400_q85.jpg
+Autorhistorie: Davidgj32
+
+1857 | Faszienrolle IT-Band | assets/catalog/images/wger-1857-625.jpg
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1857/92291128-cc7e-4f70-9663-80840c516fc9.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1857/92291128-cc7e-4f70-9663-80840c516fc9.jpg.400x400_q85.jpg
+Autorhistorie: Davidgj32
+
+1858 | Faszienrolle Quadrizeps | assets/catalog/images/wger-1858-626.jpg
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1858/058b6fdb-8093-4b6d-a504-cbf869f3e3d3.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1858/058b6fdb-8093-4b6d-a504-cbf869f3e3d3.jpg.400x400_q85.jpg
+Autorhistorie: Davidgj32
+
+1859 | Faszienrolle Gesäßmuskel | assets/catalog/images/wger-1859-627.jpg
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1859/2465d5eb-c249-454d-93eb-58aa13bdc080.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1859/2465d5eb-c249-454d-93eb-58aa13bdc080.webp.400x400_q85.jpg
+Autorhistorie: Davidgj32
+
+1860 | Faszienrolle Adduktoren | assets/catalog/images/wger-1860-628.jpg
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1860/f0410e66-28d5-455f-90f3-d078e0988460.avif
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1860/f0410e66-28d5-455f-90f3-d078e0988460.avif.400x400_q85.jpg
+Autorhistorie: Davidgj32
+
+1861 | Seitliche Rumpfdehnung | assets/catalog/images/wger-1861-629.png
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1861/0ffe4e99-71ad-47fb-b98c-1f243faa0499.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1861/0ffe4e99-71ad-47fb-b98c-1f243faa0499.png.400x400_q85.png
+Autorhistorie: Davidgj32
+
+1862 | Hüftkreisen | assets/catalog/images/wger-1862-630.png
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1862/93d993f8-1d8c-4e21-99c6-08b2fe424a17.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1862/93d993f8-1d8c-4e21-99c6-08b2fe424a17.png.400x400_q85.png
+Autorhistorie: Davidgj32
+
+1863 | Hüft-Crossover | assets/catalog/images/wger-1863-631.png
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1863/5f29959d-0fd1-46d2-98b7-0c2cb5d9ee13.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1863/5f29959d-0fd1-46d2-98b7-0c2cb5d9ee13.png.400x400_q85.png
+Autorhistorie: Davidgj32
+
+1864 | Sprunggelenkkreisen | assets/catalog/images/wger-1864-632.png
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1864/5970cdd8-0123-4eba-a921-2157fb6adacf.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1864/5970cdd8-0123-4eba-a921-2157fb6adacf.png.400x400_q85.png
+Autorhistorie: Davidgj32
+
+1865 | Sprunggelenkmobilität mit Band | assets/catalog/images/wger-1865-633.png
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1865/c2c9848e-5094-4ed9-bd81-0831b6551483.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1865/c2c9848e-5094-4ed9-bd81-0831b6551483.png.400x400_q85.png
+Autorhistorie: Davidgj32
+
+1867 | Hüftbeugerdehnung | assets/catalog/images/wger-1867-635.png
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1867/767631e5-10d2-46b8-b03f-cc298f96963b.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1867/767631e5-10d2-46b8-b03f-cc298f96963b.png.400x400_q85.png
+Autorhistorie: Davidgj32
+
+1868 | Ausfallschritt mit Rumpfdrehung | assets/catalog/images/wger-1868-636.png
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1868/446e7065-215d-4a91-9da7-9416101442bb.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1868/446e7065-215d-4a91-9da7-9416101442bb.png.400x400_q85.png
+Autorhistorie: Davidgj32
+
+1869 | Vierer-Dehnung in Rückenlage (Figure Four) | assets/catalog/images/wger-1869-637.png
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1869/c49187bd-9f90-4a7a-b25e-1d50e857a104.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1869/c49187bd-9f90-4a7a-b25e-1d50e857a104.png.400x400_q85.png
+Autorhistorie: Davidgj32
+
+1870 | Beinbeugerdehnung in Rückenlage mit Band | assets/catalog/images/wger-1870-638.png
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1870/7465bbcf-3b86-42a6-8d2f-12a3d1f60a15.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1870/7465bbcf-3b86-42a6-8d2f-12a3d1f60a15.png.400x400_q85.png
+Autorhistorie: Davidgj32
+
+1872 | Taube (Pigeon Stretch) | assets/catalog/images/wger-1872-640.png
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1872/df982df1-512a-4eb9-acd9-68cc1c265df6.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1872/df982df1-512a-4eb9-acd9-68cc1c265df6.png.400x400_q85.png
+Autorhistorie: Davidgj32
+
+1874 | Läufer-Ausfallschritt-Dehnung | assets/catalog/images/wger-1874-642.png
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1874/66fca8a5-41e8-42d1-8776-5e46a4902650.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1874/66fca8a5-41e8-42d1-8776-5e46a4902650.png.400x400_q85.png
+Autorhistorie: Davidgj32
+
+1875 | IT-Band-Dehnung stehend | assets/catalog/images/wger-1875-643.png
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1875/e1128391-4b73-43a9-ab27-657d8bb43083.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1875/e1128391-4b73-43a9-ab27-657d8bb43083.png.400x400_q85.png
+Autorhistorie: Davidgj32
+
+1876 | Wadendehnung mit Abstützen | assets/catalog/images/wger-1876-644.png
+Davidgj32 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1876/ca7b3fe7-5908-4ec2-9d85-7fa1b80bb105.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1876/ca7b3fe7-5908-4ec2-9d85-7fa1b80bb105.png.400x400_q85.png
+Autorhistorie: Davidgj32
+
+1889 | Beinheben auf der Negativbank | assets/catalog/images/wger-1889-646.png
+nishant0712 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1889/bc51ef67-0c12-4340-a36c-42ef722778dd.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1889/bc51ef67-0c12-4340-a36c-42ef722778dd.png.400x400_q85.png
+Autorhistorie: nishant0712
+
+1893 | Langhantel-Überkopfdrücken | assets/catalog/images/wger-1893-647.png
+nishant0712 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1893/7dbad19e-0616-41fd-9d7d-3e21649c0eea.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1893/7dbad19e-0616-41fd-9d7d-3e21649c0eea.png.400x400_q85.png
+Autorhistorie: nishant0712
+
+1900 | Trizepsdrücken am Seil | assets/catalog/images/wger-1900-649.png
+nishant0712 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1900/a8243245-8f8f-4e2b-93ca-694d416cb11d.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1900/a8243245-8f8f-4e2b-93ca-694d416cb11d.png.400x400_q85.png
+Autorhistorie: nishant0712
+
+1901 | Umsetzen und Drücken | assets/catalog/images/wger-1901-650.jpg
+nishant0712 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1901/046f0f42-0ed5-48c5-a9ee-41de25e3b6a0.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1901/046f0f42-0ed5-48c5-a9ee-41de25e3b6a0.png.400x400_q85.jpg
+Autorhistorie: nishant0712
+
+1902 | Liegestütze mit Zusatzgewicht | assets/catalog/images/wger-1902-651.jpg
+nishant0712 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1902/d0c3f170-543c-4be4-bc70-5c6dc606406c.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1902/d0c3f170-543c-4be4-bc70-5c6dc606406c.png.400x400_q85.jpg
+Autorhistorie: nishant0712
+
+1916 | Tuck Planche (eingehockte Planche) | assets/catalog/images/wger-1916-653.jpg
+ISSACS | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1916/e7d97b4b-9fe4-4378-aea3-5a9d93b6eb8d.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1916/e7d97b4b-9fe4-4378-aea3-5a9d93b6eb8d.png.400x400_q85.jpg
+Originaltitel: Tuck planche
+Autorhistorie: ISSACS
+
+1922 | Kabelzug-Flyes im Sitzen | assets/catalog/images/wger-1922-654.jpg
+shushu | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1922/eb750ee5-3220-4128-aef1-5e2f1ccff40a.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1922/eb750ee5-3220-4128-aef1-5e2f1ccff40a.webp.400x400_q85.jpg
+Autorhistorie: shushu
+
+1947 | Kurzhantel-Reißen (Dumbbell Snatch) | assets/catalog/images/wger-1947-663.jpg
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1947/4201a9c0-f9e4-48ca-80f1-b46c7ffe5640.webp
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1947/4201a9c0-f9e4-48ca-80f1-b46c7ffe5640.webp.400x400_q85.jpg
+Objektseite: https://julielohre.com/single-arm-dumbbell-snatch/
+
+1962 | Step Jack (Hampelmann ohne Springen) | assets/catalog/images/wger-1962-698.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1962/74041371-1019-4f89-9ebe-cec792484a46.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1962/74041371-1019-4f89-9ebe-cec792484a46.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+1963 | Langsame Kniebeuge (Tempo Squat) | assets/catalog/images/wger-1963-699.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1963/db285682-1ab3-4be0-ae00-5117ecce1ee6.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1963/db285682-1ab3-4be0-ae00-5117ecce1ee6.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+1965 | Knieheben im Stand (Standing Knee Raise) | assets/catalog/images/wger-1965-700.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1965/03c08a42-dedb-4a46-8d15-acaf497a35a2.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1965/03c08a42-dedb-4a46-8d15-acaf497a35a2.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+1968 | Einarmiges Schulterdrücken mit Kurzhantel | assets/catalog/images/wger-1968-701.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1968/cd92e973-a0d9-4e5f-9011-5369012598d3.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1968/cd92e973-a0d9-4e5f-9011-5369012598d3.png.400x400_q85.png
+Von wger als KI-generiert gekennzeichnet.
+
+1971 | Mentzer-Latzug | assets/catalog/images/wger-1971-696.jpg
+Athlean-X | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1971/729af526-19a0-4d3d-a258-196c7575d139.jpg
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/1971/729af526-19a0-4d3d-a258-196c7575d139.jpg.400x400_q85.jpg
+Originaltitel: Mentzer pull down
+Autorhistorie: Athlean-X
+
+2452 | Handgelenkcurls mit Langhantel | assets/catalog/images/wger-2452-705.png
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/2452/f6262118-1e01-4a98-b8aa-1cc69d383311.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/2452/f6262118-1e01-4a98-b8aa-1cc69d383311.png.400x400_q85.png
+Originaltitel: Curl De Muñeca Con Barra
+Von wger als KI-generiert gekennzeichnet.
+
+2494 | Endgradige Kniestreckung mit Band (TKE) | assets/catalog/images/wger-2494-706.png
+Knickers1833 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/2494/02f1ae86-d374-4b5a-b314-a76c487ea1e9.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/2494/02f1ae86-d374-4b5a-b314-a76c487ea1e9.png.400x400_q85.png
+Autorhistorie: Knickers1833
+
+2494 | Endgradige Kniestreckung mit Band (TKE) | assets/catalog/images/wger-2494-707.png
+Knickers1833 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/2494/2213ff47-94e8-4884-919f-5af8a2fe9c0f.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/2494/2213ff47-94e8-4884-919f-5af8a2fe9c0f.png.400x400_q85.png
+Autorhistorie: Knickers1833
+
+2529 | Explosive Liegestütze | assets/catalog/images/wger-2529-709.jpg
+ege | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/2529/e97b7a36-3414-4c4f-9d66-fe37182e829b.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/2529/e97b7a36-3414-4c4f-9d66-fe37182e829b.png.400x400_q85.jpg
+Autorhistorie: ege
+
+2530 | Russische Liegestütze (Russian Push-Ups) | assets/catalog/images/wger-2530-710.jpg
+ege | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/2530/c39eccd5-c7a5-47cd-85c2-76cac547ad7c.png
+Verkleinerte Ausgabe: https://wger.de/media/exercise-images/2530/c39eccd5-c7a5-47cd-85c2-76cac547ad7c.png.400x400_q85.jpg
+Autorhistorie: ege
+1225 | Breite Bizeps-Curls mit Kurzhanteln | assets/catalog/images/wger-1225-443.gif
+Lynn_McIntyre | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1225/39a0b7e7-9780-425d-84f5-56d10d1690ac.gif
+Originaltitel: Dumbbell wide bicep curls
+Objektseite: https://www.menshealth.com/uk/how-tos/a748583/dumbbell-bicep-curls/
+Autorhistorie: Lynn_McIntyre
+
+1227 | Vorgebeugtes Kurzhantelrudern für die hintere Schulter | assets/catalog/images/wger-1227-445.gif
+Lynn_McIntyre | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1227/57415c3c-2963-4130-9f6f-79f6a96113b6.gif
+Autorhistorie: Lynn_McIntyre
+
+1519 | Trizepsstrecken über Kopf mit der SZ-Stange | assets/catalog/images/wger-1519-522.gif
+benjamin.yildiz@proton.me | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1519/fab7f641-27d4-40b5-8edd-1a0a137bfd94.gif
+Objektseite: https://indonesian-recipes.com/download/2030-version.html
+Autorhistorie: benjamin.yildiz@proton.me
+
+1593 | Split Squat an der Multipresse | assets/catalog/images/wger-1593-548.gif
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/1593/9815fcd6-cf40-4ddd-9b38-2eac25973de1.gif
+Originaltitel: Smith Machine Split Squat
+Urheberprofil: https://www.docteur-fitness.com/split-squat-a-la-smith-machine
+Objektseite: https://www.docteur-fitness.com/split-squat-a-la-smith-machine
+Bearbeitungsquelle: https://www.docteur-fitness.com/split-squat-a-la-smith-machine
+
+203 | Goblet Squat mit Kurzhantel | assets/catalog/images/wger-203-518.gif
+wger | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/deed.en
+Original: https://wger.de/media/exercise-images/203/300a44ac-4368-48e2-8b18-beea32ab915d.gif

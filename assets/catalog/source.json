@@ -1,0 +1,11 @@
+{
+  "source": "https://github.com/rfivesix/OpenExerciseDB",
+  "publishedCatalog": "https://rfivesix.github.io/OpenExerciseDB/exercises.json",
+  "version": "202612021235",
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T12:35:00+00:00",
+  "sourceSha256": "f3808dded3cb77523d34fd4c6a32b1fc44b51b8188383fde99dd72f6e7e292a3",
+  "attributionRevision": "a672f32bc544224d4870b2533d5f894a61b62cdf",
+  "license": "CC-BY-SA-4.0",
+  "activeExercises": 868
+}
