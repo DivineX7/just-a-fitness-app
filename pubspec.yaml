@@ -1,7 +1,7 @@
 name: fitness_app
-description: "Offline-Trainingsapp mit Übungs- und Gerätekatalog."
+description: "Offline workout tracker with an exercise and equipment catalog."
 publish_to: 'none'
-version: 0.11.0+16
+version: 0.13.0+22
 
 environment:
   sdk: ^3.14.2

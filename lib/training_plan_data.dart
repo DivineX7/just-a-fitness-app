@@ -3,6 +3,8 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'app_language.dart';
+import 'exercise_catalog.dart';
 import 'exercise_tracking.dart';
 import 'local_fitness_storage.dart';
 
@@ -21,12 +23,23 @@ class PlanExerciseSource {
   final ExerciseTracking tracking;
   final ExerciseLoadMode loadMode;
 
+  String get displayName => nameFor(AppLanguage.english);
+
+  String nameFor(AppLanguage language) => ExerciseCatalog.displaySourceName(
+    name: name,
+    exerciseId: exerciseId,
+    deviceId: deviceId,
+    language: language,
+  );
+
   factory PlanExerciseSource.fromJson(Object? json) {
     final fields = _record(json);
     final exerciseId = _optionalIdentifier(fields['exerciseId']);
     final deviceId = _optionalIdentifier(fields['deviceId']);
     if (exerciseId == null && deviceId == null) {
-      throw const FormatException('Die geplante Übung braucht eine Zuordnung.');
+      throw const FormatException(
+        'A planned exercise must reference an exercise or equipment.',
+      );
     }
     return PlanExerciseSource(
       name: _name(fields['name']),
@@ -53,25 +66,25 @@ class PlanExerciseSource {
     bool allowMissingTimedMetrics = false,
   }) {
     if (tracking.usesReps ? reps == null || reps < 1 : reps != null) {
-      throw const FormatException('Die Wiederholungen passen nicht zur Übung.');
+      throw const FormatException('The reps do not match the exercise.');
     }
     if ((!tracking.usesWeight && weightKg != null) ||
         (weightKg != null && (!weightKg.isFinite || weightKg < 0))) {
-      throw const FormatException('Das Gewicht ist ungültig.');
+      throw const FormatException('The weight is invalid.');
     }
     if ((!tracking.usesDuration && durationSeconds != null) ||
         (tracking.usesDuration &&
             durationSeconds == null &&
             !allowMissingTimedMetrics) ||
         (durationSeconds != null && durationSeconds < 1)) {
-      throw const FormatException('Die Zeit ist ungültig.');
+      throw const FormatException('The duration is invalid.');
     }
     if ((!tracking.usesDistance && distanceKm != null) ||
         (tracking.usesDistance &&
             distanceKm == null &&
             !allowMissingTimedMetrics) ||
         (distanceKm != null && (!distanceKm.isFinite || distanceKm <= 0))) {
-      throw const FormatException('Die Strecke ist ungültig.');
+      throw const FormatException('The distance is invalid.');
     }
   }
 }
@@ -99,7 +112,7 @@ class PlannedSetTarget {
         (weight != null && weight is! num) ||
         (duration != null && duration is! int) ||
         (distance != null && distance is! num)) {
-      throw const FormatException('Die Zielwerte sind ungültig.');
+      throw const FormatException('The set targets are invalid.');
     }
     return PlannedSetTarget(
       reps: reps as int?,
@@ -179,7 +192,9 @@ class PlannedExercise {
     final targets = setTargets;
     if (targets == null) return;
     if (targets.length != sets) {
-      throw const FormatException('Die Anzahl der Satzziele stimmt nicht.');
+      throw const FormatException(
+        'The set count does not match the number of set targets.',
+      );
     }
     for (final target in targets) {
       target._validate(source);
@@ -222,6 +237,11 @@ class TrainingDay {
     'exercises': exercises.map((exercise) => exercise._toJson()).toList(),
   };
 }
+
+String trainingDayLabel(
+  int index, {
+  AppLanguage language = AppLanguage.english,
+}) => language.text('Session ${index + 1}', 'Einheit ${index + 1}');
 
 class TrainingPlan {
   const TrainingPlan({
@@ -300,7 +320,7 @@ class TrainingPlanStore {
     final data = _record(jsonDecode(await file.readAsString()));
     if (data['version'] != _version) {
       throw const FormatException(
-        'Die Version der Trainingspläne ist unbekannt.',
+        'The workout plan data version is not supported.',
       );
     }
 
@@ -310,30 +330,28 @@ class TrainingPlanStore {
 
 Map<String, Object?> _record(Object? value) {
   if (value is! Map<String, Object?>) {
-    throw const FormatException(
-      'Ein gespeicherter Trainingsplan ist ungültig.',
-    );
+    throw const FormatException('A saved workout plan is invalid.');
   }
   return value;
 }
 
 List<T> _readList<T>(Object? value, T Function(Object?) decode) {
   if (value is! List<Object?>) {
-    throw const FormatException('Eine Liste im Trainingsplan ist ungültig.');
+    throw const FormatException('A list in the workout plan is invalid.');
   }
   return List<T>.unmodifiable(value.map(decode));
 }
 
 String _name(Object? value) {
   if (value is! String || value.trim().isEmpty) {
-    throw const FormatException('Ein Name im Trainingsplan fehlt.');
+    throw const FormatException('A name is missing from the workout plan.');
   }
   return value.trim();
 }
 
 String _identifier(Object? value) {
   if (value is! String || value.isEmpty || value != value.trim()) {
-    throw const FormatException('Eine Kennung im Trainingsplan ist ungültig.');
+    throw const FormatException('An ID in the workout plan is invalid.');
   }
   return value;
 }
@@ -343,9 +361,7 @@ String? _optionalIdentifier(Object? value) =>
 
 int _positiveInteger(Object? value) {
   if (value is! int || value < 1) {
-    throw const FormatException(
-      'Sätze und Wiederholungen müssen positiv sein.',
-    );
+    throw const FormatException('Sets and reps must be positive.');
   }
   return value;
 }

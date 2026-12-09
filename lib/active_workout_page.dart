@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'app_language.dart';
 import 'exercise_tracking.dart';
 import 'training_plan_data.dart';
 import 'workout_data.dart';
@@ -47,7 +48,7 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
   Future<void> _change(
     Future<WorkoutSession?> Function() operation, {
     bool close = false,
-    String failure = 'Die Änderung konnte nicht gespeichert werden.',
+    String? failure,
   }) async {
     if (_busy) return;
 
@@ -68,8 +69,17 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
       }
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(failure)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            failure ??
+                context.t(
+                  'Could not save the change.',
+                  'Die Änderung konnte nicht gespeichert werden.',
+                ),
+          ),
+        ),
+      );
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -88,8 +98,14 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
       return widget.store.swapExercise(_session.id, replacement.id, source);
     },
     failure: replacement == null
-        ? 'Die Übung konnte nicht hinzugefügt werden.'
-        : 'Das Gerät konnte nicht getauscht werden.',
+        ? context.t(
+            'Could not add the exercise.',
+            'Die Übung konnte nicht hinzugefügt werden.',
+          )
+        : context.t(
+            'Could not swap the equipment.',
+            'Das Gerät konnte nicht getauscht werden.',
+          ),
   );
 
   Future<void> _addSet(WorkoutExercise exercise) async {
@@ -120,7 +136,10 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
       () => useDraft
           ? _copyCurrentSet(exercise, last, draft)
           : widget.store.addSet(_session.id, exercise.id),
-      failure: 'Der Satz konnte nicht hinzugefügt werden.',
+      failure: context.t(
+        'Could not add the set.',
+        'Der Satz konnte nicht hinzugefügt werden.',
+      ),
     );
   }
 
@@ -229,29 +248,47 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
     WorkoutExercise exercise,
     WorkoutSet set,
     int number,
-  ) => _change(() async {
-    if (set.completed) {
+  ) => _change(
+    () async {
+      if (set.completed) {
+        final name = exercise.source.nameFor(context.appLanguage);
+        final confirmed = await _confirmRemoval(
+          title: context.t('Delete set?', 'Satz löschen?'),
+          message: context.t(
+            'Set $number of “$name” will be deleted from this workout.',
+            'Satz $number von „$name“ wird aus diesem Training gelöscht.',
+          ),
+          action: context.t('Delete set', 'Satz löschen'),
+        );
+        if (!mounted || !confirmed) return null;
+      }
+      return widget.store.removeSet(_session.id, exercise.id, set.id);
+    },
+    failure: context.t(
+      'Could not delete the set.',
+      'Der Satz konnte nicht gelöscht werden.',
+    ),
+  );
+
+  Future<void> _removeExercise(WorkoutExercise exercise) => _change(
+    () async {
+      final name = exercise.source.nameFor(context.appLanguage);
       final confirmed = await _confirmRemoval(
-        title: 'Satz löschen?',
-        message:
-            'Satz $number von „${exercise.source.name}“ wird aus diesem Training gelöscht.',
-        action: 'Satz löschen',
+        title: context.t('Remove exercise?', 'Übung entfernen?'),
+        message: context.t(
+          '“$name” and its sets will be removed from this workout.',
+          '„$name“ und alle zugehörigen Sätze werden aus diesem Training entfernt.',
+        ),
+        action: context.t('Remove exercise', 'Übung entfernen'),
       );
       if (!mounted || !confirmed) return null;
-    }
-    return widget.store.removeSet(_session.id, exercise.id, set.id);
-  }, failure: 'Der Satz konnte nicht gelöscht werden.');
-
-  Future<void> _removeExercise(WorkoutExercise exercise) => _change(() async {
-    final confirmed = await _confirmRemoval(
-      title: 'Übung entfernen?',
-      message:
-          '„${exercise.source.name}“ und alle zugehörigen Sätze werden aus diesem Training entfernt.',
-      action: 'Übung entfernen',
-    );
-    if (!mounted || !confirmed) return null;
-    return widget.store.removeExercise(_session.id, exercise.id);
-  }, failure: 'Die Übung konnte nicht entfernt werden.');
+      return widget.store.removeExercise(_session.id, exercise.id);
+    },
+    failure: context.t(
+      'Could not remove the exercise.',
+      'Die Übung konnte nicht entfernt werden.',
+    ),
+  );
 
   Future<bool> _confirmRemoval({
     required String title,
@@ -269,7 +306,7 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Abbrechen'),
+              child: Text(context.t('Cancel', 'Abbrechen')),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
@@ -291,14 +328,16 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
     final seconds = await showDialog<int>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Pausentimer'),
+        title: Text(context.t('Rest timer', 'Pausentimer')),
         content: Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
             for (final choice in choices)
               ChoiceChip(
-                label: Text(choice == 0 ? 'Aus' : _clockText(choice)),
+                label: Text(
+                  choice == 0 ? context.t('Off', 'Aus') : _clockText(choice),
+                ),
                 selected: _session.restSeconds == choice,
                 onSelected: (_) => Navigator.of(context).pop(choice),
               ),
@@ -307,7 +346,7 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Abbrechen'),
+            child: Text(context.t('Cancel', 'Abbrechen')),
           ),
         ],
       ),
@@ -319,7 +358,10 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
   Future<void> _finish() => _change(
     () => widget.store.finish(_session.id),
     close: true,
-    failure: 'Das Training konnte nicht abgeschlossen werden.',
+    failure: context.t(
+      'Could not finish the workout.',
+      'Das Training konnte nicht abgeschlossen werden.',
+    ),
   );
 
   Future<void> _discard() async {
@@ -327,16 +369,21 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Training verwerfen?'),
-        content: const Text('Dabei werden die Sätze dieser Einheit gelöscht.'),
+        title: Text(context.t('Discard workout?', 'Training verwerfen?')),
+        content: Text(
+          context.t(
+            'All sets in this workout will be deleted.',
+            'Alle Sätze in diesem Training werden gelöscht.',
+          ),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Abbrechen'),
+            child: Text(context.t('Cancel', 'Abbrechen')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Verwerfen'),
+            child: Text(context.t('Discard', 'Verwerfen')),
           ),
         ],
       ),
@@ -348,26 +395,31 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
         return null;
       },
       close: true,
-      failure: 'Das Training konnte nicht verworfen werden.',
+      failure: context.t(
+        'Could not discard the workout.',
+        'Das Training konnte nicht verworfen werden.',
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    const finishLabel = Text('Training abschließen');
+    final finishLabel = Text(
+      context.t('Finish workout', 'Training abschließen'),
+    );
     final finish = _busy || !_hasCompletedSet ? null : _finish;
     return PopScope(
       canPop: !_busy,
       child: Scaffold(
         appBar: AppBar(
           title: Text(
-            _session.name,
+            _session.nameFor(context.appLanguage),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
           actions: [
             IconButton(
-              tooltip: 'Pausentimer',
+              tooltip: context.t('Rest timer', 'Pausentimer'),
               onPressed: _busy ? null : _configureRest,
               icon: Icon(
                 _session.restSeconds > 0
@@ -377,11 +429,13 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
             ),
             PopupMenuButton<void>(
               enabled: !_busy,
-              tooltip: 'Trainingsoptionen',
+              tooltip: context.t('Workout options', 'Trainingsoptionen'),
               itemBuilder: (context) => [
                 PopupMenuItem(
                   onTap: _discard,
-                  child: const Text('Training verwerfen'),
+                  child: Text(
+                    context.t('Discard workout', 'Training verwerfen'),
+                  ),
                 ),
               ],
             ),
@@ -426,13 +480,23 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
                           FilledButton.icon(
                             onPressed: _busy ? null : () => _pickExercise(),
                             icon: const Icon(Icons.add_rounded),
-                            label: const Text('Übung oder Gerät hinzufügen'),
+                            label: Text(
+                              context.t(
+                                'Add exercise or equipment',
+                                'Übung oder Gerät hinzufügen',
+                              ),
+                            ),
                           )
                         else
                           OutlinedButton.icon(
                             onPressed: _busy ? null : () => _pickExercise(),
                             icon: const Icon(Icons.add_rounded),
-                            label: const Text('Übung oder Gerät hinzufügen'),
+                            label: Text(
+                              context.t(
+                                'Add exercise or equipment',
+                                'Übung oder Gerät hinzufügen',
+                              ),
+                            ),
                           ),
                       ],
                     ),
@@ -485,7 +549,7 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
                     spacing: 8,
                     children: [
                       Text(
-                        source.name,
+                        source.nameFor(context.appLanguage),
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       if (nextSet >= 0)
@@ -497,19 +561,26 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
                               ? null
                               : () => _pickExercise(replacement: exercise),
                           icon: const Icon(Icons.swap_horiz_rounded),
-                          label: const Text('Gerät tauschen'),
+                          label: Text(
+                            context.t('Swap equipment', 'Gerät tauschen'),
+                          ),
                         ),
                     ],
                   ),
                 ),
                 PopupMenuButton<bool>(
                   enabled: !_busy,
-                  tooltip: 'Übungsoptionen',
+                  tooltip: context.t('Exercise options', 'Übungsoptionen'),
                   onSelected: (_) => _removeExercise(exercise),
-                  itemBuilder: (context) => const [
+                  itemBuilder: (context) => [
                     PopupMenuItem(
                       value: true,
-                      child: Text('Übung aus Training entfernen'),
+                      child: Text(
+                        context.t(
+                          'Remove exercise from workout',
+                          'Übung aus Training entfernen',
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -526,6 +597,7 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
               set: set,
               tracking: source.tracking,
               loadMode: source.loadMode,
+              language: context.appLanguage,
               number: index + 1,
               emphasized: index == nextSet,
               onSave: _busy
@@ -539,7 +611,10 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
                   : (draft) => _appendSet(
                       exercise,
                       () => _copyCurrentSet(exercise, set, draft),
-                      failure: 'Der Satz konnte nicht kopiert werden.',
+                      failure: context.t(
+                        'Could not copy the set.',
+                        'Der Satz konnte nicht kopiert werden.',
+                      ),
                     ),
               onRemove: _busy
                   ? null
@@ -558,7 +633,7 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
                   ),
                   onPressed: _busy ? null : () => _addSet(exercise),
                   icon: const Icon(Icons.add_rounded),
-                  label: const Text('Satz hinzufügen'),
+                  label: Text(context.t('Add set', 'Satz hinzufügen')),
                 ),
                 if (hasEarlierSets)
                   TextButton.icon(
@@ -570,10 +645,15 @@ class _ActiveWorkoutPageState extends State<ActiveWorkoutPage> {
                         : () => _appendSet(
                             exercise,
                             () => _copyEarlierSet(exercise),
-                            failure: 'Der Satz konnte nicht kopiert werden.',
+                            failure: context.t(
+                              'Could not copy the set.',
+                              'Der Satz konnte nicht kopiert werden.',
+                            ),
                           ),
                     icon: const Icon(Icons.history_rounded),
-                    label: const Text('Älteren Satz kopieren'),
+                    label: Text(
+                      context.t('Copy a previous set', 'Älteren Satz kopieren'),
+                    ),
                   ),
               ],
             ),
@@ -590,6 +670,7 @@ class _WorkoutSetRow extends StatefulWidget {
     required this.set,
     required this.tracking,
     required this.loadMode,
+    required this.language,
     required this.number,
     required this.emphasized,
     required this.onSave,
@@ -601,6 +682,7 @@ class _WorkoutSetRow extends StatefulWidget {
   final WorkoutSet set;
   final ExerciseTracking tracking;
   final ExerciseLoadMode loadMode;
+  final AppLanguage language;
   final int number;
   final bool emphasized;
   final ValueChanged<WorkoutSetValues>? onSave;
@@ -615,7 +697,7 @@ class _WorkoutSetRow extends StatefulWidget {
 class _WorkoutSetRowState extends State<_WorkoutSetRow>
     with AutomaticKeepAliveClientMixin {
   final _form = GlobalKey<FormState>();
-  late final _inputs = _MeasurementInputs(widget.set);
+  late final _inputs = _MeasurementInputs(widget.set, widget.language);
 
   @override
   bool get wantKeepAlive => true;
@@ -623,7 +705,7 @@ class _WorkoutSetRowState extends State<_WorkoutSetRow>
   @override
   void didUpdateWidget(_WorkoutSetRow oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _inputs.update(oldWidget.set, widget.set);
+    _inputs.update(oldWidget.set, widget.set, widget.language);
   }
 
   @override
@@ -671,6 +753,7 @@ class _WorkoutSetRowState extends State<_WorkoutSetRow>
     super.build(context);
 
     final set = widget.set;
+    final language = widget.language;
     final previous = formatWorkoutMeasurements(
       reps: set.previousReps,
       weightKg: set.previousWeightKg,
@@ -678,16 +761,18 @@ class _WorkoutSetRowState extends State<_WorkoutSetRow>
       distanceKm: set.previousDistanceKm,
       loadMode: widget.loadMode,
       weightFirst: widget.tracking.usesReps,
+      language: language,
     );
-    final label = 'Satz ${widget.number}';
+    final number = widget.number;
+    final label = language.text('Set $number', 'Satz $number');
     final theme = Theme.of(context);
     final copy = IconButton(
-      tooltip: '$label kopieren',
+      tooltip: language.text('Copy set $number', 'Satz $number kopieren'),
       onPressed: widget.onCopy == null ? null : _copy,
       icon: const Icon(Icons.content_copy_rounded),
     );
     final remove = IconButton(
-      tooltip: '$label löschen',
+      tooltip: language.text('Delete set $number', 'Satz $number löschen'),
       onPressed: widget.onRemove,
       icon: const Icon(Icons.delete_outline_rounded),
     );
@@ -696,6 +781,7 @@ class _WorkoutSetRowState extends State<_WorkoutSetRow>
         set,
         loadMode: widget.loadMode,
         weightFirst: widget.tracking.usesReps,
+        language: language,
       );
       return Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
@@ -710,13 +796,19 @@ class _WorkoutSetRowState extends State<_WorkoutSetRow>
               children: [
                 Text('$label · $values', style: theme.textTheme.titleSmall),
                 Text(
-                  'Gespeichert',
+                  language.text('Saved', 'Gespeichert'),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.primary,
                   ),
                 ),
                 if (previous.isNotEmpty)
-                  Text('Zuletzt $previous', style: theme.textTheme.bodySmall),
+                  Text(
+                    language.text(
+                      'Last time: $previous',
+                      'Letztes Mal: $previous',
+                    ),
+                    style: theme.textTheme.bodySmall,
+                  ),
               ],
             ),
             Wrap(
@@ -726,7 +818,7 @@ class _WorkoutSetRowState extends State<_WorkoutSetRow>
                 TextButton(
                   style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
                   onPressed: widget.onCorrect,
-                  child: const Text('Korrigieren'),
+                  child: Text(language.text('Edit', 'Korrigieren')),
                 ),
                 remove,
               ],
@@ -741,10 +833,11 @@ class _WorkoutSetRowState extends State<_WorkoutSetRow>
       _inputs,
       widget.tracking,
       widget.loadMode,
+      language: language,
       enabled: enabled,
       onSubmit: _save,
     );
-    const saveLabel = Text('Satz speichern');
+    final saveLabel = Text(language.text('Save set', 'Satz speichern'));
     const saveIcon = Icon(Icons.check_rounded);
     final save = enabled ? _save : null;
     final saveStyle = FilledButton.styleFrom(minimumSize: const Size(48, 48));
@@ -767,7 +860,10 @@ class _WorkoutSetRowState extends State<_WorkoutSetRow>
               Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
-                  'Zuletzt $previous',
+                  language.text(
+                    'Last time: $previous',
+                    'Letztes Mal: $previous',
+                  ),
                   style: theme.textTheme.bodySmall,
                 ),
               ),
@@ -777,7 +873,8 @@ class _WorkoutSetRowState extends State<_WorkoutSetRow>
                 if (fields.length == 1) return fields.single;
                 final textScale =
                     MediaQuery.textScalerOf(context).scale(16) / 16;
-                final labelWidth = 112 * textScale;
+                final labelWidth =
+                    (language == AppLanguage.german ? 132 : 112) * textScale;
                 final inputWidth = labelWidth + 32;
                 if (constraints.maxWidth < 2 * inputWidth + 8) {
                   return Column(children: _separateFields(fields));
@@ -892,15 +989,21 @@ class _RestCountdownState extends State<_RestCountdown> {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(
-              'Pause ${_clockText(_remaining)}',
+              context.t(
+                'Rest ${_clockText(_remaining)}',
+                'Pause ${_clockText(_remaining)}',
+              ),
               style: theme.textTheme.titleMedium?.copyWith(
                 color: theme.colorScheme.onSecondaryContainer,
               ),
             ),
-            TextButton(onPressed: widget.extend, child: const Text('+15 Sek.')),
+            TextButton(
+              onPressed: widget.extend,
+              child: Text(context.t('+15 sec', '+15 Sek.')),
+            ),
             TextButton(
               onPressed: widget.skip,
-              child: const Text('Pause überspringen'),
+              child: Text(context.t('Skip rest', 'Pause überspringen')),
             ),
           ],
         ),
@@ -922,6 +1025,7 @@ Future<WorkoutSetValues?> showWorkoutSetCorrection(
     number: number,
     tracking: tracking,
     loadMode: loadMode,
+    language: context.appLanguage,
   ),
 );
 
@@ -931,12 +1035,14 @@ class _WorkoutSetCorrection extends StatefulWidget {
     required this.number,
     required this.tracking,
     required this.loadMode,
+    required this.language,
   });
 
   final WorkoutSet set;
   final int number;
   final ExerciseTracking tracking;
   final ExerciseLoadMode loadMode;
+  final AppLanguage language;
 
   @override
   State<_WorkoutSetCorrection> createState() => _WorkoutSetCorrectionState();
@@ -944,7 +1050,7 @@ class _WorkoutSetCorrection extends StatefulWidget {
 
 class _WorkoutSetCorrectionState extends State<_WorkoutSetCorrection> {
   final _form = GlobalKey<FormState>();
-  late final _inputs = _MeasurementInputs(widget.set);
+  late final _inputs = _MeasurementInputs(widget.set, widget.language);
 
   @override
   void dispose() {
@@ -960,7 +1066,12 @@ class _WorkoutSetCorrectionState extends State<_WorkoutSetCorrection> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text('Satz ${widget.number} korrigieren'),
+      title: Text(
+        context.t(
+          'Edit set ${widget.number}',
+          'Satz ${widget.number} korrigieren',
+        ),
+      ),
       scrollable: true,
       content: Form(
         key: _form,
@@ -971,6 +1082,7 @@ class _WorkoutSetCorrectionState extends State<_WorkoutSetCorrection> {
               _inputs,
               widget.tracking,
               widget.loadMode,
+              language: context.appLanguage,
               onSubmit: _submit,
             ),
           ),
@@ -979,11 +1091,11 @@ class _WorkoutSetCorrectionState extends State<_WorkoutSetCorrection> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Abbrechen'),
+          child: Text(context.t('Cancel', 'Abbrechen')),
         ),
         FilledButton(
           onPressed: _submit,
-          child: const Text('Änderung speichern'),
+          child: Text(context.t('Save changes', 'Änderungen speichern')),
         ),
       ],
     );
@@ -991,12 +1103,14 @@ class _WorkoutSetCorrectionState extends State<_WorkoutSetCorrection> {
 }
 
 class _MeasurementInputs {
-  _MeasurementInputs(WorkoutSet set)
+  _MeasurementInputs(WorkoutSet set, AppLanguage language)
     : reps = TextEditingController(text: set.reps?.toString()),
-      weight = TextEditingController(text: workoutDecimalText(set.weightKg)),
+      weight = TextEditingController(
+        text: workoutDecimalText(set.weightKg, language: language),
+      ),
       duration = TextEditingController(text: set.durationSeconds?.toString()),
       distance = TextEditingController(
-        text: workoutDecimalText(set.distanceKm),
+        text: workoutDecimalText(set.distanceKm, language: language),
       );
 
   final TextEditingController reps;
@@ -1011,18 +1125,21 @@ class _MeasurementInputs {
     distanceKm: tracking.usesDistance ? _positiveDecimal(distance.text) : null,
   );
 
-  void update(WorkoutSet previous, WorkoutSet current) {
+  void update(WorkoutSet previous, WorkoutSet current, AppLanguage language) {
     if (previous.reps != current.reps) {
       reps.text = current.reps?.toString() ?? '';
     }
     if (previous.weightKg != current.weightKg) {
-      weight.text = workoutDecimalText(current.weightKg);
+      weight.text = workoutDecimalText(current.weightKg, language: language);
     }
     if (previous.durationSeconds != current.durationSeconds) {
       duration.text = current.durationSeconds?.toString() ?? '';
     }
     if (previous.distanceKm != current.distanceKm) {
-      distance.text = workoutDecimalText(current.distanceKm);
+      distance.text = workoutDecimalText(
+        current.distanceKm,
+        language: language,
+      );
     }
   }
 
@@ -1038,6 +1155,7 @@ List<Widget> _measurementFields(
   _MeasurementInputs inputs,
   ExerciseTracking tracking,
   ExerciseLoadMode loadMode, {
+  required AppLanguage language,
   bool enabled = true,
   required VoidCallback onSubmit,
 }) {
@@ -1065,8 +1183,8 @@ List<Widget> _measurementFields(
 
   Widget weight({required bool last}) => field(
     controller: inputs.weight,
-    label: loadMode.weightLabel,
-    validate: _validateWeight,
+    label: loadMode.weightLabelFor(language),
+    validate: (value) => _validateWeight(value, language),
     decimal: true,
     optional: true,
     last: last,
@@ -1077,22 +1195,22 @@ List<Widget> _measurementFields(
     if (tracking.usesReps)
       field(
         controller: inputs.reps,
-        label: 'Wiederholungen',
-        validate: _validateCount,
+        label: language.text('Reps', 'Wiederholungen'),
+        validate: (value) => _validateCount(value, language),
         last: true,
       ),
     if (tracking.usesDuration)
       field(
         controller: inputs.duration,
-        label: 'Dauer (s)',
-        validate: _validateCount,
+        label: language.text('Duration (s)', 'Dauer (s)'),
+        validate: (value) => _validateCount(value, language),
         last: !tracking.usesWeight && !tracking.usesDistance,
       ),
     if (tracking.usesDistance)
       field(
         controller: inputs.distance,
-        label: 'Strecke (km)',
-        validate: _validateDistance,
+        label: language.text('Distance (km)', 'Strecke (km)'),
+        validate: (value) => _validateDistance(value, language),
         decimal: true,
         last: true,
       ),
@@ -1122,19 +1240,26 @@ double? _positiveDecimal(String? value) {
   return number != null && number > 0 ? number : null;
 }
 
-String? _validateCount(String? value) =>
-    _positiveInt(value) == null ? 'Ab 1' : null;
+String? _validateCount(String? value, AppLanguage language) =>
+    _positiveInt(value) == null
+    ? language.text('At least 1', 'Mindestens 1')
+    : null;
 
-String? _validateDistance(String? value) =>
-    _positiveDecimal(value) == null ? 'Mehr als 0 km' : null;
+String? _validateDistance(String? value, AppLanguage language) =>
+    _positiveDecimal(value) == null
+    ? language.text('More than 0 km', 'Mehr als 0 km')
+    : null;
 
-String? _validateWeight(String? value) {
+String? _validateWeight(
+  String? value, [
+  AppLanguage language = AppLanguage.english,
+]) {
   if (value == null ||
       value.trim().isEmpty ||
       _nonnegativeDecimal(value) != null) {
     return null;
   }
-  return 'Ab 0';
+  return language.text('At least 0', 'Mindestens 0');
 }
 
 String _clockText(int seconds) =>

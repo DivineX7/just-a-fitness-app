@@ -57,8 +57,7 @@ class BackupService {
       if (kind == BackupKind.plan) {
         final plan = allPlans.firstWhere(
           (plan) => plan.id == planId,
-          orElse: () =>
-              throw StateError('Der Trainingsplan wurde nicht gefunden.'),
+          orElse: () => throw StateError('The workout plan was not found.'),
         );
         final sources = [
           for (final day in plan.days)
@@ -94,7 +93,7 @@ class BackupService {
           photoBytes += await file.length();
           if (photoBytes > 32 * 1024 * 1024) {
             throw const FormatException(
-              'Die Gerätefotos sind für eine einzelne Sicherungsdatei zu groß.',
+              'The equipment photos are too large for a single backup file.',
             );
           }
           photos[device.id] = await file.readAsBytes();
@@ -136,7 +135,7 @@ class BackupService {
         targetActive != null &&
         incomingActive.id != targetActive.id) {
       throw StateError(
-        'Die Sicherung enthält ein laufendes Training. Schließe zuerst das laufende Training auf diesem Gerät ab.',
+        'This backup contains an active workout. Finish the active workout on this device first.',
       );
     }
 

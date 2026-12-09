@@ -40,7 +40,7 @@ class LocalFitnessStorage {
         !removePhotos.every(_photoName.hasMatch) ||
         removePhotos.toSet().length != removePhotos.length ||
         removePhotos.any(files.containsKey)) {
-      throw ArgumentError('Die Änderung enthält einen ungültigen Dateinamen.');
+      throw ArgumentError('The change contains an invalid file name.');
     }
 
     final stage = _stage(directory);
@@ -79,7 +79,7 @@ class LocalFitnessStorage {
           ) ||
           removed.toSet().length != removed.length ||
           (names.isEmpty && removed.isEmpty)) {
-        throw const FormatException('Das Importprotokoll ist ungültig.');
+        throw const FormatException('The import journal is invalid.');
       }
 
       for (final name in names.cast<String>()) {
@@ -88,9 +88,7 @@ class LocalFitnessStorage {
         if (await staged.exists()) {
           await staged.rename(target.path);
         } else if (!await target.exists()) {
-          throw const FormatException(
-            'Die gespeicherte Sicherung ist unvollständig.',
-          );
+          throw const FormatException('The saved backup is incomplete.');
         }
       }
       for (final name in removed.cast<String>()) {

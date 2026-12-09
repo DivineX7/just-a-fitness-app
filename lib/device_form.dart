@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'app_language.dart';
 import 'device_data.dart';
 import 'device_photo.dart';
 import 'exercise_catalog.dart';
@@ -68,7 +69,14 @@ class _DeviceFormState extends State<DeviceForm> {
       final exercises = await widget.store.loadCustomExercises();
       if (mounted) setState(() => _customExercises = exercises);
     } catch (_) {
-      if (mounted) _showMessage('Eigene Übungen konnten nicht geladen werden.');
+      if (mounted) {
+        _showMessage(
+          context.t(
+            'Could not load custom exercises.',
+            'Eigene Übungen konnten nicht geladen werden.',
+          ),
+        );
+      }
     }
   }
 
@@ -94,12 +102,15 @@ class _DeviceFormState extends State<DeviceForm> {
           _removePhoto = false;
         });
       }
-    } on FormatException catch (error) {
-      if (mounted) _showMessage(error.message);
+    } on DevicePhotoException catch (error) {
+      if (mounted) _showMessage(error.messageFor(context.appLanguage));
     } catch (_) {
       if (mounted) {
         _showMessage(
-          'Foto konnte nicht geöffnet werden. Versuche es erneut oder wähle ein anderes Bild.',
+          context.t(
+            'Could not open the photo. Try again or choose another image.',
+            'Foto konnte nicht geöffnet werden. Versuche es erneut oder wähle ein anderes Bild.',
+          ),
         );
       }
     } finally {
@@ -146,7 +157,10 @@ class _DeviceFormState extends State<DeviceForm> {
       if (mounted) {
         setState(() => _saving = false);
         _showMessage(
-          'Gerät konnte nicht gespeichert werden. Versuche es erneut.',
+          context.t(
+            'Could not save the device. Try again.',
+            'Gerät konnte nicht gespeichert werden. Versuche es erneut.',
+          ),
         );
       }
     }
@@ -171,7 +185,7 @@ class _DeviceFormState extends State<DeviceForm> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Gerätefoto (optional)',
+              context.t('Device photo (optional)', 'Gerätefoto (optional)'),
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
@@ -182,9 +196,13 @@ class _DeviceFormState extends State<DeviceForm> {
                   image: preview,
                   height: 180,
                   fit: BoxFit.contain,
-                  semanticLabel: 'Gerätefoto',
-                  errorBuilder: (_, _, _) =>
-                      const Text('Gerätefoto konnte nicht geladen werden.'),
+                  semanticLabel: context.t('Device photo', 'Gerätefoto'),
+                  errorBuilder: (_, _, _) => Text(
+                    context.t(
+                      'Could not load the device photo.',
+                      'Das Gerätefoto konnte nicht geladen werden.',
+                    ),
+                  ),
                 ),
               ),
               Align(
@@ -196,7 +214,7 @@ class _DeviceFormState extends State<DeviceForm> {
                           _removePhoto = _existingPhoto != null;
                         })
                       : null,
-                  child: const Text('Foto entfernen'),
+                  child: Text(context.t('Remove photo', 'Foto entfernen')),
                 ),
               ),
             ],
@@ -214,7 +232,7 @@ class _DeviceFormState extends State<DeviceForm> {
                         )
                       : null,
                   icon: const Icon(Icons.photo_camera_outlined),
-                  label: const Text('Foto aufnehmen'),
+                  label: Text(context.t('Take photo', 'Foto aufnehmen')),
                 ),
                 OutlinedButton.icon(
                   style: style,
@@ -226,7 +244,9 @@ class _DeviceFormState extends State<DeviceForm> {
                         )
                       : null,
                   icon: const Icon(Icons.photo_library_outlined),
-                  label: const Text('Aus Galerie wählen'),
+                  label: Text(
+                    context.t('Choose from gallery', 'Aus Galerie auswählen'),
+                  ),
                 ),
                 OutlinedButton.icon(
                   style: style,
@@ -234,14 +254,16 @@ class _DeviceFormState extends State<DeviceForm> {
                       ? () => _pickPhoto(widget.photoPicker.pickFromFiles)
                       : null,
                   icon: const Icon(Icons.folder_open_outlined),
-                  label: const Text('Aus Dateien wählen'),
+                  label: Text(
+                    context.t('Choose from files', 'Aus Dateien auswählen'),
+                  ),
                 ),
               ],
             ),
             if (_picking) ...[
               const SizedBox(height: 12),
-              const LinearProgressIndicator(
-                semanticsLabel: 'Foto wird geladen',
+              LinearProgressIndicator(
+                semanticsLabel: context.t('Loading photo', 'Foto wird geladen'),
               ),
             ],
           ],
@@ -252,21 +274,25 @@ class _DeviceFormState extends State<DeviceForm> {
 
   Widget _detailsSection(bool canEdit) {
     return ExpansionTile(
-      title: const Text('Weitere Angaben (optional)'),
+      title: Text(
+        context.t('More details (optional)', 'Weitere Angaben (optional)'),
+      ),
       childrenPadding: const EdgeInsets.fromLTRB(0, 8, 0, 12),
       children: [
         TextFormField(
           controller: _manufacturer,
           enabled: canEdit,
           textInputAction: TextInputAction.next,
-          decoration: const InputDecoration(labelText: 'Hersteller'),
+          decoration: InputDecoration(
+            labelText: context.t('Manufacturer', 'Hersteller'),
+          ),
         ),
         const SizedBox(height: 12),
         TextFormField(
           controller: _model,
           enabled: canEdit,
           textInputAction: TextInputAction.next,
-          decoration: const InputDecoration(labelText: 'Modell'),
+          decoration: InputDecoration(labelText: context.t('Model', 'Modell')),
         ),
         const SizedBox(height: 12),
         TextFormField(
@@ -274,9 +300,12 @@ class _DeviceFormState extends State<DeviceForm> {
           enabled: canEdit,
           maxLines: 2,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(
-            labelText: 'Notiz',
-            hintText: 'Sitzstufe 3, V-Griff',
+          decoration: InputDecoration(
+            labelText: context.t('Notes', 'Notizen'),
+            hintText: context.t(
+              'Seat setting 3, V-bar',
+              'Sitzposition 3, V-Griff',
+            ),
           ),
         ),
       ],
@@ -287,7 +316,7 @@ class _DeviceFormState extends State<DeviceForm> {
     margin: EdgeInsets.zero,
     child: ListTile(
       enabled: canEdit,
-      title: const Text('Übungen zuordnen'),
+      title: Text(context.t('Assign exercises', 'Übungen zuordnen')),
       subtitle: Text(
         _exerciseIds.isEmpty
             ? 'Optional'
@@ -305,11 +334,11 @@ class _DeviceFormState extends State<DeviceForm> {
       if (exercise.id == id) return exercise.name;
     }
     final selected = widget.catalog?.find(id);
-    if (selected != null) return selected.name;
+    if (selected != null) return selected.nameFor(context.appLanguage);
     for (final exercise in starterExercises) {
-      if (exercise.id == id) return exercise.name;
+      if (exercise.id == id) return exercise.nameFor(context.appLanguage);
     }
-    return 'Gespeicherte Zuordnung';
+    return context.t('Saved assignment', 'Gespeicherte Zuordnung');
   }
 
   Future<void> _pickExercises() async {
@@ -335,7 +364,9 @@ class _DeviceFormState extends State<DeviceForm> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(
-            widget.existingDevice == null ? 'Neues Gerät' : 'Gerät bearbeiten',
+            widget.existingDevice == null
+                ? context.t('New device', 'Neues Gerät')
+                : context.t('Edit device', 'Gerät bearbeiten'),
           ),
         ),
         body: SafeArea(
@@ -359,13 +390,22 @@ class _DeviceFormState extends State<DeviceForm> {
                               focusNode: _nameFocus,
                               enabled: canEdit,
                               textCapitalization: TextCapitalization.sentences,
-                              decoration: const InputDecoration(
-                                labelText: 'Gerätename',
-                                hintText: 'Latzug links – Studio A',
+                              decoration: InputDecoration(
+                                labelText: context.t(
+                                  'Device name',
+                                  'Gerätename',
+                                ),
+                                hintText: context.t(
+                                  'Left lat pulldown – Gym A',
+                                  'Latzug links – Studio A',
+                                ),
                               ),
                               validator: (value) =>
                                   value == null || value.trim().isEmpty
-                                  ? 'Gib dem Gerät einen Namen.'
+                                  ? context.t(
+                                      'Enter a name for the device.',
+                                      'Gib einen Namen für das Gerät ein.',
+                                    )
                                   : null,
                             ),
                             const SizedBox(height: 16),
@@ -387,7 +427,9 @@ class _DeviceFormState extends State<DeviceForm> {
                         ),
                         onPressed: canEdit ? _save : null,
                         child: Text(
-                          _saving ? 'Speichert …' : 'Gerät speichern',
+                          _saving
+                              ? context.t('Saving…', 'Speichert…')
+                              : context.t('Save device', 'Gerät speichern'),
                         ),
                       ),
                     ),
@@ -438,7 +480,9 @@ class _ExerciseAssignmentPageState extends State<_ExerciseAssignmentPage> {
           starterExercises.where((exercise) => exercise.matches(query))),
     ];
     return Scaffold(
-      appBar: AppBar(title: const Text('Übungen zuordnen')),
+      appBar: AppBar(
+        title: Text(context.t('Assign exercises', 'Übungen zuordnen')),
+      ),
       body: SafeArea(
         top: false,
         child: Center(
@@ -453,12 +497,18 @@ class _ExerciseAssignmentPageState extends State<_ExerciseAssignmentPage> {
                     onChanged: (_) => setState(() {}),
                     textInputAction: TextInputAction.search,
                     decoration: InputDecoration(
-                      labelText: 'Übung suchen',
+                      labelText: context.t(
+                        'Search exercises',
+                        'Übungen suchen',
+                      ),
                       prefixIcon: const Icon(Icons.search_rounded),
                       suffixIcon: query.isEmpty
                           ? null
                           : IconButton(
-                              tooltip: 'Suche leeren',
+                              tooltip: context.t(
+                                'Clear search',
+                                'Suche leeren',
+                              ),
                               onPressed: () => setState(_search.clear),
                               icon: const Icon(Icons.clear_rounded),
                             ),
@@ -474,17 +524,22 @@ class _ExerciseAssignmentPageState extends State<_ExerciseAssignmentPage> {
                     itemCount: exercises.isEmpty ? 1 : exercises.length,
                     itemBuilder: (context, index) {
                       if (exercises.isEmpty) {
-                        return const ListTile(
-                          title: Text('Keine Übung gefunden'),
+                        return ListTile(
+                          title: Text(
+                            context.t(
+                              'No exercises found',
+                              'Keine Übungen gefunden',
+                            ),
+                          ),
                         );
                       }
                       final exercise = exercises[index];
                       final selected = _selectedIds.contains(exercise.id);
+                      final language = context.appLanguage;
+                      final equipment = exercise.equipmentFor(language);
                       return CheckboxListTile(
-                        title: Text(exercise.name),
-                        subtitle: exercise.equipment.isEmpty
-                            ? null
-                            : Text(exercise.equipment),
+                        title: Text(exercise.nameFor(language)),
+                        subtitle: equipment.isEmpty ? null : Text(equipment),
                         selected: selected,
                         value: selected,
                         onChanged: (value) => setState(() {
@@ -510,8 +565,14 @@ class _ExerciseAssignmentPageState extends State<_ExerciseAssignmentPage> {
                       onPressed: () => Navigator.pop(context, _selectedIds),
                       child: Text(
                         _selectedIds.isEmpty
-                            ? 'Ohne Übungen übernehmen'
-                            : 'Auswahl übernehmen (${_selectedIds.length})',
+                            ? context.t(
+                                'Done without exercises',
+                                'Ohne Übungen übernehmen',
+                              )
+                            : context.t(
+                                'Done (${_selectedIds.length})',
+                                'Übernehmen (${_selectedIds.length})',
+                              ),
                       ),
                     ),
                   ),

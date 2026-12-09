@@ -75,7 +75,7 @@ class BackupCodec {
     final version =
         _prefixes.indexWhere((prefix) => text.startsWith(prefix)) + 1;
     if (version == 0) {
-      throw const FormatException('Das Format der Sicherung ist unbekannt.');
+      throw const FormatException('The backup format is not recognized.');
     }
     final prefixLength = _prefixes[version - 1].length;
     final separator = text.length - _digestLength - 1;
@@ -91,9 +91,7 @@ class BackupCodec {
     if (compressed.length > _maxCompressedBytes) throw _tooLarge;
     if (sha256.convert(compressed).toString() !=
         text.substring(separator + 1)) {
-      throw const FormatException(
-        'Die Prüfsumme stimmt nicht. Die Sicherung ist beschädigt.',
-      );
+      throw const FormatException('Checksum mismatch. The backup is damaged.');
     }
 
     final output = _LimitedOutput(_maxJsonBytes);
@@ -254,7 +252,7 @@ class BackupCodec {
     final deviceId = source.deviceId;
     if (deviceId != null && !deviceIds.contains(deviceId)) {
       throw const FormatException(
-        'Ein benötigtes Gerät fehlt in der Sicherung.',
+        'Required equipment is missing from the backup.',
       );
     }
     _validateCustomExercise(source.exerciseId, customIds);
@@ -265,7 +263,7 @@ class BackupCodec {
         exerciseId.startsWith('custom:') &&
         !ids.contains(exerciseId)) {
       throw const FormatException(
-        'Eine benötigte eigene Übung fehlt in der Sicherung.',
+        'A required custom exercise is missing from the backup.',
       );
     }
   }
@@ -338,11 +336,11 @@ class _LimitedOutput implements Sink<List<int>> {
 }
 
 final _deviceId = RegExp(r'^[0-9a-f]{32}$');
-const _invalid = FormatException('Die Sicherung enthält ungültige Daten.');
+const _invalid = FormatException('The backup contains invalid data.');
 const _invalidPhoto = FormatException(
-  'Ein Gerätefoto in der Sicherung ist ungültig.',
+  'An equipment photo in the backup is invalid.',
 );
-const _tooLarge = FormatException('Die Sicherung ist zu groß.');
+const _tooLarge = FormatException('The backup is too large.');
 
 Map<String, Object?> _record(Object? value) {
   if (value is! Map<String, Object?>) throw _invalid;

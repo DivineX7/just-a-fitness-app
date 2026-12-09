@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'app_language.dart';
 import 'exercise_tracking.dart';
 import 'local_fitness_storage.dart';
 import 'training_plan_data.dart';
@@ -150,6 +151,25 @@ class WorkoutSession {
   final int restSeconds;
   final DateTime? restEndsAt;
 
+  String get displayName => nameFor(AppLanguage.english);
+
+  String nameFor(AppLanguage language) {
+    if (dayId == null &&
+        (name == 'Free workout' || name == 'Freies Training')) {
+      return language.text('Free workout', 'Freies Training');
+    }
+    if (planId == null || dayId == null) return name;
+    final suffix = _plannedSessionSuffix.firstMatch(name);
+    if (suffix == null) return name;
+    final number = suffix.group(1);
+    final label = language.text('Session $number', 'Einheit $number');
+    return '${name.substring(0, suffix.start)} · $label';
+  }
+
+  static final _plannedSessionSuffix = RegExp(
+    r' · (?:Session|Einheit) ([1-9][0-9]*)$',
+  );
+
   factory WorkoutSession.fromJson(Object? value) {
     final json = _record(value);
     final restSeconds = json['restSeconds'];
@@ -245,16 +265,20 @@ class WorkoutStore {
 
   Future<WorkoutData> load() => _storage.run(readSnapshot);
 
-  Future<WorkoutSession> start({TrainingDay? day, String? planId}) {
+  Future<WorkoutSession> start({
+    TrainingDay? day,
+    String? planId,
+    String? sessionName,
+  }) {
     return _change((data) {
       if (data.active != null) {
-        throw StateError('Es läuft bereits ein Training.');
+        throw StateError('A workout is already in progress.');
       }
 
       final dayId = _optionalText(day?.id);
       final session = WorkoutSession(
         id: newTrainingPlanId(),
-        name: day == null ? 'Freies Training' : _text(day.name),
+        name: day == null ? 'Free workout' : _text(sessionName ?? day.name),
         planId: day == null ? null : _optionalText(planId),
         dayId: dayId,
         startedAt: _now,
@@ -312,7 +336,7 @@ class WorkoutStore {
     final exercises = _replaceExercise(session, exerciseId, (exercise) {
       final sets = [...exercise.sets];
       final index = sets.indexWhere((set) => set.id == setId);
-      if (index < 0) throw StateError('Der Satz wurde nicht gefunden.');
+      if (index < 0) throw StateError('Set not found.');
       sets.removeAt(index);
       return [exercise._withSets(sets)];
     });
@@ -338,11 +362,11 @@ class WorkoutStore {
     final exercises = _replaceExercise(session, exerciseId, (exercise) {
       final original = exercise.sets.firstWhere(
         (set) => set.id == sourceSetId,
-        orElse: () => throw StateError('Der Satz wurde nicht gefunden.'),
+        orElse: () => throw StateError('Set not found.'),
       );
       if (!useDraftValues) return [exercise._withCopiedSet(original)];
       if (original.completed) {
-        throw StateError('Der Satz wurde bereits gespeichert.');
+        throw StateError('This set has already been saved.');
       }
       exercise.source.validateMeasurements(
         reps: reps,
@@ -371,8 +395,7 @@ class WorkoutStore {
         final exercises = _replaceExercise(session, exerciseId, (exercise) {
           final saved = exercise.sets.lastWhere(
             (set) => set.completed,
-            orElse: () =>
-                throw StateError('Es wurde noch kein Satz gespeichert.'),
+            orElse: () => throw StateError('No set has been saved yet.'),
           );
           return [exercise._withCopiedSet(saved)];
         });
@@ -389,14 +412,13 @@ class WorkoutStore {
         ? session
         : data.history.firstWhere(
             (item) => item.id == sourceSessionId,
-            orElse: () =>
-                throw StateError('Das Training wurde nicht gefunden.'),
+            orElse: () => throw StateError('Workout not found.'),
           );
     final exercises = _replaceExercise(session, exerciseId, (exercise) {
       final saved = completedSetsForSource(sourceSession, exercise.source)
           .firstWhere(
             (set) => set.id == sourceSetId,
-            orElse: () => throw StateError('Der Satz ist nicht verfügbar.'),
+            orElse: () => throw StateError('This set is unavailable.'),
           );
       return [exercise._withCopiedSet(saved)];
     });
@@ -447,17 +469,17 @@ class WorkoutStore {
         ? -1
         : data.history.indexWhere((item) => item.id == sessionId);
     if (!isActive && historyIndex < 0) {
-      throw StateError('Das Training wurde nicht gefunden.');
+      throw StateError('Workout not found.');
     }
     final session = isActive ? data.active! : data.history[historyIndex];
     var startRest = false;
     final exercises = _replaceExercise(session, exerciseId, (exercise) {
       final sets = [...exercise.sets];
       final index = sets.indexWhere((set) => set.id == setId);
-      if (index < 0) throw StateError('Der Satz wurde nicht gefunden.');
+      if (index < 0) throw StateError('Set not found.');
       final old = sets[index];
       if (!old.completed && !isActive) {
-        throw StateError('Der Satz wurde nicht absolviert.');
+        throw StateError('This set has not been completed.');
       }
       exercise.source.validateMeasurements(
         reps: reps,
@@ -516,7 +538,7 @@ class WorkoutStore {
 
       final pending = exercise.sets.where((set) => !set.completed).toList();
       if (pending.isEmpty) {
-        throw StateError('Alle Sätze dieser Übung sind abgeschlossen.');
+        throw StateError('All sets for this exercise are complete.');
       }
 
       final completed = exercise.sets.where((set) => set.completed).toList();
@@ -582,7 +604,7 @@ class WorkoutStore {
           exercise._withSets(exercise.sets.where((set) => set.completed)),
     ];
     if (exercises.isEmpty) {
-      throw StateError('Speichere zuerst mindestens einen Satz.');
+      throw StateError('Save at least one set first.');
     }
 
     final finished = active._updated(
@@ -605,7 +627,7 @@ class WorkoutStore {
     final index = _completedWorkoutIndex(data, sessionId);
     final workout = data.history[index];
     if (completedAt.isBefore(workout.startedAt)) {
-      throw ArgumentError('Das Trainingsende liegt vor dem Trainingsbeginn.');
+      throw ArgumentError('The workout cannot end before it starts.');
     }
 
     final updated = workout._updated(completedAt: completedAt.toUtc());
@@ -634,7 +656,7 @@ class WorkoutStore {
 
   Future<WorkoutSession> reopenWorkout(String sessionId) => _change((data) {
     if (data.active != null) {
-      throw StateError('Es läuft bereits ein Training.');
+      throw StateError('A workout is already in progress.');
     }
 
     final history = [...data.history];
@@ -689,9 +711,7 @@ class WorkoutStore {
     if (!await file.exists()) return const WorkoutData();
     final json = _record(jsonDecode(await file.readAsString()));
     if (json['version'] != _version) {
-      throw const FormatException(
-        'Die Version der Trainingsdaten ist unbekannt.',
-      );
+      throw const FormatException('Unknown workout data version.');
     }
 
     final active = json['active'] == null
@@ -709,7 +729,7 @@ class WorkoutStore {
 WorkoutSession _requireActive(WorkoutData data, String sessionId) {
   final active = data.active;
   if (active == null || active.id != sessionId) {
-    throw StateError('Dieses Training läuft nicht mehr.');
+    throw StateError('This workout is no longer active.');
   }
   return active;
 }
@@ -717,7 +737,7 @@ WorkoutSession _requireActive(WorkoutData data, String sessionId) {
 int _completedWorkoutIndex(WorkoutData data, String sessionId) {
   final index = data.history.indexWhere((workout) => workout.id == sessionId);
   if (index < 0) {
-    throw StateError('Das abgeschlossene Training wurde nicht gefunden.');
+    throw StateError('Completed workout not found.');
   }
   return index;
 }
@@ -739,7 +759,7 @@ List<WorkoutExercise> _replaceExercise(
   List<WorkoutExercise> Function(WorkoutExercise) replace,
 ) {
   final index = session.exercises.indexWhere((entry) => entry.id == exerciseId);
-  if (index < 0) throw StateError('Die Übung wurde nicht gefunden.');
+  if (index < 0) throw StateError('Exercise not found.');
   return [
     ...session.exercises.take(index),
     ...replace(session.exercises[index]),
@@ -869,9 +889,7 @@ WorkoutSet _suggestedSet(
   );
 }
 
-const _invalidWorkout = FormatException(
-  'Die gespeicherten Trainingsdaten sind ungültig.',
-);
+const _invalidWorkout = FormatException('The saved workout data is invalid.');
 
 Map<String, Object?> _record(Object? value) {
   if (value is! Map<String, Object?>) throw _invalidWorkout;
@@ -892,9 +910,7 @@ String? _optionalText(Object? value) => value == null ? null : _text(value);
 
 int _positiveInteger(Object? value) {
   if (value is! int || value < 1) {
-    throw const FormatException(
-      'Sätze und Wiederholungen müssen positiv sein.',
-    );
+    throw const FormatException('Sets and reps must be positive.');
   }
   return value;
 }
@@ -905,7 +921,7 @@ int? _optionalPositiveInteger(Object? value) =>
 double? _weight(Object? value) {
   if (value == null) return null;
   if (value is! num || !value.isFinite || value < 0) {
-    throw const FormatException('Das Gewicht ist ungültig.');
+    throw const FormatException('Invalid weight.');
   }
   return value.toDouble();
 }
@@ -913,7 +929,7 @@ double? _weight(Object? value) {
 double? _distance(Object? value) {
   if (value == null) return null;
   if (value is! num || !value.isFinite || value <= 0) {
-    throw const FormatException('Die Strecke ist ungültig.');
+    throw const FormatException('Invalid distance.');
   }
   return value.toDouble();
 }

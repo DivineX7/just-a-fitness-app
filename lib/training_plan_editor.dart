@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
+import 'app_language.dart';
 import 'exercise_tracking.dart';
 import 'training_plan_data.dart';
 import 'workout_measurements.dart'
@@ -39,85 +42,116 @@ class TrainingPlanEditor extends StatefulWidget {
 }
 
 class _TrainingPlanEditorState extends State<TrainingPlanEditor> {
-  final _form = GlobalKey<FormState>();
-  final _scroll = ScrollController();
+  late String _validName =
+      widget.initialPlan?.name ?? context.t('Workout plan', 'Trainingsplan');
   late final _name = TextEditingController(text: widget.initialPlan?.name);
   late final _planId = widget.initialPlan?.id ?? newTrainingPlanId();
   late final _days = <TrainingDay>[...?widget.initialPlan?.days];
-  bool _saving = false;
+  TrainingPlan? _pending;
+  TrainingPlan? _saved;
+  Future<void>? _writing;
+  bool _saveFailed = false;
+  bool _closing = false;
   bool _editingExercise = false;
 
-  bool get _busy => _saving || _editingExercise;
+  bool get _busy => _closing || _editingExercise;
 
   @override
   void dispose() {
     _name.dispose();
-    _scroll.dispose();
     super.dispose();
   }
 
-  Future<void> _save() async {
-    if (_busy) return;
-    final name = _name.text.trim();
-    if (name.isEmpty) {
-      if (_scroll.hasClients) {
-        await _scroll.animateTo(
-          0,
-          duration: const Duration(milliseconds: 180),
-          curve: Curves.easeOut,
-        );
-      }
-      if (mounted) _form.currentState?.validate();
-      return;
-    }
+  void _nameChanged(String text) {
+    final name = text.trim();
+    if (name.isEmpty) return;
+    _validName = name;
+    _queueSave();
+  }
 
-    final plan = TrainingPlan(
-      id: _planId,
-      name: name,
-      days: List.unmodifiable(_days),
-    );
+  void _queueSave() {
+    setState(() {
+      _pending = TrainingPlan(
+        id: _planId,
+        name: _validName,
+        days: List.unmodifiable(_days),
+      );
+      _saveFailed = false;
+    });
+    unawaited(_flush());
+  }
+
+  Future<void> _flush() {
+    final store = widget.store;
+    return _writing ??= Future<void>.microtask(() => _writePending(store))
+        .whenComplete(() {
+          _writing = null;
+        });
+  }
+
+  Future<void> _writePending(TrainingPlanStore store) async {
+    while (_pending != null) {
+      final plan = _pending!;
+      try {
+        await store.save(plan);
+      } catch (_) {
+        if (!identical(_pending, plan)) continue;
+        _saveFailed = true;
+        if (mounted) setState(() {});
+        return;
+      }
+      _saved = plan;
+      if (identical(_pending, plan)) _pending = null;
+    }
+    _saveFailed = false;
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _close() async {
+    if (_busy) return;
     FocusScope.of(context).unfocus();
-    setState(() => _saving = true);
-    try {
-      await widget.store.save(plan);
-      if (mounted) Navigator.of(context).pop(plan);
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _saving = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Trainingsplan konnte nicht gespeichert werden.'),
+    setState(() => _closing = true);
+    if (_pending != null) await _flush();
+    if (!mounted) return;
+    if (_pending != null) {
+      final leave = await _confirmDiscard(
+        context,
+        title: context.t(
+          'Could not save changes',
+          'Änderungen konnten nicht gespeichert werden',
+        ),
+        message: context.t(
+          'Leaving now will discard your latest changes.',
+          'Wenn du jetzt gehst, gehen deine letzten Änderungen verloren.',
         ),
       );
+      if (!mounted) return;
+      if (!leave) {
+        setState(() => _closing = false);
+        return;
+      }
     }
+    Navigator.of(context).pop(_saved);
   }
 
-  Future<void> _editDayName([int? index]) async {
-    final day = index == null ? null : _days[index];
-    final name = await showDialog<String>(
-      context: context,
-      builder: (context) => _DayNameDialog(initialName: day?.name),
+  void _addDay() {
+    _days.add(
+      TrainingDay(
+        id: newTrainingPlanId(),
+        name: trainingDayLabel(_days.length),
+      ),
     );
-    if (!mounted || name == null) return;
-
-    if (index == null) {
-      setState(
-        () => _days.add(TrainingDay(id: newTrainingPlanId(), name: name)),
-      );
-    } else {
-      _updateDay(index, name: name);
-    }
+    _queueSave();
   }
 
-  void _updateDay(int index, {String? name, List<PlannedExercise>? exercises}) {
+  void _updateDayExercises(int index, List<PlannedExercise> exercises) {
     final day = _days[index];
-    setState(() {
-      _days[index] = TrainingDay(
-        id: day.id,
-        name: name ?? day.name,
-        exercises: exercises ?? day.exercises,
-      );
-    });
+    _days[index] = TrainingDay(
+      id: day.id,
+      name: day.name,
+      exercises: List.unmodifiable(exercises),
+    );
+    _queueSave();
   }
 
   Future<void> _editExercise(int dayIndex, [int? exerciseIndex]) async {
@@ -132,24 +166,38 @@ class _TrainingPlanEditorState extends State<TrainingPlanEditor> {
       final source = existing?.source ?? await widget.selectExercise(context);
       if (!mounted || source == null) return;
 
-      final exercise = await showDialog<PlannedExercise>(
-        context: context,
-        builder: (context) =>
-            _ExerciseTargetsDialog(source: source, initial: existing),
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) => _ExerciseTargetsPage(
+            source: source,
+            initial: existing,
+            onChanged: (exercise) {
+              if (!mounted) return;
+              final entries = [..._days[dayIndex].exercises];
+              final index = entries.indexWhere(
+                (item) => item.id == exercise.id,
+              );
+              if (index < 0) {
+                entries.add(exercise);
+              } else {
+                entries[index] = exercise;
+              }
+              _updateDayExercises(dayIndex, entries);
+            },
+          ),
+        ),
       );
-      if (!mounted || exercise == null) return;
-
-      final entries = [...day.exercises];
-      if (exerciseIndex == null) {
-        entries.add(exercise);
-      } else {
-        entries[exerciseIndex] = exercise;
-      }
-      _updateDay(dayIndex, exercises: List.unmodifiable(entries));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Übung konnte nicht ausgewählt werden.')),
+        SnackBar(
+          content: Text(
+            context.t(
+              'Could not select the exercise.',
+              'Übung konnte nicht ausgewählt werden.',
+            ),
+          ),
+        ),
       );
     } finally {
       if (mounted) setState(() => _editingExercise = false);
@@ -159,13 +207,16 @@ class _TrainingPlanEditorState extends State<TrainingPlanEditor> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: !_saving,
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) unawaited(_close());
+      },
       child: Scaffold(
         appBar: AppBar(
           title: Text(
             widget.initialPlan == null
-                ? 'Neuer Trainingsplan'
-                : 'Trainingsplan bearbeiten',
+                ? context.t('New workout plan', 'Neuer Trainingsplan')
+                : context.t('Edit workout plan', 'Trainingsplan bearbeiten'),
           ),
         ),
         body: SafeArea(
@@ -174,52 +225,71 @@ class _TrainingPlanEditorState extends State<TrainingPlanEditor> {
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 680),
-              child: Form(
-                key: _form,
-                child: ListView(
-                  controller: _scroll,
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                children: [
+                  TextFormField(
+                    controller: _name,
+                    enabled: !_busy,
+                    onChanged: _nameChanged,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: InputDecoration(
+                      labelText: context.t('Plan name', 'Planname'),
+                      hintText: _validName,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  for (var index = 0; index < _days.length; index++)
+                    _dayCard(context, index),
+                  OutlinedButton.icon(
+                    onPressed: _busy ? null : _addDay,
+                    icon: const Icon(Icons.add_rounded),
+                    label: Text(context.t('Add session', 'Einheit hinzufügen')),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        bottomNavigationBar: _pending == null && _saved == null
+            ? null
+            : SafeArea(
+                minimum: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
                   children: [
-                    TextFormField(
-                      controller: _name,
-                      enabled: !_busy,
-                      textCapitalization: TextCapitalization.sentences,
-                      decoration: const InputDecoration(labelText: 'Planname'),
-                      validator: (value) =>
-                          value == null || value.trim().isEmpty
-                          ? 'Gib dem Plan einen Namen.'
-                          : null,
+                    Semantics(
+                      liveRegion: true,
+                      child: Text(
+                        _saveFailed
+                            ? context.t(
+                                'Could not save changes',
+                                'Änderungen konnten nicht gespeichert werden',
+                              )
+                            : _pending == null
+                            ? context.t(
+                                'Automatically saved',
+                                'Automatisch gespeichert',
+                              )
+                            : context.t('Saving…', 'Wird gespeichert…'),
+                        textAlign: TextAlign.center,
+                      ),
                     ),
-                    const SizedBox(height: 16),
-                    for (var index = 0; index < _days.length; index++)
-                      _dayCard(context, index),
-                    OutlinedButton.icon(
-                      onPressed: _busy ? null : () => _editDayName(),
-                      icon: const Icon(Icons.add_rounded),
-                      label: const Text('Trainingstag hinzufügen'),
-                    ),
+                    if (_saveFailed)
+                      TextButton(
+                        onPressed: _closing
+                            ? null
+                            : () {
+                                setState(() => _saveFailed = false);
+                                unawaited(_flush());
+                              },
+                        child: Text(context.t('Try again', 'Erneut versuchen')),
+                      ),
                   ],
                 ),
               ),
-            ),
-          ),
-        ),
-        bottomNavigationBar: SafeArea(
-          minimum: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-          child: Center(
-            heightFactor: 1,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 648),
-              child: SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  onPressed: _busy ? null : _save,
-                  child: Text(_saving ? 'Speichert …' : 'Plan speichern'),
-                ),
-              ),
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -239,20 +309,18 @@ class _TrainingPlanEditorState extends State<TrainingPlanEditor> {
               children: [
                 Expanded(
                   child: Text(
-                    day.name,
+                    trainingDayLabel(index, language: context.appLanguage),
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Trainingstag umbenennen',
-                  onPressed: _busy ? null : () => _editDayName(index),
-                  icon: const Icon(Icons.edit_outlined),
-                ),
-                IconButton(
-                  tooltip: 'Trainingstag entfernen',
+                  tooltip: context.t('Remove session', 'Einheit entfernen'),
                   onPressed: _busy
                       ? null
-                      : () => setState(() => _days.removeAt(index)),
+                      : () {
+                          _days.removeAt(index);
+                          _queueSave();
+                        },
                   icon: const Icon(Icons.delete_outline),
                 ),
               ],
@@ -269,7 +337,12 @@ class _TrainingPlanEditorState extends State<TrainingPlanEditor> {
             child: TextButton.icon(
               onPressed: _busy ? null : () => _editExercise(index),
               icon: const Icon(Icons.add_rounded),
-              label: const Text('Übung oder Gerät hinzufügen'),
+              label: Text(
+                context.t(
+                  'Add exercise or equipment',
+                  'Übung oder Gerät hinzufügen',
+                ),
+              ),
             ),
           ),
         ],
@@ -279,10 +352,13 @@ class _TrainingPlanEditorState extends State<TrainingPlanEditor> {
 
   Widget _exerciseTile(TrainingDay day, int dayIndex, int exerciseIndex) {
     final exercise = day.exercises[exerciseIndex];
-    final sets = exercise.sets == 1 ? '1 Satz' : '${exercise.sets} Sätze';
+    final language = context.appLanguage;
+    final sets = exercise.sets == 1
+        ? language.text('1 set', '1 Satz')
+        : language.text('${exercise.sets} sets', '${exercise.sets} Sätze');
     final loadMode = exercise.source.loadMode;
     final defaultTarget = exercise.defaultSetTarget;
-    final measures = _formatTarget(defaultTarget, loadMode);
+    final measures = _formatTarget(defaultTarget, loadMode, language);
     final individualTargets = exercise.setTargets?.indexed.where(
       (entry) => !_sameTarget(entry.$2, defaultTarget),
     );
@@ -290,22 +366,22 @@ class _TrainingPlanEditorState extends State<TrainingPlanEditor> {
       measures.isEmpty ? sets : '$sets · $measures',
       if (individualTargets != null)
         for (final (index, target) in individualTargets.take(3))
-          'Satz ${index + 1} · ${_formatTarget(target, loadMode)}',
+          '${language.text('Set', 'Satz')} ${index + 1} · ${_formatTarget(target, loadMode, language)}',
       if (individualTargets != null && individualTargets.skip(3).isNotEmpty)
-        'Weitere Satzvorgaben',
+        language.text('More set targets', 'Weitere Satzvorgaben'),
     ].join('\n');
     return ListTile(
       key: ValueKey(exercise.id),
-      title: Text(exercise.source.name),
+      title: Text(exercise.source.nameFor(language)),
       subtitle: Text(description),
       onTap: _busy ? null : () => _editExercise(dayIndex, exerciseIndex),
       trailing: IconButton(
-        tooltip: 'Übung entfernen',
+        tooltip: language.text('Remove exercise', 'Übung entfernen'),
         onPressed: _busy
             ? null
             : () {
                 final entries = [...day.exercises]..removeAt(exerciseIndex);
-                _updateDay(dayIndex, exercises: List.unmodifiable(entries));
+                _updateDayExercises(dayIndex, entries);
               },
         icon: const Icon(Icons.close_rounded),
       ),
@@ -313,407 +389,311 @@ class _TrainingPlanEditorState extends State<TrainingPlanEditor> {
   }
 }
 
-class _DayNameDialog extends StatefulWidget {
-  const _DayNameDialog({this.initialName});
-
-  final String? initialName;
-
-  @override
-  State<_DayNameDialog> createState() => _DayNameDialogState();
-}
-
-class _DayNameDialogState extends State<_DayNameDialog> {
-  final _form = GlobalKey<FormState>();
-  late final _name = TextEditingController(text: widget.initialName);
-
-  @override
-  void dispose() {
-    _name.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    if (_form.currentState?.validate() ?? false) {
-      Navigator.of(context).pop(_name.text.trim());
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final adding = widget.initialName == null;
-    return AlertDialog(
-      title: Text(
-        adding ? 'Trainingstag hinzufügen' : 'Trainingstag umbenennen',
-      ),
-      scrollable: true,
-      content: Form(
-        key: _form,
-        child: TextFormField(
-          controller: _name,
-          autofocus: true,
-          textCapitalization: TextCapitalization.sentences,
-          textInputAction: TextInputAction.done,
-          onFieldSubmitted: (_) => _submit(),
-          decoration: const InputDecoration(
-            labelText: 'Name des Trainingstags',
-          ),
-          validator: (value) => value == null || value.trim().isEmpty
-              ? 'Gib dem Trainingstag einen Namen.'
-              : null,
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: const Text('Abbrechen'),
-        ),
-        FilledButton(
-          onPressed: _submit,
-          child: Text(adding ? 'Hinzufügen' : 'Übernehmen'),
-        ),
-      ],
-    );
-  }
-}
-
-class _ExerciseTargetsDialog extends StatefulWidget {
-  const _ExerciseTargetsDialog({required this.source, this.initial});
+class _ExerciseTargetsPage extends StatefulWidget {
+  const _ExerciseTargetsPage({
+    required this.source,
+    required this.onChanged,
+    this.initial,
+  });
 
   final PlanExerciseSource source;
+  final ValueChanged<PlannedExercise> onChanged;
   final PlannedExercise? initial;
 
   @override
-  State<_ExerciseTargetsDialog> createState() => _ExerciseTargetsDialogState();
+  State<_ExerciseTargetsPage> createState() => _ExerciseTargetsPageState();
 }
 
-class _ExerciseTargetsDialogState extends State<_ExerciseTargetsDialog> {
+class _ExerciseTargetsPageState extends State<_ExerciseTargetsPage> {
   final _form = GlobalKey<FormState>();
-  late final _sets = TextEditingController(
-    text: (widget.initial?.sets ?? 3).toString(),
+  late final _id = widget.initial?.id ?? newTrainingPlanId();
+  late PlannedExercise? _latest = widget.initial;
+  bool _hasInvalidEdits = false;
+  bool _confirming = false;
+  late final _defaultTarget = PlannedSetTarget(
+    reps: widget.source.tracking.usesReps ? 10 : null,
+    durationSeconds:
+        widget.source.tracking.usesDuration &&
+            !widget.source.tracking.usesDistance
+        ? 30
+        : null,
   );
-  late final _inputs = _TargetInputs(
-    widget.source,
-    widget.initial?.defaultSetTarget ??
-        PlannedSetTarget(
-          reps: widget.source.tracking.usesReps ? 10 : null,
-          durationSeconds: widget.source.tracking.usesDistance ? null : 30,
-        ),
-  );
-  late Map<int, PlannedSetTarget> _individual = {
-    for (final (index, target)
-        in widget.initial?.setTargets?.indexed ??
-            const <(int, PlannedSetTarget)>[])
-      if (!_sameTarget(target, widget.initial!.defaultSetTarget)) index: target,
-  };
-  late bool _useIndividualTargets = widget.initial?.setTargets != null;
+  late final _sets = [
+    if (widget.initial case final initial?)
+      for (var index = 0; index < initial.sets; index++)
+        _TargetInputs(
+          widget.source,
+          initial.setTargets?[index] ?? initial.defaultSetTarget,
+          language: context.appLanguage,
+        )
+    else
+      _TargetInputs(
+        widget.source,
+        _defaultTarget,
+        language: context.appLanguage,
+      ),
+  ];
 
   @override
-  void dispose() {
-    _sets.dispose();
-    _inputs.dispose();
-    super.dispose();
-  }
-
-  Future<void> _editIndividualTargets() async {
-    if (!(_form.currentState?.validate() ?? false)) return;
-    final count = _positiveInt(_sets.text)!;
-    final defaults = _inputs.target;
-    FocusScope.of(context).unfocus();
-    final targets = await Navigator.of(context)
-        .push<Map<int, PlannedSetTarget>>(
-          MaterialPageRoute(
-            fullscreenDialog: true,
-            builder: (_) => _IndividualTargetsPage(
-              source: widget.source,
-              count: count,
-              defaults: defaults,
-              initial: _individual,
-            ),
-          ),
-        );
-    if (mounted && targets != null) {
-      setState(() {
-        _individual = targets;
-        _useIndividualTargets = true;
-      });
-    }
-  }
-
-  void _resetIndividualTargets() {
-    setState(() {
-      _individual.clear();
-      _useIndividualTargets = false;
+  void initState() {
+    super.initState();
+    if (widget.initial != null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _publishTargets(edited: false);
     });
   }
 
-  void _submit() {
-    if (!(_form.currentState?.validate() ?? false)) return;
-    final count = _positiveInt(_sets.text)!;
-    final target = _inputs.target;
-    Navigator.of(context).pop(
-      PlannedExercise(
-        id: widget.initial?.id ?? newTrainingPlanId(),
-        source: widget.source,
-        sets: count,
-        reps: target.reps,
-        targetDurationSeconds: target.durationSeconds,
-        targetDistanceKm: target.distanceKm,
-        targetWeightKg: target.weightKg,
-        setTargets: _useIndividualTargets
-            ? List.unmodifiable([
-                for (var index = 0; index < count; index++)
-                  _individual[index] ?? target,
-              ])
-            : null,
-      ),
-    );
+  @override
+  void dispose() {
+    for (final set in _sets) {
+      set.dispose();
+    }
+    super.dispose();
   }
 
+  void _appendSet([_TargetInputs? source]) {
+    final set =
+        source?.copy() ??
+        _TargetInputs(
+          widget.source,
+          _defaultTarget,
+          language: context.appLanguage,
+        );
+    FocusScope.of(context).unfocus();
+    setState(() => _sets.add(set));
+    _publishTargets();
+    _revealAfterLayout(() => GlobalObjectKey(set).currentContext);
+  }
+
+  void _removeSet(_TargetInputs set) {
+    if (_sets.length == 1 || !_sets.contains(set)) return;
+    FocusScope.of(context).unfocus();
+    setState(() => _sets.remove(set));
+    _publishTargets();
+    WidgetsBinding.instance.addPostFrameCallback((_) => set.dispose());
+  }
+
+  void _revealAfterLayout(BuildContext? Function() findTarget) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final target = findTarget();
+      if (target == null) return;
+      Scrollable.ensureVisible(
+        target,
+        duration: const Duration(milliseconds: 220),
+        alignment: 0.1,
+      );
+    });
+  }
+
+  void _finish() {
+    final invalid = _form.currentState!.validateGranularly();
+    if (invalid.isNotEmpty) {
+      final field = invalid.first;
+      _revealAfterLayout(() => field.mounted ? field.context : null);
+      return;
+    }
+
+    _publishTargets();
+    Navigator.pop(context);
+  }
+
+  Future<void> _close() async {
+    if (_confirming) return;
+    if (_hasInvalidEdits) {
+      _confirming = true;
+      final leave = await _confirmDiscard(
+        context,
+        title: context.t('Incomplete sets', 'Unvollständige Sätze'),
+        message: context.t(
+          'Leaving now will discard incomplete changes.',
+          'Wenn du jetzt gehst, gehen unvollständige Änderungen verloren.',
+        ),
+      );
+      if (!mounted) return;
+      _confirming = false;
+      if (!leave) return;
+    }
+    Navigator.pop(context);
+  }
+
+  void _publishTargets({bool edited = true}) {
+    final valid = _sets.every((set) => set.isValid);
+    _hasInvalidEdits = edited && !valid;
+    if (!valid) return;
+
+    final targets = _sets.map((set) => set.target).toList(growable: false);
+    if (_matchesTargets(_latest, targets)) return;
+
+    final initial = widget.initial;
+    final first = targets.first;
+    final exercise = _matchesTargets(initial, targets)
+        ? initial!
+        : PlannedExercise(
+            id: _id,
+            source: widget.source,
+            sets: targets.length,
+            reps: first.reps,
+            targetWeightKg: first.weightKg,
+            targetDurationSeconds: first.durationSeconds,
+            targetDistanceKm: first.distanceKm,
+            setTargets: List.unmodifiable(targets),
+          );
+    _latest = exercise;
+    widget.onChanged(exercise);
+  }
+
+  bool _matchesTargets(
+    PlannedExercise? exercise,
+    List<PlannedSetTarget> targets,
+  ) =>
+      exercise != null &&
+      exercise.sets == targets.length &&
+      targets.indexed.every(
+        (entry) => _sameTarget(
+          entry.$2,
+          exercise.setTargets?[entry.$1] ?? exercise.defaultSetTarget,
+        ),
+      );
+
   @override
-  Widget build(BuildContext context) {
-    final count = _positiveInt(_sets.text) ?? 0;
-    final individualCount = _individual.keys
-        .where((index) => index < count)
-        .length;
-    return AlertDialog(
-      title: Text(widget.source.name),
-      scrollable: true,
-      content: Form(
-        key: _form,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextFormField(
-              controller: _sets,
-              keyboardType: TextInputType.number,
-              textInputAction: TextInputAction.next,
-              decoration: const InputDecoration(labelText: 'Sätze'),
-              validator: _validateCount,
-              onChanged: (_) => setState(() {}),
-            ),
-            ..._inputs.fields(_submit, leadingSpacing: true),
-            const SizedBox(height: 8),
-            TextButton.icon(
-              onPressed: _editIndividualTargets,
-              icon: const Icon(Icons.tune_rounded),
-              label: const Text('Zielwerte je Satz'),
-            ),
-            if (_useIndividualTargets) ...[
-              Text(switch (individualCount) {
-                0 => 'Satzvorgaben aktiv',
-                1 => '1 Satz angepasst',
-                _ => '$individualCount Sätze angepasst',
-              }, style: Theme.of(context).textTheme.bodySmall),
-              TextButton(
-                onPressed: _resetIndividualTargets,
-                child: const Text('Satzvorgaben zurücksetzen'),
+  Widget build(BuildContext context) => PopScope(
+    canPop: false,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) unawaited(_close());
+    },
+    child: Scaffold(
+      appBar: AppBar(title: Text(widget.source.nameFor(context.appLanguage))),
+      body: SafeArea(
+        top: false,
+        bottom: false,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 680),
+            child: Form(
+              key: _form,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
+              child: SingleChildScrollView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (index, set) in _sets.indexed)
+                      _setCard(context, index, set),
+                    OutlinedButton.icon(
+                      onPressed: _appendSet,
+                      icon: const Icon(Icons.add_rounded),
+                      label: Text(context.t('Add set', 'Satz hinzufügen')),
+                    ),
+                  ],
+                ),
               ),
-            ],
+            ),
+          ),
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 648),
+            child: SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: _finish,
+                child: Text(context.t('Done', 'Fertig')),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Widget _setCard(BuildContext context, int index, _TargetInputs set) {
+    final number = index + 1;
+    final label = context.t('Set $number', 'Satz $number');
+    return Card.filled(
+      key: GlobalObjectKey(set),
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    label,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                IconButton(
+                  tooltip: context.t(
+                    'Copy set $number',
+                    'Satz $number kopieren',
+                  ),
+                  onPressed: () => _appendSet(set),
+                  icon: const Icon(Icons.content_copy_rounded),
+                ),
+                if (_sets.length > 1)
+                  IconButton(
+                    tooltip: context.t(
+                      'Remove set $number',
+                      'Satz $number entfernen',
+                    ),
+                    onPressed: () => _removeSet(set),
+                    icon: const Icon(Icons.delete_outline),
+                  ),
+              ],
+            ),
+            ...set.fields(context.appLanguage, _publishTargets),
           ],
         ),
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: const Text('Abbrechen'),
-        ),
-        FilledButton(
-          onPressed: _submit,
-          child: Text(
-            widget.initial == null
-                ? 'Übung hinzufügen'
-                : 'Zielwerte übernehmen',
-          ),
-        ),
-      ],
     );
   }
-}
-
-class _IndividualTargetsPage extends StatefulWidget {
-  const _IndividualTargetsPage({
-    required this.source,
-    required this.count,
-    required this.defaults,
-    required this.initial,
-  });
-
-  final PlanExerciseSource source;
-  final int count;
-  final PlannedSetTarget defaults;
-  final Map<int, PlannedSetTarget> initial;
-
-  @override
-  State<_IndividualTargetsPage> createState() => _IndividualTargetsPageState();
-}
-
-class _IndividualTargetsPageState extends State<_IndividualTargetsPage> {
-  late final _targets = {
-    for (final entry in widget.initial.entries)
-      if (entry.key < widget.count) entry.key: entry.value,
-  };
-
-  Future<void> _editSet(int index) async {
-    final target = await showDialog<PlannedSetTarget>(
-      context: context,
-      builder: (_) => _SingleTargetDialog(
-        source: widget.source,
-        number: index + 1,
-        initial: _targets[index] ?? widget.defaults,
-      ),
-    );
-    if (!mounted || target == null) return;
-    setState(() {
-      if (_sameTarget(target, widget.defaults)) {
-        _targets.remove(index);
-      } else {
-        _targets[index] = target;
-      }
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Zielwerte je Satz')),
-    body: SafeArea(
-      top: false,
-      bottom: false,
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 680),
-          child: CustomScrollView(
-            slivers: [
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(32, 12, 32, 12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        widget.source.name,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 4),
-                      const Text(
-                        'Diese Zielwerte werden beim Trainingsstart übernommen.',
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                sliver: SliverList.builder(
-                  itemCount: widget.count,
-                  itemBuilder: (context, index) => Card.filled(
-                    child: ListTile(
-                      title: Text('Satz ${index + 1}'),
-                      subtitle: Text(
-                        _formatTarget(
-                          _targets[index] ?? widget.defaults,
-                          widget.source.loadMode,
-                        ),
-                      ),
-                      trailing: const Icon(Icons.edit_outlined),
-                      onTap: () => _editSet(index),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    ),
-    bottomNavigationBar: SafeArea(
-      minimum: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-      child: Center(
-        heightFactor: 1,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 648),
-          child: SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: () => Navigator.pop(context, _targets),
-              child: const Text('Satzvorgaben übernehmen'),
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
-}
-
-class _SingleTargetDialog extends StatefulWidget {
-  const _SingleTargetDialog({
-    required this.source,
-    required this.number,
-    required this.initial,
-  });
-
-  final PlanExerciseSource source;
-  final int number;
-  final PlannedSetTarget initial;
-
-  @override
-  State<_SingleTargetDialog> createState() => _SingleTargetDialogState();
-}
-
-class _SingleTargetDialogState extends State<_SingleTargetDialog> {
-  final _form = GlobalKey<FormState>();
-  late final _inputs = _TargetInputs(widget.source, widget.initial);
-
-  @override
-  void dispose() {
-    _inputs.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    if (_form.currentState?.validate() ?? false) {
-      Navigator.pop(context, _inputs.target);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: Text('Satz ${widget.number} bearbeiten'),
-    scrollable: true,
-    content: Form(
-      key: _form,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: _inputs.fields(_submit),
-      ),
-    ),
-    actions: [
-      TextButton(
-        onPressed: () => Navigator.pop(context),
-        child: const Text('Abbrechen'),
-      ),
-      FilledButton(onPressed: _submit, child: const Text('Satz übernehmen')),
-    ],
-  );
 }
 
 class _TargetInputs {
-  _TargetInputs(this._source, PlannedSetTarget target)
-    : _reps = TextEditingController(text: target.reps?.toString()),
-      _duration = TextEditingController(
-        text: target.durationSeconds?.toString(),
-      ),
-      _distance = TextEditingController(
-        text: workoutDecimalText(target.distanceKm),
-      ),
-      _weight = TextEditingController(
-        text: workoutDecimalText(target.weightKg),
-      );
+  _TargetInputs(
+    this._source,
+    PlannedSetTarget target, {
+    AppLanguage language = AppLanguage.english,
+  }) : _reps = TextEditingController(text: target.reps?.toString()),
+       _duration = TextEditingController(
+         text: target.durationSeconds?.toString(),
+       ),
+       _distance = TextEditingController(
+         text: workoutDecimalText(target.distanceKm, language: language),
+       ),
+       _weight = TextEditingController(
+         text: workoutDecimalText(target.weightKg, language: language),
+       );
 
   final PlanExerciseSource _source;
   final TextEditingController _reps;
   final TextEditingController _duration;
   final TextEditingController _distance;
   final TextEditingController _weight;
+
+  _TargetInputs copy() => _TargetInputs(_source, const PlannedSetTarget())
+    .._reps.text = _reps.text
+    .._duration.text = _duration.text
+    .._distance.text = _distance.text
+    .._weight.text = _weight.text;
+
+  bool get isValid {
+    final tracking = _source.tracking;
+    return (!tracking.usesReps || _validateCount(_reps.text) == null) &&
+        (!tracking.usesDuration || _validateDuration(_duration.text) == null) &&
+        (!tracking.usesDistance || _validateDistance(_distance.text) == null) &&
+        (!tracking.usesWeight || _validateWeight(_weight.text) == null);
+  }
 
   PlannedSetTarget get target {
     final tracking = _source.tracking;
@@ -738,94 +718,119 @@ class _TargetInputs {
     _weight.dispose();
   }
 
-  List<Widget> fields(VoidCallback submit, {bool leadingSpacing = false}) {
+  List<Widget> fields(AppLanguage language, VoidCallback onChanged) {
     final tracking = _source.tracking;
     final loadMode = _source.loadMode;
     final moreThanMainValue = tracking.usesDistance || tracking.usesWeight;
     return [
-      if (leadingSpacing) const SizedBox(height: 12),
       if (tracking.usesReps)
         TextFormField(
           controller: _reps,
+          onChanged: (_) => onChanged(),
           keyboardType: TextInputType.number,
           textInputAction: moreThanMainValue
               ? TextInputAction.next
               : TextInputAction.done,
-          onFieldSubmitted: moreThanMainValue ? null : (_) => submit(),
-          decoration: const InputDecoration(labelText: 'Wiederholungen'),
-          validator: _validateCount,
+          decoration: InputDecoration(
+            labelText: language.text('Reps', 'Wiederholungen'),
+          ),
+          validator: (value) => _validateCount(value, language),
         ),
       if (tracking.usesDuration)
         TextFormField(
           controller: _duration,
+          onChanged: (_) => onChanged(),
           keyboardType: TextInputType.number,
           textInputAction: moreThanMainValue
               ? TextInputAction.next
               : TextInputAction.done,
-          onFieldSubmitted: moreThanMainValue ? null : (_) => submit(),
-          decoration: const InputDecoration(
-            labelText: 'Zielzeit (s)',
+          decoration: InputDecoration(
+            labelText: language.text('Target time (s)', 'Zielzeit (s)'),
             errorMaxLines: 2,
           ),
-          validator: (value) => _positiveInt(value) == null
-              ? 'Gib eine Dauer ab 1 Sekunde ein.'
-              : null,
+          validator: (value) => _validateDuration(value, language),
         ),
       if (tracking.usesDistance) ...[
         const SizedBox(height: 12),
         TextFormField(
           controller: _distance,
+          onChanged: (_) => onChanged(),
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           textInputAction: tracking.usesWeight
               ? TextInputAction.next
               : TextInputAction.done,
-          onFieldSubmitted: tracking.usesWeight ? null : (_) => submit(),
-          decoration: const InputDecoration(
-            labelText: 'Zielstrecke (km)',
+          decoration: InputDecoration(
+            labelText: language.text(
+              'Target distance (km)',
+              'Zielstrecke (km)',
+            ),
             errorMaxLines: 2,
           ),
-          validator: (value) =>
-              (_parseNonnegativeDecimal(value ?? '') ?? 0) <= 0
-              ? 'Gib eine Strecke größer als 0 ein.'
-              : null,
+          validator: (value) => _validateDistance(value, language),
         ),
       ],
       if (tracking.usesWeight) ...[
         const SizedBox(height: 12),
         TextFormField(
           controller: _weight,
+          onChanged: (_) => onChanged(),
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           textInputAction: TextInputAction.done,
-          onFieldSubmitted: (_) => submit(),
           decoration: InputDecoration(
             labelText: loadMode == ExerciseLoadMode.external
-                ? 'Zielgewicht (kg, optional)'
-                : loadMode.weightLabel,
+                ? language.text(
+                    'Target weight (kg, optional)',
+                    'Zielgewicht (kg, optional)',
+                  )
+                : loadMode.weightLabelFor(language),
             helperText: loadMode == ExerciseLoadMode.external
                 ? null
                 : 'Optional',
             errorMaxLines: 2,
           ),
-          validator: (value) {
-            final text = value?.trim() ?? '';
-            return text.isEmpty || _parseNonnegativeDecimal(text) != null
-                ? null
-                : 'Gib ein Gewicht ab 0 ein.';
-          },
+          validator: (value) => _validateWeight(value, language),
         ),
       ],
     ];
   }
 }
 
-String _formatTarget(PlannedSetTarget target, ExerciseLoadMode loadMode) =>
-    formatWorkoutMeasurements(
-      reps: target.reps,
-      weightKg: target.weightKg,
-      durationSeconds: target.durationSeconds,
-      distanceKm: target.distanceKm,
-      loadMode: loadMode,
-    );
+Future<bool> _confirmDiscard(
+  BuildContext context, {
+  required String title,
+  required String message,
+}) async =>
+    await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(context.t('Keep editing', 'Weiter bearbeiten')),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(context.t('Discard', 'Verwerfen')),
+          ),
+        ],
+      ),
+    ) ??
+    false;
+
+String _formatTarget(
+  PlannedSetTarget target,
+  ExerciseLoadMode loadMode,
+  AppLanguage language,
+) => formatWorkoutMeasurements(
+  reps: target.reps,
+  weightKg: target.weightKg,
+  durationSeconds: target.durationSeconds,
+  distanceKm: target.distanceKm,
+  loadMode: loadMode,
+  language: language,
+);
 
 bool _sameTarget(PlannedSetTarget first, PlannedSetTarget second) =>
     first.reps == second.reps &&
@@ -838,8 +843,48 @@ int? _positiveInt(String? value) {
   return number != null && number > 0 ? number : null;
 }
 
-String? _validateCount(String? value) =>
-    _positiveInt(value) == null ? 'Gib eine ganze Zahl ab 1 ein.' : null;
+String? _validateCount(
+  String? value, [
+  AppLanguage language = AppLanguage.english,
+]) => _positiveInt(value) == null
+    ? language.text(
+        'Enter a whole number of 1 or more.',
+        'Gib eine ganze Zahl ab 1 ein.',
+      )
+    : null;
+
+String? _validateDuration(
+  String? value, [
+  AppLanguage language = AppLanguage.english,
+]) => _positiveInt(value) == null
+    ? language.text(
+        'Enter a duration of at least 1 second.',
+        'Gib eine Dauer ab 1 Sekunde ein.',
+      )
+    : null;
+
+String? _validateDistance(
+  String? value, [
+  AppLanguage language = AppLanguage.english,
+]) => (_parseNonnegativeDecimal(value ?? '') ?? 0) <= 0
+    ? language.text(
+        'Enter a distance greater than zero.',
+        'Gib eine Strecke größer als 0 ein.',
+      )
+    : null;
+
+String? _validateWeight(
+  String? value, [
+  AppLanguage language = AppLanguage.english,
+]) {
+  final text = value?.trim() ?? '';
+  return text.isEmpty || _parseNonnegativeDecimal(text) != null
+      ? null
+      : language.text(
+          'Enter a weight of zero or more.',
+          'Gib ein Gewicht ab 0 ein.',
+        );
+}
 
 double? _parseNonnegativeDecimal(String value) {
   final number = double.tryParse(value.trim().replaceAll(',', '.'));

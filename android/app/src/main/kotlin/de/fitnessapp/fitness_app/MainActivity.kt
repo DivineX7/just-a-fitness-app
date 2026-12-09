@@ -48,12 +48,12 @@ class MainActivity : FlutterActivity() {
             }
         }
         if (pendingDocument != null) {
-            result.error("busy", "Ein Dateidialog ist bereits geöffnet.", null)
+            result.error("busy", "A file picker is already open.", null)
             return
         }
         val file = temporaryDocument(call.argument<String>("path"))
         if (file == null || (saving && !file.isFile)) {
-            result.error("invalid_file", "Die lokale Sicherungsdatei ist nicht verfügbar.", null)
+            result.error("invalid_file", "The local backup file is unavailable.", null)
             return
         }
         val action = if (saving) Intent.ACTION_CREATE_DOCUMENT else Intent.ACTION_OPEN_DOCUMENT
@@ -63,7 +63,7 @@ class MainActivity : FlutterActivity() {
             type = if (saving) "application/octet-stream" else "*/*"
             if (saving) putExtra(
                 Intent.EXTRA_TITLE,
-                call.argument<String>("name") ?: "Fitness.fitnessbackup",
+                call.argument<String>("name") ?: "Just-Workout.fitnessbackup",
             )
         }
         pendingDocument = DocumentRequest(file, saving, result)
@@ -71,10 +71,10 @@ class MainActivity : FlutterActivity() {
             startActivityForResult(intent, BACKUP_REQUEST_CODE)
         } catch (_: ActivityNotFoundException) {
             pendingDocument = null
-            result.error("unavailable", "Die Android-Dateiauswahl ist nicht verfügbar.", null)
+            result.error("unavailable", "The Android file picker is unavailable.", null)
         } catch (_: SecurityException) {
             pendingDocument = null
-            result.error("permission", "Die Android-Dateiauswahl konnte nicht geöffnet werden.", null)
+            result.error("permission", "The Android file picker could not be opened.", null)
         }
     }
 
@@ -91,7 +91,7 @@ class MainActivity : FlutterActivity() {
         val uri = data?.data
         if (uri == null || uri.scheme != ContentResolver.SCHEME_CONTENT) {
             pendingDocument = null
-            request.result.error("invalid_document", "Android hat keine Datei zurückgegeben.", null)
+            request.result.error("invalid_document", "Android did not return a file.", null)
             return
         }
 
@@ -101,12 +101,12 @@ class MainActivity : FlutterActivity() {
                 transferDocument(request, uri)
                 null
             } catch (_: BackupTooLargeException) {
-                "too_large" to "Die Sicherungsdatei ist zu groß. Maximal 96 MB sind möglich."
+                "too_large" to "The backup file exceeds the 96 MB limit."
             } catch (_: Exception) {
                 "file_error" to if (request.saving) {
-                    "Die Sicherungsdatei konnte nicht gespeichert werden."
+                    "The backup file could not be saved."
                 } else {
-                    "Die Sicherungsdatei konnte nicht gelesen werden."
+                    "The backup file could not be read."
                 }
             }
             runOnUiThread {

@@ -1,15 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'app_language.dart';
 import 'training_plan_data.dart';
 import 'workout_data.dart';
 import 'workout_measurements.dart';
 
 typedef _NumberedSet = ({int number, WorkoutSet set});
-typedef _SetGroup = ({
-  WorkoutSession session,
-  String title,
-  List<_NumberedSet> sets,
-});
+typedef _SetGroup = ({WorkoutSession session, List<_NumberedSet> sets});
 
 Future<({String sessionId, String setId})?> showSavedWorkoutSetPicker(
   BuildContext context, {
@@ -22,8 +19,7 @@ Future<({String sessionId, String setId})?> showSavedWorkoutSetPicker(
       if (set.completed) (number: index + 1, set: set),
   ];
   final groups = <_SetGroup>[
-    if (currentSets.isNotEmpty)
-      (session: current, title: 'Dieses Training', sets: currentSets),
+    if (currentSets.isNotEmpty) (session: current, sets: currentSets),
   ];
   for (final session in history) {
     if (session.id == current.id || session.completedAt == null) continue;
@@ -31,7 +27,6 @@ Future<({String sessionId, String setId})?> showSavedWorkoutSetPicker(
     if (sets.isEmpty) continue;
     groups.add((
       session: session,
-      title: session.name,
       sets: [
         for (final (index, set) in sets.indexed) (number: index + 1, set: set),
       ],
@@ -61,14 +56,20 @@ Future<({String sessionId, String setId})?> showSavedWorkoutSetPicker(
                     Semantics(
                       header: true,
                       child: Text(
-                        'Satz zum Kopieren wählen',
+                        context.t(
+                          'Choose a set to copy',
+                          'Satz zum Kopieren wählen',
+                        ),
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
                     ),
                     if (groups.isEmpty) ...[
                       const SizedBox(height: 8),
                       Text(
-                        'Für ${exercise.source.name} gibt es noch keine gespeicherten Sätze.',
+                        context.t(
+                          'No saved sets for ${exercise.source.nameFor(context.appLanguage)} yet.',
+                          'Für ${exercise.source.nameFor(context.appLanguage)} gibt es noch keine gespeicherten Sätze.',
+                        ),
                       ),
                     ],
                   ],
@@ -95,7 +96,12 @@ Widget _setGroupCard(
   PlanExerciseSource source,
 ) {
   final textTheme = Theme.of(context).textTheme;
-  final date = _localDateTime(group.session.startedAt);
+  final language = context.appLanguage;
+  final date = formatWorkoutDateTime(
+    group.session.startedAt,
+    language: language,
+  );
+  final name = group.session.nameFor(language);
   final isCurrent = group.session.id == currentId;
   return Card.filled(
     clipBehavior: Clip.antiAlias,
@@ -110,11 +116,16 @@ Widget _setGroupCard(
             children: [
               Semantics(
                 header: true,
-                child: Text(group.title, style: textTheme.titleMedium),
+                child: Text(
+                  isCurrent
+                      ? language.text('This workout', 'Dieses Training')
+                      : name,
+                  style: textTheme.titleMedium,
+                ),
               ),
               const SizedBox(height: 4),
               Text(
-                isCurrent ? '${group.session.name} · $date' : date,
+                isCurrent ? '$name · $date' : date,
                 style: textTheme.bodySmall,
               ),
             ],
@@ -123,12 +134,15 @@ Widget _setGroupCard(
         const Divider(height: 1, indent: 16, endIndent: 16),
         for (final entry in group.sets)
           ListTile(
-            title: Text('Satz ${entry.number}'),
+            title: Text(
+              language.text('Set ${entry.number}', 'Satz ${entry.number}'),
+            ),
             subtitle: Text(
               formatWorkoutSet(
                 entry.set,
                 loadMode: source.loadMode,
                 weightFirst: source.tracking.usesReps,
+                language: language,
               ),
             ),
             trailing: const Icon(Icons.content_copy_rounded),
@@ -140,11 +154,4 @@ Widget _setGroupCard(
       ],
     ),
   );
-}
-
-String _localDateTime(DateTime value) {
-  final date = value.toLocal();
-  String pad(int number) => number.toString().padLeft(2, '0');
-  return '${pad(date.day)}.${pad(date.month)}.${date.year} · '
-      '${pad(date.hour)}:${pad(date.minute)} Uhr';
 }

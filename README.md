@@ -1,4 +1,6 @@
-# Just a fitness app
+# Just Workout
+
+<img src="assets/branding/just_workout_logo.png" alt="Just Workout" width="480" />
 
 Android-Prototyp mit durchsuchbarem Offline-Katalog und eigenen Studiogeräten. Geräte und optionale Fotos werden im privaten App-Speicher gespeichert.
 

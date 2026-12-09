@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'app_language.dart';
 import 'device_data.dart';
 import 'exercise_tracking.dart';
 
@@ -74,9 +75,12 @@ class _CustomExerciseFormState extends State<CustomExerciseForm> {
       if (!mounted) return;
       setState(() => _saving = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'Übung konnte nicht gespeichert werden. Versuche es erneut.',
+            context.t(
+              'Could not save the exercise. Try again.',
+              'Übung konnte nicht gespeichert werden. Versuche es erneut.',
+            ),
           ),
         ),
       );
@@ -89,7 +93,9 @@ class _CustomExerciseFormState extends State<CustomExerciseForm> {
     child: Scaffold(
       appBar: AppBar(
         title: Text(
-          widget.existingExercise == null ? 'Eigene Übung' : 'Übung bearbeiten',
+          widget.existingExercise == null
+              ? context.t('Custom exercise', 'Eigene Übung')
+              : context.t('Edit exercise', 'Übung bearbeiten'),
         ),
       ),
       body: SafeArea(
@@ -115,14 +121,20 @@ class _CustomExerciseFormState extends State<CustomExerciseForm> {
                           decoration: const InputDecoration(labelText: 'Name'),
                           validator: (value) =>
                               value == null || value.trim().isEmpty
-                              ? 'Gib der Übung einen Namen.'
+                              ? context.t(
+                                  'Enter a name for the exercise.',
+                                  'Gib einen Namen für die Übung ein.',
+                                )
                               : null,
                         ),
                         const SizedBox(height: 16),
                         DropdownButtonFormField<ExerciseTracking>(
                           initialValue: _tracking,
-                          decoration: const InputDecoration(
-                            labelText: 'Erfassung pro Satz',
+                          decoration: InputDecoration(
+                            labelText: context.t(
+                              'Track each set by',
+                              'Erfassung pro Satz',
+                            ),
                           ),
                           isExpanded: true,
                           items: [
@@ -130,7 +142,7 @@ class _CustomExerciseFormState extends State<CustomExerciseForm> {
                               DropdownMenuItem(
                                 value: mode,
                                 child: Text(
-                                  _trackingLabel(mode),
+                                  _trackingLabel(mode, context.appLanguage),
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
@@ -147,8 +159,11 @@ class _CustomExerciseFormState extends State<CustomExerciseForm> {
                           enabled: !_saving,
                           textCapitalization: TextCapitalization.sentences,
                           textInputAction: TextInputAction.next,
-                          decoration: const InputDecoration(
-                            labelText: 'Gerät oder Zubehör (optional)',
+                          decoration: InputDecoration(
+                            labelText: context.t(
+                              'Equipment (optional)',
+                              'Gerät (optional)',
+                            ),
                           ),
                         ),
                         const SizedBox(height: 16),
@@ -157,8 +172,11 @@ class _CustomExerciseFormState extends State<CustomExerciseForm> {
                           enabled: !_saving,
                           maxLines: 2,
                           textCapitalization: TextCapitalization.sentences,
-                          decoration: const InputDecoration(
-                            labelText: 'Notiz (optional)',
+                          decoration: InputDecoration(
+                            labelText: context.t(
+                              'Notes (optional)',
+                              'Notizen (optional)',
+                            ),
                           ),
                         ),
                       ],
@@ -172,7 +190,11 @@ class _CustomExerciseFormState extends State<CustomExerciseForm> {
                         minimumSize: const Size(0, 48),
                       ),
                       onPressed: _saving ? null : _save,
-                      child: Text(_saving ? 'Speichert …' : 'Übung speichern'),
+                      child: Text(
+                        _saving
+                            ? context.t('Saving…', 'Speichert…')
+                            : context.t('Save exercise', 'Übung speichern'),
+                      ),
                     ),
                   ),
                 ],
@@ -185,10 +207,23 @@ class _CustomExerciseFormState extends State<CustomExerciseForm> {
   );
 }
 
-String _trackingLabel(ExerciseTracking tracking) => switch (tracking) {
-  ExerciseTracking.weightReps => 'Wiederholungen und Gewicht',
-  ExerciseTracking.bodyweightReps => 'Wiederholungen mit Körpergewicht',
-  ExerciseTracking.time => 'Dauer',
-  ExerciseTracking.timeWeight => 'Dauer und Gewicht',
-  ExerciseTracking.distanceTime => 'Dauer und Strecke',
-};
+String _trackingLabel(ExerciseTracking tracking, AppLanguage language) =>
+    switch (tracking) {
+      ExerciseTracking.weightReps => language.text(
+        'Reps and weight',
+        'Wiederholungen und Gewicht',
+      ),
+      ExerciseTracking.bodyweightReps => language.text(
+        'Bodyweight reps',
+        'Wiederholungen mit Körpergewicht',
+      ),
+      ExerciseTracking.time => language.text('Duration', 'Dauer'),
+      ExerciseTracking.timeWeight => language.text(
+        'Duration and weight',
+        'Dauer und Gewicht',
+      ),
+      ExerciseTracking.distanceTime => language.text(
+        'Duration and distance',
+        'Dauer und Strecke',
+      ),
+    };

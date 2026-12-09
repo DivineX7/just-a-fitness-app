@@ -16,37 +16,34 @@ void main() {
 
     final training = find.text('Beine');
     expect(training, findsOneWidget);
-    expect(find.textContaining('2 Übungen · 2 Sätze'), findsOneWidget);
+    expect(find.textContaining('2 exercises · 2 sets'), findsOneWidget);
     await tester.tap(training);
     await tester.pumpAndSettle();
     expect(find.text('Beinpresse links'), findsOneWidget);
     expect(find.text('Beinbeuger'), findsOneWidget);
-    expect(find.text('8 Wdh. · 30 kg'), findsOneWidget);
+    expect(find.text('8 reps · 30 kg'), findsOneWidget);
 
     final firstExercise = find.ancestor(
       of: find.text('Beinpresse links'),
       matching: find.byType(Card),
     );
     await tester.tap(
-      find.descendant(of: firstExercise, matching: find.text('Korrigieren')),
+      find.descendant(of: firstExercise, matching: find.text('Edit')),
     );
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Wiederholungen'),
-      '11',
-    );
-    await tester.tap(find.text('Änderung speichern'));
+    await tester.enterText(find.widgetWithText(TextFormField, 'Reps'), '11');
+    await tester.tap(find.text('Save changes'));
     await tester.pumpAndSettle();
     expect(store.set.reps, 11);
-    expect(find.text('11 Wdh. · 30 kg'), findsOneWidget);
+    expect(find.text('11 reps · 30 kg'), findsOneWidget);
 
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tester.tap(training);
     await tester.pumpAndSettle();
 
-    expect(find.text('11 Wdh. · 30 kg'), findsOneWidget);
-    expect(find.text('8 Wdh. · 30 kg'), findsNothing);
+    expect(find.text('11 reps · 30 kg'), findsOneWidget);
+    expect(find.text('8 reps · 30 kg'), findsNothing);
   });
 
   testWidgets(
@@ -71,26 +68,26 @@ void main() {
 
       await tester.tap(find.text('Beine'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Trainingsoptionen'));
+      await tester.tap(find.byTooltip('Workout options'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Abschlusszeit bearbeiten'));
+      await tester.tap(find.text('Edit completion time'));
       await tester.pumpAndSettle();
-      final hour = find.widgetWithText(TextField, 'Stunde');
+      final hour = find.widgetWithText(TextField, 'Hour');
       final minute = find.widgetWithText(TextField, 'Minute');
       await tester.ensureVisible(hour);
       await tester.enterText(hour, '13');
       await tester.ensureVisible(minute);
       await tester.enterText(minute, '45');
-      final save = find.text('Speichern');
+      final save = find.text('Save');
       await tester.ensureVisible(save);
       await tester.tap(save);
       await tester.pumpAndSettle();
 
       expect(store.completedAt, DateTime(2020, 12, 5, 13, 45).toUtc());
-      expect(find.textContaining('13:45 Uhr'), findsOneWidget);
+      expect(find.textContaining('Dec 5, 2020 · 13:45'), findsOneWidget);
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
-      expect(find.textContaining('13:45 Uhr'), findsOneWidget);
+      expect(find.textContaining('Dec 5, 2020 · 13:45'), findsOneWidget);
     },
   );
 

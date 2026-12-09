@@ -213,7 +213,13 @@ void main() {
       final initial = store().start();
       await expectLater(store().start(), throwsStateError);
       var session = await initial;
-      expect(session.name, 'Freies Training');
+      expect(session.name, 'Free workout');
+      final legacy = WorkoutSession.fromJson({
+        ...session.toJson(),
+        'name': 'Freies Training',
+      });
+      expect(legacy.displayName, 'Free workout');
+      expect(legacy.toJson()['name'], 'Freies Training');
       expect(session.exercises, isEmpty);
       await expectLater(store().finish(session.id), throwsStateError);
 

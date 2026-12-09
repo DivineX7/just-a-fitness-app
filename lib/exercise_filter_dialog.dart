@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'app_language.dart';
 import 'device_data.dart' show normalizeCatalogSearch;
 import 'exercise_catalog.dart';
 import 'exercise_catalog_details.dart';
@@ -27,70 +28,73 @@ class _ExerciseFilterDialogState extends State<_ExerciseFilterDialog> {
   late String _muscle = widget.filters.muscle;
   late String _modality = widget.filters.modality;
   late String _equipment = widget.filters.equipment;
-  late final _muscleOptions = [
-    ...exerciseMuscleGroupLabels.keys.map((key) => 'group:$key'),
-    ..._sorted(
-      widget.catalog.entries.expand(
-        (exercise) => exercise.details.primaryMuscles,
-      ),
-      exerciseMuscleLabel,
-    ),
-  ];
-  late final _equipmentOptions = _sorted(
-    widget.catalog.entries.expand((exercise) => exercise.details.equipment),
-    exerciseEquipmentLabel,
-  );
+  late final _muscleKeys = widget.catalog.entries
+      .expand((exercise) => exercise.details.primaryMuscles)
+      .toSet();
+  late final _equipmentKeys = widget.catalog.entries
+      .expand((exercise) => exercise.details.equipment)
+      .toSet();
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: const Text('Übungen filtern'),
-    scrollable: true,
-    content: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _field(
-          title: 'Hauptmuskel',
-          selected: _muscle,
-          options: _muscleOptions,
-          label: exerciseMuscleLabel,
-          onChanged: (key) => _muscle = key,
+  Widget build(BuildContext context) {
+    final language = context.appLanguage;
+    String muscleLabel(String key) =>
+        exerciseMuscleLabel(key, language: language);
+    String equipmentLabel(String key) =>
+        exerciseEquipmentLabel(key, language: language);
+    return AlertDialog(
+      title: Text(context.t('Filter exercises', 'Übungen filtern')),
+      scrollable: true,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _field(
+            title: context.t('Primary muscle', 'Hauptmuskel'),
+            selected: _muscle,
+            options: [
+              ...exerciseMuscleGroupLabels.keys.map((key) => 'group:$key'),
+              ..._sorted(_muscleKeys, muscleLabel),
+            ],
+            label: muscleLabel,
+            onChanged: (key) => _muscle = key,
+          ),
+          const SizedBox(height: 12),
+          _field(
+            title: context.t('Training type', 'Trainingsart'),
+            selected: _modality,
+            options: exerciseModalityLabels.keys,
+            label: (key) => exerciseModalityLabel(key, language: language)!,
+            onChanged: (key) => _modality = key,
+          ),
+          const SizedBox(height: 12),
+          _field(
+            title: context.t('Equipment', 'Gerät'),
+            selected: _equipment,
+            options: _sorted(_equipmentKeys, equipmentLabel),
+            label: equipmentLabel,
+            onChanged: (key) => _equipment = key,
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, const ExerciseFilters()),
+          child: Text(context.t('Reset', 'Zurücksetzen')),
         ),
-        const SizedBox(height: 12),
-        _field(
-          title: 'Trainingsart',
-          selected: _modality,
-          options: exerciseModalityLabels.keys,
-          label: (key) => exerciseModalityLabels[key]!,
-          onChanged: (key) => _modality = key,
-        ),
-        const SizedBox(height: 12),
-        _field(
-          title: 'Gerät oder Zubehör',
-          selected: _equipment,
-          options: _equipmentOptions,
-          label: exerciseEquipmentLabel,
-          onChanged: (key) => _equipment = key,
+        FilledButton(
+          onPressed: () => Navigator.pop(
+            context,
+            ExerciseFilters(
+              muscle: _muscle,
+              modality: _modality,
+              equipment: _equipment,
+            ),
+          ),
+          child: Text(context.t('Apply', 'Anwenden')),
         ),
       ],
-    ),
-    actions: [
-      TextButton(
-        onPressed: () => Navigator.pop(context, const ExerciseFilters()),
-        child: const Text('Zurücksetzen'),
-      ),
-      FilledButton(
-        onPressed: () => Navigator.pop(
-          context,
-          ExerciseFilters(
-            muscle: _muscle,
-            modality: _modality,
-            equipment: _equipment,
-          ),
-        ),
-        child: const Text('Anwenden'),
-      ),
-    ],
-  );
+    );
+  }
 
   Widget _field({
     required String title,
@@ -103,7 +107,7 @@ class _ExerciseFilterDialogState extends State<_ExerciseFilterDialog> {
     decoration: InputDecoration(labelText: title),
     isExpanded: true,
     items: [
-      const DropdownMenuItem(value: '', child: Text('Alle')),
+      DropdownMenuItem(value: '', child: Text(context.t('All', 'Alle'))),
       for (final key in options)
         DropdownMenuItem(
           value: key,
@@ -114,8 +118,8 @@ class _ExerciseFilterDialogState extends State<_ExerciseFilterDialog> {
   );
 }
 
-List<String> _sorted(Iterable<String> keys, String Function(String) label) =>
-    keys.toSet().toList()..sort(
+List<String> _sorted(Set<String> keys, String Function(String) label) =>
+    keys.toList()..sort(
       (a, b) =>
           normalizeCatalogSearch(label(a))
               .compareTo(normalizeCatalogSearch(label(b))),

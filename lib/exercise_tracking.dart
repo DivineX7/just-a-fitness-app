@@ -1,3 +1,5 @@
+import 'app_language.dart';
+
 enum ExerciseTracking {
   weightReps('weight_reps'),
   bodyweightReps('bodyweight_reps'),
@@ -18,8 +20,7 @@ enum ExerciseTracking {
     if (key == null) return weightReps;
     return values.firstWhere(
       (mode) => mode.key == key,
-      orElse: () =>
-          throw const FormatException('Die Erfassungsart ist unbekannt.'),
+      orElse: () => throw const FormatException('Unknown tracking type.'),
     );
   }
 }
@@ -32,18 +33,19 @@ enum ExerciseLoadMode {
 
   String get key => name;
 
-  String get weightLabel => switch (this) {
-    bodyweight => 'Zusatzgewicht (kg)',
-    assisted => 'Unterstützung (kg)',
-    external || variable => 'Gewicht (kg)',
+  String get weightLabel => weightLabelFor(AppLanguage.english);
+
+  String weightLabelFor(AppLanguage language) => switch (this) {
+    bodyweight => language.text('Added weight (kg)', 'Zusatzgewicht (kg)'),
+    assisted => language.text('Assistance (kg)', 'Unterstützung (kg)'),
+    external || variable => language.text('Weight (kg)', 'Gewicht (kg)'),
   };
 
   static ExerciseLoadMode fromKey(Object? key) {
     if (key == null) return external;
     return values.firstWhere(
       (mode) => mode.key == key,
-      orElse: () =>
-          throw const FormatException('Die Belastungsart ist unbekannt.'),
+      orElse: () => throw const FormatException('Unknown load type.'),
     );
   }
 }

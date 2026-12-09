@@ -15,7 +15,7 @@ class BackupFiles {
   );
   static const _maxFileBytes = 96 * 1024 * 1024;
   static const _fileType = files.XTypeGroup(
-    label: 'Fitness-Sicherungen',
+    label: 'Workout backups',
     extensions: ['fitnessbackup'],
     mimeTypes: ['application/octet-stream'],
     uniformTypeIdentifiers: ['public.data'],
@@ -40,7 +40,7 @@ class BackupFiles {
         defaultTargetPlatform == TargetPlatform.iOS ||
         defaultTargetPlatform == TargetPlatform.fuchsia) {
       throw UnsupportedError(
-        'Das Speichern einer Sicherungsdatei ist auf dieser Plattform nicht verfügbar.',
+        'Saving a backup file is unavailable on this platform.',
       );
     }
     final location = await files.getSaveLocation(
@@ -70,7 +70,7 @@ class BackupFiles {
   });
 
   static Future<T> _withDocument<T>(Future<T> Function() operation) async {
-    if (_busy) throw StateError('Ein Dateidialog ist bereits geöffnet.');
+    if (_busy) throw StateError('A file picker is already open.');
     _busy = true;
     try {
       return await operation();
@@ -100,7 +100,7 @@ class BackupFiles {
   }
 
   static const _tooLarge = FormatException(
-    'Die Sicherungsdatei ist zu groß. Maximal 96 MB sind möglich.',
+    'The backup file exceeds the 96 MB limit.',
   );
 
   static Future<String> _readText(Stream<List<int>> stream) async {
@@ -108,9 +108,7 @@ class BackupFiles {
       return await utf8.decoder.bind(_bounded(stream)).join();
     } on FormatException catch (error) {
       if (identical(error, _tooLarge)) rethrow;
-      throw const FormatException(
-        'Die Sicherungsdatei ist kein gültiger UTF-8-Text.',
-      );
+      throw const FormatException('The backup file is not valid UTF-8.');
     }
   }
 
@@ -149,7 +147,7 @@ class BackupFiles {
 
   static String _backupName(DateTime now) {
     String pad(int number) => number.toString().padLeft(2, '0');
-    return 'Fitness-${now.year}-${pad(now.month)}-${pad(now.day)}'
+    return 'Just-Workout-${now.year}-${pad(now.month)}-${pad(now.day)}'
         '-${pad(now.hour)}${pad(now.minute)}.fitnessbackup';
   }
 }

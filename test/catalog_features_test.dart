@@ -77,7 +77,7 @@ void main() {
   ) async {
     await _openCatalog(tester);
     expect(
-      find.text('Übungskatalog · 868'),
+      find.text('Exercise catalog · 868'),
       findsOneWidget,
       reason: tester
           .widgetList<Text>(find.byType(Text))
@@ -87,16 +87,16 @@ void main() {
     await tester.tap(find.text('Filter'));
     await _settleCatalog(tester);
     await tester.tap(
-      find.widgetWithText(DropdownButtonFormField<String>, 'Hauptmuskel'),
+      find.widgetWithText(DropdownButtonFormField<String>, 'Primary muscle'),
     );
     await _settleCatalog(tester);
-    await tester.tap(find.text('Rücken').last);
+    await tester.tap(find.text('Back').last);
     await _settleCatalog(tester);
-    await tester.tap(find.text('Anwenden'));
+    await tester.tap(find.text('Apply'));
     await _settleCatalog(tester);
-    expect(find.widgetWithText(InputChip, 'Rücken'), findsOneWidget);
-    expect(find.text('Übungskatalog · 868'), findsNothing);
-    expect(find.text('Latzug'), findsWidgets);
+    expect(find.widgetWithText(InputChip, 'Back'), findsOneWidget);
+    expect(find.text('Exercise catalog · 868'), findsNothing);
+    expect(find.text('Lat Pulldown'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 
@@ -111,9 +111,9 @@ void main() {
         exerciseId: 'lat-pulldown',
       ),
     );
-    expect(find.text('Ersatzübung wählen'), findsOneWidget);
-    expect(find.text('Vorschläge zum Tausch'), findsOneWidget);
-    expect(find.text('Eigenes Gerät · Latzug'), findsOneWidget);
+    expect(find.text('Choose a replacement exercise'), findsOneWidget);
+    expect(find.text('Suggested replacements'), findsOneWidget);
+    expect(find.text('Custom device · Lat Pulldown'), findsOneWidget);
     expect(find.text('Latzug B'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -153,7 +153,7 @@ void main() {
     await tester.ensureVisible(device);
     await tester.tap(device);
     await _settleCatalog(tester);
-    expect(find.text('Übung am Gerät wählen'), findsOneWidget);
+    expect(find.text('Choose an exercise for this device'), findsOneWidget);
     final exercise = find.descendant(
       of: find.byType(BottomSheet),
       matching: find.widgetWithText(ListTile, 'Halten am Gerät'),

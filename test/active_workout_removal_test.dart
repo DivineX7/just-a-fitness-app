@@ -19,33 +19,33 @@ void main() {
       ),
     ]);
     await _openWorkout(tester, store);
-    final removeFirst = find.byTooltip('Satz 1 löschen');
+    final removeFirst = find.byTooltip('Delete set 1');
 
     await _tap(tester, removeFirst);
-    expect(find.text('Satz löschen?'), findsOneWidget);
-    await _tap(tester, find.text('Abbrechen'));
+    expect(find.text('Delete set?'), findsOneWidget);
+    await _tap(tester, find.text('Cancel'));
     expect(store.exercises.single.sets.map((set) => set.id), [
       'saved',
       'draft',
     ]);
 
     await _tap(tester, removeFirst);
-    await _tap(tester, find.text('Satz löschen'));
+    await _tap(tester, find.text('Delete set'));
     expect(store.exercises.single.sets.single.id, 'draft');
-    expect(find.text('Satz 2'), findsNothing);
-    expect(find.text('Satz 1'), findsOneWidget);
-    final finish = find.widgetWithText(OutlinedButton, 'Training abschließen');
+    expect(find.text('Set 2'), findsNothing);
+    expect(find.text('Set 1'), findsOneWidget);
+    final finish = find.widgetWithText(OutlinedButton, 'Finish workout');
     expect(tester.widget<OutlinedButton>(finish).onPressed, isNull);
 
     await _tap(tester, removeFirst);
-    expect(find.text('Satz löschen?'), findsNothing);
+    expect(find.text('Delete set?'), findsNothing);
     expect(store.exercises.single.sets, isEmpty);
     expect(find.text(_windowPress.name), findsOneWidget);
-    expect(find.text('Satz 1'), findsNothing);
+    expect(find.text('Set 1'), findsNothing);
 
-    await _tap(tester, find.text('Satz hinzufügen'));
+    await _tap(tester, find.text('Add set'));
     expect(store.exercises.single.sets.single.id, 'new-set');
-    expect(find.text('Satz 1'), findsOneWidget);
+    expect(find.text('Set 1'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -67,19 +67,19 @@ void main() {
     await _openWorkout(tester, store);
     final options = find.descendant(
       of: find.byKey(const ValueKey('window-press')),
-      matching: find.byTooltip('Übungsoptionen'),
+      matching: find.byTooltip('Exercise options'),
     );
-    final removeExercise = find.text('Übung aus Training entfernen');
+    final removeExercise = find.text('Remove exercise from workout');
 
     await _tap(tester, options);
     await _tap(tester, removeExercise);
-    expect(find.text('Übung entfernen?'), findsOneWidget);
-    await _tap(tester, find.text('Abbrechen'));
+    expect(find.text('Remove exercise?'), findsOneWidget);
+    await _tap(tester, find.text('Cancel'));
     expect(store.exercises.length, 2);
 
     await _tap(tester, options);
     await _tap(tester, removeExercise);
-    await _tap(tester, find.text('Übung entfernen'));
+    await _tap(tester, find.text('Remove exercise'));
     expect(store.exercises.single.id, 'right-press');
     expect(store.exercises.single.sets.single.id, 'right-set');
     expect(find.text(_windowPress.name), findsNothing);

@@ -15,15 +15,15 @@ void main() {
       ),
     );
     await _open(tester, store);
-    expect(find.text('Wiederholungen'), findsNothing);
-    expect(find.text('Strecke (km)'), findsNothing);
-    final duration = find.widgetWithText(TextFormField, 'Dauer (s)');
+    expect(find.text('Reps'), findsNothing);
+    expect(find.text('Distance (km)'), findsNothing);
+    final duration = find.widgetWithText(TextFormField, 'Duration (s)');
     await tester.ensureVisible(duration);
     await tester.enterText(duration, '35');
     await _save(tester);
     expect(store.set.durationSeconds, 35);
     expect(store.set.reps, isNull);
-    expect(find.text('Satz 1 · 35 s'), findsOneWidget);
+    expect(find.text('Set 1 · 35 s'), findsOneWidget);
   });
 
   testWidgets('saves treadmill seconds and decimal kilometres at 320 dp', (
@@ -37,8 +37,8 @@ void main() {
       ),
     );
     await _open(tester, store);
-    final duration = find.widgetWithText(TextFormField, 'Dauer (s)');
-    final distance = find.widgetWithText(TextFormField, 'Strecke (km)');
+    final duration = find.widgetWithText(TextFormField, 'Duration (s)');
+    final distance = find.widgetWithText(TextFormField, 'Distance (km)');
     await tester.ensureVisible(duration);
     await tester.enterText(duration, '240');
     await tester.ensureVisible(distance);
@@ -46,7 +46,7 @@ void main() {
     await _save(tester);
     expect(store.set.durationSeconds, 240);
     expect(store.set.distanceKm, 0.65);
-    expect(find.text('Satz 1 · 240 s · 0,65 km'), findsOneWidget);
+    expect(find.text('Set 1 · 240 s · 0.65 km'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -61,9 +61,9 @@ void main() {
       ),
     );
     await _open(tester, store);
-    final duration = find.widgetWithText(TextFormField, 'Dauer (s)');
-    final distance = find.widgetWithText(TextFormField, 'Strecke (km)');
-    final copy = find.byTooltip('Satz 1 kopieren');
+    final duration = find.widgetWithText(TextFormField, 'Duration (s)');
+    final distance = find.widgetWithText(TextFormField, 'Distance (km)');
+    final copy = find.byTooltip('Copy set 1');
 
     await tester.ensureVisible(duration);
     await tester.enterText(duration, '240');
@@ -74,7 +74,7 @@ void main() {
     await tester.tap(copy);
     await tester.pumpAndSettle();
     expect(store.copiedSet, isNull);
-    expect(find.text('Mehr als 0 km'), findsOneWidget);
+    expect(find.text('More than 0 km'), findsOneWidget);
 
     await tester.ensureVisible(distance);
     await tester.enterText(distance, '0,65');
@@ -86,10 +86,10 @@ void main() {
     expect(store.copiedSet?.distanceKm, 0.65);
     expect(store.copiedSet?.completed, isFalse);
     expect(store.set.completed, isFalse);
-    expect(find.text('Satz 2'), findsOneWidget);
+    expect(find.text('Set 2'), findsOneWidget);
     expect(
       tester.widget<TextFormField>(distance.last).controller!.text,
-      '0,65',
+      '0.65',
     );
     expect(tester.takeException(), isNull);
   });
@@ -115,7 +115,7 @@ Future<void> _open(WidgetTester tester, _MeasuredStore store) async {
 }
 
 Future<void> _save(WidgetTester tester) async {
-  final save = find.text('Satz speichern');
+  final save = find.text('Save set');
   await tester.ensureVisible(save);
   await tester.pumpAndSettle();
   await tester.tap(save);

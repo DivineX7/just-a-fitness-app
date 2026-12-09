@@ -4,10 +4,12 @@ import 'package:flutter/services.dart'
     show Clipboard, ClipboardData, PlatformException;
 import 'package:material_ui/material_ui.dart';
 
+import 'app_language.dart';
 import 'backup_codec.dart';
 import 'backup_files.dart';
 import 'backup_service.dart';
 import 'training_plan_data.dart';
+import 'workout_measurements.dart' show formatWorkoutDateTime;
 
 class BackupPage extends StatefulWidget {
   const BackupPage({
@@ -28,24 +30,40 @@ class BackupPage extends StatefulWidget {
 class _BackupPageState extends State<BackupPage> {
   bool _busy = false;
 
+  String _t(String english, String german) =>
+      mounted ? context.t(english, german) : english;
+
   Future<void> _run(Future<void> Function() action) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
       await action();
     } on FormatException catch (error) {
-      _announce(error.message);
+      _announceError(error.message);
     } on StateError catch (error) {
-      _announce(error.message);
+      _announceError(error.message);
     } on PlatformException catch (error) {
-      _announce(
-        error.message ?? 'Die Aktion konnte nicht abgeschlossen werden.',
-      );
+      _announceError(error.message ?? 'The action could not be completed.');
     } catch (_) {
-      _announce('Die Sicherung konnte nicht verarbeitet werden.');
+      _announce(
+        _t(
+          'The backup could not be processed.',
+          'Die Sicherung konnte nicht verarbeitet werden.',
+        ),
+      );
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  void _announceError(String message) {
+    _announce(
+      _t(
+        message,
+        _germanBackupErrors[message] ??
+            'Die Sicherung konnte nicht verarbeitet werden.',
+      ),
+    );
   }
 
   void _announce(String message) {
@@ -58,14 +76,19 @@ class _BackupPageState extends State<BackupPage> {
     final plans = await widget.service.listPlans();
     if (!mounted) return null;
     if (plans.isEmpty) {
-      _announce('Lege unter „Pläne“ zuerst einen Trainingsplan an.');
+      _announce(
+        _t(
+          'Create a workout plan in Plans first.',
+          'Lege unter „Pläne“ zuerst einen Trainingsplan an.',
+        ),
+      );
       return null;
     }
     if (plans.length == 1) return plans.single;
     return showDialog<TrainingPlan>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Trainingsplan wählen'),
+        title: Text(_t('Choose a workout plan', 'Trainingsplan wählen')),
         scrollable: true,
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -74,7 +97,11 @@ class _BackupPageState extends State<BackupPage> {
               ListTile(
                 title: Text(plan.name),
                 subtitle: Text(
-                  _quantity(plan.days.length, 'Trainingstag', 'Trainingstage'),
+                  _quantity(
+                    plan.days.length,
+                    _t('session', 'Einheit'),
+                    _t('sessions', 'Einheiten'),
+                  ),
                 ),
                 onTap: () => Navigator.pop(context, plan),
               ),
@@ -83,7 +110,7 @@ class _BackupPageState extends State<BackupPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Abbrechen'),
+            child: Text(_t('Cancel', 'Abbrechen')),
           ),
         ],
       ),
@@ -100,54 +127,69 @@ class _BackupPageState extends State<BackupPage> {
     if (defaultTargetPlatform == TargetPlatform.android &&
         backup.code.length > 400000) {
       _announce(
-        'Der Code ist zu groß für die Zwischenablage. Verwende die Sicherungsdatei.',
+        _t(
+          'The code is too large to copy. Save a backup file instead.',
+          'Der Code ist zu groß für die Zwischenablage. Verwende die Sicherungsdatei.',
+        ),
       );
       return;
     }
     final copy = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Sicherungscode bereit'),
+        title: Text(_t('Backup code ready', 'Sicherungscode bereit')),
         content: Text(
           plan == null
-              ? 'Plan und Verlauf. Gerätefotos kannst du als Sicherungsdatei mitnehmen.'
-              : 'Trainingsplan „${plan.name}“ mit seinen verwendeten Geräten.',
+              ? _t(
+                  'Includes plans and history. Use a backup file to include equipment photos.',
+                  'Enthält Pläne und Verlauf. Verwende eine Sicherungsdatei, um Gerätefotos mitzunehmen.',
+                )
+              : _t(
+                  'Includes “${plan.name}” and its equipment.',
+                  'Enthält „${plan.name}“ und die verwendeten Geräte.',
+                ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Abbrechen'),
+            child: Text(_t('Cancel', 'Abbrechen')),
           ),
           FilledButton.icon(
             onPressed: () => Navigator.pop(context, true),
             icon: const Icon(Icons.content_copy_rounded),
-            label: const Text('Code kopieren'),
+            label: Text(_t('Copy code', 'Code kopieren')),
           ),
         ],
       ),
     );
     if (!mounted || copy != true) return;
     await Clipboard.setData(ClipboardData(text: backup.code));
-    _announce('Sicherungscode kopiert.');
+    _announce(_t('Backup code copied.', 'Sicherungscode kopiert.'));
   }
 
   Future<void> _exportFile() async {
     final backup = await widget.service.create(BackupKind.withPhotos);
     if (!mounted) return;
-    final photos = _quantity(backup.photoCount, 'Gerätefoto', 'Gerätefotos');
+    final photos = _quantity(
+      backup.photoCount,
+      _t('equipment photo', 'Gerätefoto'),
+      _t('equipment photos', 'Gerätefotos'),
+    );
     final save = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Sicherungsdatei mit Fotos'),
-        content: Text('Pläne und Verlauf · $photos'),
+        title: Text(_t('Backup file with photos', 'Sicherungsdatei mit Fotos')),
+        content: Text(
+          _t('Plans and history · $photos', 'Pläne und Verlauf · $photos'),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Abbrechen'),
+            child: Text(_t('Cancel', 'Abbrechen')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Datei speichern'),
+            child: Text(_t('Save file', 'Datei speichern')),
           ),
         ],
       ),
@@ -155,7 +197,12 @@ class _BackupPageState extends State<BackupPage> {
     if (!mounted || save != true || !await widget.files.save(backup.code)) {
       return;
     }
-    _announce('Sicherungsdatei gespeichert · $photos');
+    _announce(
+      _t(
+        'Backup file saved · $photos',
+        'Sicherungsdatei gespeichert · $photos',
+      ),
+    );
   }
 
   Future<void> _importCode() async {
@@ -177,7 +224,7 @@ class _BackupPageState extends State<BackupPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Sicherung importieren'),
+        title: Text(_t('Import backup', 'Sicherung importieren')),
         scrollable: true,
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -191,40 +238,52 @@ class _BackupPageState extends State<BackupPage> {
             Text(
               _quantity(
                 payload.plans.length,
-                'Trainingsplan',
-                'Trainingspläne',
+                _t('workout plan', 'Trainingsplan'),
+                _t('workout plans', 'Trainingspläne'),
               ),
             ),
             Text(
               _quantity(
                 payload.devices.length,
-                'eigenes Gerät',
-                'eigene Geräte',
+                _t('custom device', 'eigenes Gerät'),
+                _t('custom devices', 'eigene Geräte'),
               ),
             ),
             if (payload.customExercises.isNotEmpty)
               Text(
                 _quantity(
                   payload.customExercises.length,
-                  'eigene Übung',
-                  'eigene Übungen',
+                  _t('custom exercise', 'eigene Übung'),
+                  _t('custom exercises', 'eigene Übungen'),
                 ),
               ),
             Text(
               _quantity(
                 payload.workouts.history.length,
-                'abgeschlossenes Training',
-                'abgeschlossene Trainings',
+                _t('completed workout', 'abgeschlossenes Training'),
+                _t('completed workouts', 'abgeschlossene Trainings'),
               ),
             ),
             if (payload.workouts.active != null)
-              const Text('1 laufendes Training'),
-            Text(_quantity(payload.photos.length, 'Gerätefoto', 'Gerätefotos')),
+              Text(_t('1 active workout', '1 laufendes Training')),
+            Text(
+              _quantity(
+                payload.photos.length,
+                _t('equipment photo', 'Gerätefoto'),
+                _t('equipment photos', 'Gerätefotos'),
+              ),
+            ),
             const SizedBox(height: 12),
             Text(
               payload.kind == BackupKind.plan
-                  ? 'Der Plan wird als zusätzlicher Plan übernommen.'
-                  : 'Die App ergänzt deine Daten und verwendet bei gleichen Kennungen die vorhandenen Einträge.',
+                  ? _t(
+                      'The plan will be added to your plans.',
+                      'Der Plan wird als zusätzlicher Plan übernommen.',
+                    )
+                  : _t(
+                      'The app adds missing entries and keeps existing entries with the same ID.',
+                      'Die App ergänzt deine Daten und verwendet bei gleichen Kennungen die vorhandenen Einträge.',
+                    ),
             ),
             if (payload.plans.isNotEmpty ||
                 payload.devices.isNotEmpty ||
@@ -233,18 +292,18 @@ class _BackupPageState extends State<BackupPage> {
                 payload.workouts.active != null)
               TextButton(
                 onPressed: () => _showBackupContents(context, payload),
-                child: const Text('Inhalt ansehen'),
+                child: Text(_t('View contents', 'Inhalt ansehen')),
               ),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Abbrechen'),
+            child: Text(_t('Cancel', 'Abbrechen')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Importieren'),
+            child: Text(_t('Import', 'Importieren')),
           ),
         ],
       ),
@@ -255,8 +314,11 @@ class _BackupPageState extends State<BackupPage> {
     if (result.changed) widget.onImported();
     _announce(
       result.changed
-          ? 'Sicherung importiert.'
-          : 'Die Einträge aus dieser Sicherung sind bereits vorhanden.',
+          ? _t('Backup imported.', 'Sicherung importiert.')
+          : _t(
+              'These backup entries are already present.',
+              'Die Einträge aus dieser Sicherung sind bereits vorhanden.',
+            ),
     );
   }
 
@@ -269,22 +331,26 @@ class _BackupPageState extends State<BackupPage> {
       for (final plan in payload.plans)
         (
           name: plan.name,
-          detail: _quantity(plan.days.length, 'Trainingstag', 'Trainingstage'),
+          detail: _quantity(
+            plan.days.length,
+            _t('session', 'Einheit'),
+            _t('sessions', 'Einheiten'),
+          ),
         ),
       for (final device in payload.devices)
         (
           name: device.name,
           detail: payload.photos.containsKey(device.id)
-              ? 'Eigenes Gerät mit Foto'
-              : 'Eigenes Gerät',
+              ? _t('Custom device with photo', 'Eigenes Gerät mit Foto')
+              : _t('Custom device', 'Eigenes Gerät'),
         ),
       for (final exercise in payload.customExercises)
-        (name: exercise.name, detail: 'Eigene Übung'),
+        (name: exercise.name, detail: _t('Custom exercise', 'Eigene Übung')),
       for (final workout in workouts)
         (
-          name: workout.name,
+          name: workout.nameFor(context.appLanguage),
           detail:
-              '${workout.completedAt == null ? 'Laufendes Training' : 'Training'} · ${_workoutDate(workout.startedAt)}',
+              '${workout.completedAt == null ? _t('Active workout', 'Laufendes Training') : _t('Workout', 'Training')} · ${formatWorkoutDateTime(workout.startedAt, language: context.appLanguage)}',
         ),
     ];
     return Navigator.of(context).push<void>(
@@ -292,9 +358,9 @@ class _BackupPageState extends State<BackupPage> {
         fullscreenDialog: true,
         builder: (context) => Scaffold(
           appBar: AppBar(
-            title: const Text('Inhalt der Sicherung'),
+            title: Text(_t('Backup contents', 'Inhalt der Sicherung')),
             leading: IconButton(
-              tooltip: 'Zurück zur Vorschau',
+              tooltip: _t('Back to preview', 'Zurück zur Vorschau'),
               onPressed: () => Navigator.pop(context),
               icon: const Icon(Icons.close_rounded),
             ),
@@ -325,7 +391,10 @@ class _BackupPageState extends State<BackupPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Sicherung')),
+    appBar: AppBar(
+      title: Text(_t('Backup', 'Sicherung')),
+      actions: const [AppLanguageButton()],
+    ),
     body: SafeArea(
       top: false,
       child: Center(
@@ -335,41 +404,50 @@ class _BackupPageState extends State<BackupPage> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
             children: [
               if (_busy)
-                const LinearProgressIndicator(
-                  semanticsLabel: 'Sicherung wird bearbeitet',
+                LinearProgressIndicator(
+                  semanticsLabel: _t(
+                    'Processing backup',
+                    'Sicherung wird bearbeitet',
+                  ),
                 ),
-              _section('Daten sichern', [
+              _section(_t('Back up data', 'Daten sichern'), [
                 _action(
                   Icons.event_note_rounded,
-                  'Nur Plan',
-                  'Code für einen Trainingsplan',
+                  _t('Plan only', 'Nur Plan'),
+                  _t(
+                    'Code for one workout plan',
+                    'Code für einen Trainingsplan',
+                  ),
                   () => _exportCode(BackupKind.plan),
                 ),
                 _action(
                   Icons.history_rounded,
-                  'Plan und Verlauf',
-                  'Code für deine Trainingsdaten',
+                  _t('Plans and history', 'Pläne und Verlauf'),
+                  _t(
+                    'Code for your workout data',
+                    'Code für deine Trainingsdaten',
+                  ),
                   () => _exportCode(BackupKind.training),
                 ),
                 _action(
                   Icons.file_download_outlined,
-                  'Sicherungsdatei mit Fotos',
-                  'Datei lokal speichern',
+                  _t('Backup file with photos', 'Sicherungsdatei mit Fotos'),
+                  _t('Save a file to this device', 'Datei lokal speichern'),
                   _exportFile,
                 ),
               ]),
               const SizedBox(height: 16),
-              _section('Daten übernehmen', [
+              _section(_t('Restore data', 'Daten übernehmen'), [
                 _action(
                   Icons.content_paste_rounded,
-                  'Code einfügen',
-                  'Sicherungscode importieren',
+                  _t('Paste code', 'Code einfügen'),
+                  _t('Import a backup code', 'Sicherungscode importieren'),
                   _importCode,
                 ),
                 _action(
                   Icons.folder_open_rounded,
-                  'Datei auswählen',
-                  'Sicherungsdatei importieren',
+                  _t('Choose file', 'Datei auswählen'),
+                  _t('Import a backup file', 'Sicherungsdatei importieren'),
                   _importFile,
                 ),
               ]),
@@ -436,7 +514,12 @@ class _PasteCodeDialogState extends State<_PasteCodeDialog> {
       if (!mounted) return;
       final text = data?.text?.trim();
       if (text == null || text.isEmpty) {
-        setState(() => _error = 'In der Zwischenablage steht kein Text.');
+        setState(
+          () => _error = context.t(
+            'There is no text on the clipboard.',
+            'In der Zwischenablage steht kein Text.',
+          ),
+        );
         return;
       }
       _code.text = text;
@@ -444,7 +527,10 @@ class _PasteCodeDialogState extends State<_PasteCodeDialog> {
     } catch (_) {
       if (mounted) {
         setState(
-          () => _error = 'Die Zwischenablage konnte nicht gelesen werden.',
+          () => _error = context.t(
+            'The clipboard could not be read.',
+            'Die Zwischenablage konnte nicht gelesen werden.',
+          ),
         );
       }
     }
@@ -452,7 +538,7 @@ class _PasteCodeDialogState extends State<_PasteCodeDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const Text('Sicherungscode einfügen'),
+    title: Text(context.t('Paste backup code', 'Sicherungscode einfügen')),
     scrollable: true,
     content: Column(
       mainAxisSize: MainAxisSize.min,
@@ -466,7 +552,7 @@ class _PasteCodeDialogState extends State<_PasteCodeDialog> {
           enableSuggestions: false,
           enableIMEPersonalizedLearning: false,
           decoration: InputDecoration(
-            labelText: 'Sicherungscode',
+            labelText: context.t('Backup code', 'Sicherungscode'),
             errorText: _error,
             errorMaxLines: 3,
           ),
@@ -475,20 +561,20 @@ class _PasteCodeDialogState extends State<_PasteCodeDialog> {
         TextButton.icon(
           onPressed: _paste,
           icon: const Icon(Icons.content_paste_rounded),
-          label: const Text('Aus Zwischenablage'),
+          label: Text(context.t('From clipboard', 'Aus Zwischenablage')),
         ),
       ],
     ),
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('Abbrechen'),
+        child: Text(context.t('Cancel', 'Abbrechen')),
       ),
       FilledButton(
         onPressed: _code.text.trim().isEmpty
             ? null
             : () => Navigator.pop(context, _code.text.trim()),
-        child: const Text('Vorschau'),
+        child: Text(context.t('Preview', 'Vorschau')),
       ),
     ],
   );
@@ -497,8 +583,31 @@ class _PasteCodeDialogState extends State<_PasteCodeDialog> {
 String _quantity(int count, String singular, String plural) =>
     '$count ${count == 1 ? singular : plural}';
 
-String _workoutDate(DateTime value) {
-  final date = value.toLocal();
-  String pad(int number) => number.toString().padLeft(2, '0');
-  return '${pad(date.day)}.${pad(date.month)}.${date.year} um ${pad(date.hour)}:${pad(date.minute)} Uhr';
-}
+const _germanBackupErrors = {
+  'The action could not be completed.':
+      'Die Aktion konnte nicht abgeschlossen werden.',
+  'The backup format is not recognized.':
+      'Das Format der Sicherung ist unbekannt.',
+  'Checksum mismatch. The backup is damaged.':
+      'Die Prüfsumme stimmt nicht. Die Sicherung ist beschädigt.',
+  'Required equipment is missing from the backup.':
+      'Ein benötigtes Gerät fehlt in der Sicherung.',
+  'A required custom exercise is missing from the backup.':
+      'Eine benötigte eigene Übung fehlt in der Sicherung.',
+  'The backup contains invalid data.': 'Die Sicherung enthält ungültige Daten.',
+  'An equipment photo in the backup is invalid.':
+      'Ein Gerätefoto in der Sicherung ist ungültig.',
+  'The backup is too large.': 'Die Sicherung ist zu groß.',
+  'The workout plan was not found.': 'Der Trainingsplan wurde nicht gefunden.',
+  'The equipment photos are too large for a single backup file.':
+      'Die Gerätefotos sind für eine einzelne Sicherungsdatei zu groß.',
+  'This backup contains an active workout. Finish the active workout on this device first.': 'Diese Sicherung enthält ein laufendes Training. Schließe zuerst das laufende Training auf diesem Gerät ab.',
+  'The backup file exceeds the 96 MB limit.':
+      'Die Sicherungsdatei ist größer als 96 MB.',
+  'The backup file is not valid UTF-8.':
+      'Die Sicherungsdatei ist kein gültiger UTF-8-Text.',
+  'The backup file could not be saved.':
+      'Die Sicherungsdatei konnte nicht gespeichert werden.',
+  'The backup file could not be read.':
+      'Die Sicherungsdatei konnte nicht gelesen werden.',
+};

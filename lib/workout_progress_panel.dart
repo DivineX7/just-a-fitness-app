@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'app_language.dart';
 import 'workout_measurements.dart';
 import 'workout_progress.dart';
 
@@ -13,6 +14,14 @@ class WorkoutProgressPanel extends StatelessWidget {
     final theme = Theme.of(context);
     final percent = progress.overallPercent;
     final reference = progress.referenceWorkout;
+    final language = context.appLanguage;
+    final referenceName = reference?.nameFor(language);
+    final referenceDate = reference == null
+        ? null
+        : formatWorkoutDateTime(
+            reference.completedAt ?? reference.startedAt,
+            language: language,
+          );
 
     return Card.filled(
       margin: EdgeInsets.zero,
@@ -21,7 +30,10 @@ class WorkoutProgressPanel extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Gesamtvergleich', style: theme.textTheme.titleMedium),
+            Text(
+              language.text('Overall comparison', 'Gesamtvergleich'),
+              style: theme.textTheme.titleMedium,
+            ),
             const SizedBox(height: 8),
             if (percent != null && reference != null) ...[
               _PercentValue(
@@ -31,31 +43,44 @@ class WorkoutProgressPanel extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 progress.matchedExercises == 1
-                    ? '1 vergleichbare Übung'
-                    : 'Durchschnitt aus ${progress.matchedExercises} vergleichbaren Übungen',
+                    ? language.text(
+                        '1 comparable exercise',
+                        '1 vergleichbare Übung',
+                      )
+                    : language.text(
+                        'Average across ${progress.matchedExercises} comparable exercises',
+                        'Durchschnitt aus ${progress.matchedExercises} vergleichbaren Übungen',
+                      ),
                 style: theme.textTheme.bodyMedium,
               ),
               const SizedBox(height: 4),
               Text(
-                'Verglichen mit ${reference.name} vom '
-                '${_localDateTime(reference.completedAt ?? reference.startedAt)}',
+                language.text(
+                  'Compared with $referenceName on $referenceDate',
+                  'Verglichen mit $referenceName vom $referenceDate',
+                ),
                 style: theme.textTheme.bodySmall,
               ),
             ] else
-              const Text('Noch kein vergleichbares Training'),
+              Text(
+                language.text(
+                  'No comparable workout yet',
+                  'Noch kein vergleichbares Training',
+                ),
+              ),
             const Divider(height: 24),
             _CountRow(
-              label: 'Wiederholungen',
+              label: language.text('Reps', 'Wiederholungen'),
               total: progress.reps,
               delta: progress.repsDelta,
             ),
             _CountRow(
-              label: 'Sätze',
+              label: language.text('Sets', 'Sätze'),
               total: progress.sets,
               delta: progress.setsDelta,
             ),
             _CountRow(
-              label: 'Übungen',
+              label: language.text('Exercises', 'Übungen'),
               total: progress.exercises,
               delta: progress.exercisesDelta,
             ),
@@ -77,10 +102,13 @@ class ExerciseProgressLabel extends StatelessWidget {
     if (comparison == null) return const SizedBox.shrink();
 
     final label = switch (comparison.metric) {
-      WorkoutProgressMetric.volume => 'Trainingsvolumen',
-      WorkoutProgressMetric.reps => 'Wiederholungen',
-      WorkoutProgressMetric.duration => 'Dauer',
-      WorkoutProgressMetric.distance => 'Strecke',
+      WorkoutProgressMetric.volume => context.t(
+        'Training volume',
+        'Trainingsvolumen',
+      ),
+      WorkoutProgressMetric.reps => context.t('Reps', 'Wiederholungen'),
+      WorkoutProgressMetric.duration => context.t('Duration', 'Dauer'),
+      WorkoutProgressMetric.distance => context.t('Distance', 'Strecke'),
     };
     return _PercentValue(
       value: comparison.percent,
@@ -104,8 +132,9 @@ class _PercentValue extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final rounded = double.parse(value.toStringAsFixed(1));
-    final percentage =
-        '${_sign(rounded)}${workoutDecimalText(rounded.abs())} %';
+    final language = context.appLanguage;
+    final number = workoutDecimalText(rounded.abs(), language: language);
+    final percentage = '${_sign(rounded)}$number${language.text('%', ' %')}';
     return Text(
       label == null ? percentage : '$label · $percentage',
       style: textStyle?.copyWith(color: _changeColor(context, rounded)),
@@ -165,11 +194,4 @@ Color? _changeColor(BuildContext context, num value) {
   return theme.brightness == Brightness.dark
       ? const Color(0xff9ad4a9)
       : const Color(0xff205946);
-}
-
-String _localDateTime(DateTime timestamp) {
-  final local = timestamp.toLocal();
-  String twoDigits(int value) => value.toString().padLeft(2, '0');
-  return '${twoDigits(local.day)}.${twoDigits(local.month)}.${local.year}'
-      ' · ${twoDigits(local.hour)}:${twoDigits(local.minute)} Uhr';
 }

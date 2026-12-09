@@ -8,15 +8,24 @@ import 'package:flutter/foundation.dart'
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'app_language.dart';
 import 'local_fitness_storage.dart';
 
 typedef RecoveredDevicePhoto = ({Uint8List bytes, String? deviceId});
+
+class DevicePhotoException extends FormatException {
+  const DevicePhotoException(super.message, this._german);
+
+  final String _german;
+
+  String messageFor(AppLanguage language) => language.text(message, _german);
+}
 
 class DevicePhotoPicker {
   static const _maxSide = 1200;
   static const _maxInputBytes = 32 * 1024 * 1024;
   static const _imageTypes = files.XTypeGroup(
-    label: 'Bilder',
+    label: 'Images',
     extensions: ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif'],
     mimeTypes: [
       'image/jpeg',
@@ -103,7 +112,10 @@ class DevicePhotoPicker {
   Future<Uint8List?> _prepareImage(XFile? file) async {
     if (file == null) return null;
     if (await file.length() > _maxInputBytes) {
-      throw const FormatException('Das Bild darf höchstens 32 MB groß sein.');
+      throw const DevicePhotoException(
+        'The image must be 32 MB or smaller.',
+        'Das Bild darf höchstens 32 MB groß sein.',
+      );
     }
 
     final bytes = await file.readAsBytes();
@@ -128,8 +140,9 @@ class DevicePhotoPicker {
       // Re-encode the rendered pixels so source metadata stays out of the copy.
       final png = await image.toByteData(format: ui.ImageByteFormat.png);
       if (png == null) {
-        throw const FormatException(
-          'Das Bild konnte nicht gespeichert werden.',
+        throw const DevicePhotoException(
+          'Could not save the image.',
+          'Bild konnte nicht gespeichert werden.',
         );
       }
       return png.buffer.asUint8List(png.offsetInBytes, png.lengthInBytes);

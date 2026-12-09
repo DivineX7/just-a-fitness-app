@@ -2,6 +2,7 @@ import 'package:flutter/rendering.dart' show SliverConstraints;
 import 'package:material_ui/material_ui.dart';
 
 import 'active_workout_page.dart';
+import 'app_language.dart';
 import 'device_data.dart';
 import 'training_plan_data.dart';
 import 'training_plan_editor.dart';
@@ -101,14 +102,22 @@ class _TrainingPageState extends State<TrainingPage> {
 
   Future<void> _openWorkout({
     TrainingPlan? plan,
-    TrainingDay? day,
+    int dayIndex = 0,
     WorkoutSession? active,
   }) async {
     if (_opening) return;
     setState(() => _opening = true);
     try {
+      final sessionName = plan == null || plan.days.length == 1
+          ? plan?.name
+          : '${plan.name} · ${trainingDayLabel(dayIndex)}';
       final session =
-          active ?? await widget.workoutStore.start(day: day, planId: plan?.id);
+          active ??
+          await widget.workoutStore.start(
+            day: plan?.days[dayIndex],
+            planId: plan?.id,
+            sessionName: sessionName,
+          );
       if (!mounted) return;
       _workoutLoadRevision++;
       setState(() {
@@ -132,8 +141,13 @@ class _TrainingPageState extends State<TrainingPage> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Das Training konnte nicht geöffnet werden.'),
+          SnackBar(
+            content: Text(
+              context.t(
+                'Could not open the workout.',
+                'Training konnte nicht geöffnet werden.',
+              ),
+            ),
           ),
         );
       }
@@ -171,30 +185,51 @@ class _TrainingPageState extends State<TrainingPage> {
     }
   }
 
-  Widget _plannedDays(TrainingPlan plan, List<TrainingDay> days) {
+  Widget _plannedDays(TrainingPlan plan) {
+    final language = context.appLanguage;
+    final multipleDays = plan.days.length > 1;
     return Card.filled(
       margin: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-            child: Text(
-              plan.name,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-          ),
-          for (final day in days)
-            ListTile(
-              leading: const Icon(Icons.play_arrow_rounded),
-              title: Text(day.name),
-              subtitle: Text(
-                day.exercises.length == 1
-                    ? '1 Übung'
-                    : '${day.exercises.length} Übungen',
+          if (multipleDays)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+              child: Text(
+                plan.name,
+                style: Theme.of(context).textTheme.titleMedium,
               ),
-              onTap: _opening ? null : () => _openWorkout(plan: plan, day: day),
             ),
+          for (final (index, day) in plan.days.indexed)
+            if (day.exercises.isNotEmpty)
+              ListTile(
+                leading: const Icon(Icons.play_arrow_rounded),
+                title: Text(
+                  multipleDays
+                      ? trainingDayLabel(index, language: language)
+                      : plan.name,
+                ),
+                subtitle: Text(
+                  multipleDays
+                      ? day.exercises
+                            .map(
+                              (exercise) => exercise.source.nameFor(language),
+                            )
+                            .join(' · ')
+                      : day.exercises.length == 1
+                      ? language.text('1 exercise', '1 Übung')
+                      : language.text(
+                          '${day.exercises.length} exercises',
+                          '${day.exercises.length} Übungen',
+                        ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                onTap: _opening
+                    ? null
+                    : () => _openWorkout(plan: plan, dayIndex: index),
+              ),
         ],
       ),
     );
@@ -208,7 +243,7 @@ class _TrainingPageState extends State<TrainingPage> {
           setState(() => _loading = true);
           _loadOverview();
         },
-        child: const Text('Erneut versuchen'),
+        child: Text(context.t('Try again', 'Erneut versuchen')),
       ),
     );
   }
@@ -230,18 +265,20 @@ class _TrainingPageState extends State<TrainingPage> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  active.name,
+                  active.nameFor(context.appLanguage),
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 4),
-                const Text('Laufendes Training'),
+                Text(context.t('Workout in progress', 'Laufendes Training')),
                 const SizedBox(height: 12),
                 FilledButton.icon(
                   onPressed: _opening
                       ? null
                       : () => _openWorkout(active: active),
                   icon: const Icon(Icons.play_arrow_rounded),
-                  label: const Text('Training fortsetzen'),
+                  label: Text(
+                    context.t('Resume workout', 'Training fortsetzen'),
+                  ),
                 ),
               ],
             ),
@@ -252,40 +289,49 @@ class _TrainingPageState extends State<TrainingPage> {
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
             child: Text(
-              'Training aus Plan starten',
+              context.t('Start from a plan', 'Training aus Plan starten'),
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
-          for (final plan in availablePlans)
-            _plannedDays(
-              plan,
-              plan.days.where((day) => day.exercises.isNotEmpty).toList(),
-            ),
+          for (final plan in availablePlans) _plannedDays(plan),
           OutlinedButton.icon(
             onPressed: _opening ? null : () => _openWorkout(),
             icon: const Icon(Icons.add_rounded),
-            label: const Text('Freies Training starten'),
+            label: Text(
+              context.t('Start free workout', 'Freies Training starten'),
+            ),
           ),
         ] else ...[
           FilledButton.icon(
             onPressed: _opening ? null : () => _openWorkout(),
             icon: const Icon(Icons.play_arrow_rounded),
-            label: const Text('Freies Training starten'),
+            label: Text(
+              context.t('Start free workout', 'Freies Training starten'),
+            ),
           ),
           const SizedBox(height: 8),
         ],
         if (_planLoadFailed)
-          _loadError('Trainingspläne konnten nicht geladen werden.')
+          _loadError(
+            context.t(
+              'Could not load workout plans.',
+              'Trainingspläne konnten nicht geladen werden.',
+            ),
+          )
         else if (_plans.isEmpty)
           OutlinedButton.icon(
             onPressed: _opening ? null : _createPlan,
             icon: const Icon(Icons.add_rounded),
-            label: const Text('Trainingsplan erstellen'),
+            label: Text(
+              context.t('Create workout plan', 'Trainingsplan erstellen'),
+            ),
           )
         else if (!canStartPlanned)
           OutlinedButton(
             onPressed: widget.openPlans,
-            child: const Text('Trainingspläne bearbeiten'),
+            child: Text(
+              context.t('Edit workout plans', 'Trainingspläne bearbeiten'),
+            ),
           ),
       ],
     ];
@@ -311,13 +357,16 @@ class _TrainingPageState extends State<TrainingPage> {
             children: [
               Expanded(
                 child: Text(
-                  'Verlauf',
+                  context.t('History', 'Verlauf'),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
               if (showMore)
                 IconButton.outlined(
-                  tooltip: 'Gesamten Verlauf öffnen',
+                  tooltip: context.t(
+                    'Open full history',
+                    'Gesamten Verlauf öffnen',
+                  ),
                   onPressed: _openHistory,
                   icon: const Icon(Icons.add_rounded),
                 ),
@@ -328,7 +377,10 @@ class _TrainingPageState extends State<TrainingPage> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Text(
-              'Hier erscheinen deine abgeschlossenen Trainings.',
+              context.t(
+                'Your completed workouts will appear here.',
+                'Hier erscheinen deine abgeschlossenen Trainings.',
+              ),
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ),
@@ -347,7 +399,12 @@ class _TrainingPageState extends State<TrainingPage> {
   Widget _overview(BuildContext context) {
     if (_loading) return const Center(child: CircularProgressIndicator());
     if (_workoutLoadFailed) {
-      return _loadError('Trainingsdaten konnten nicht geladen werden.');
+      return _loadError(
+        context.t(
+          'Could not load workout data.',
+          'Trainingsdaten konnten nicht geladen werden.',
+        ),
+      );
     }
 
     return CustomScrollView(
@@ -367,7 +424,10 @@ class _TrainingPageState extends State<TrainingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Training')),
+      appBar: AppBar(
+        title: Text(context.t('Workout', 'Training')),
+        actions: const [AppLanguageButton()],
+      ),
       body: SafeArea(
         top: false,
         child: Center(

@@ -20,25 +20,22 @@ void main() {
 
     await tester.tap(find.text('Aktuelles Training'));
     await tester.pumpAndSettle();
-    expect(find.text('Gesamtvergleich'), findsOneWidget);
-    expect(find.text('+20 %'), findsOneWidget);
-    expect(find.text('Trainingsvolumen · +20 %'), findsOneWidget);
+    expect(find.text('Overall comparison'), findsOneWidget);
+    expect(find.text('+20%'), findsOneWidget);
+    expect(find.text('Training volume · +20%'), findsOneWidget);
 
-    final correction = find.text('Korrigieren');
+    final correction = find.text('Edit');
     await tester.ensureVisible(correction);
     await tester.tap(correction);
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Wiederholungen'),
-      '8',
-    );
-    await tester.tap(find.text('Änderung speichern'));
+    await tester.enterText(find.widgetWithText(TextFormField, 'Reps'), '8');
+    await tester.tap(find.text('Save changes'));
     await tester.pumpAndSettle();
 
     expect(store.currentReps, 8);
-    expect(find.text('−4 %'), findsOneWidget);
-    expect(find.text('Trainingsvolumen · −4 %'), findsOneWidget);
-    expect(find.text('+20 %'), findsNothing);
+    expect(find.text('−4%'), findsOneWidget);
+    expect(find.text('Training volume · −4%'), findsOneWidget);
+    expect(find.text('+20%'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

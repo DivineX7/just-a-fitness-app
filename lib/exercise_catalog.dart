@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import 'app_language.dart';
 import 'device_data.dart';
 import 'exercise_catalog_details.dart';
 
@@ -26,7 +27,7 @@ class CatalogImage {
     final fields = json as Map<String, Object?>;
     final asset = fields['asset'] as String;
     if (!asset.startsWith('assets/catalog/images/') || asset.contains('..')) {
-      throw const FormatException('Ein Pfad im Übungskatalog ist ungültig.');
+      throw const FormatException('An exercise catalog path is invalid.');
     }
     return CatalogImage(
       asset: asset,
@@ -47,6 +48,7 @@ class ExerciseCatalog {
   static const _exerciseAsset = 'assets/catalog/exercises.json';
   static const _imageAsset = 'assets/catalog/exercise_images.json';
   static Future<ExerciseCatalog>? _shared;
+  static ExerciseCatalog? _loaded;
 
   final List<CatalogExercise> entries;
   final Map<String, CatalogExercise> _byId;
@@ -58,11 +60,34 @@ class ExerciseCatalog {
   static Future<ExerciseCatalog> load() async {
     final request = _shared ??= fromBundle(rootBundle);
     try {
-      return await request;
+      final catalog = await request;
+      _loaded = catalog;
+      return catalog;
     } catch (_) {
       if (identical(_shared, request)) _shared = null;
       rethrow;
     }
+  }
+
+  static String displaySourceName({
+    required String name,
+    required String? exerciseId,
+    required String? deviceId,
+    AppLanguage language = AppLanguage.english,
+  }) {
+    final exercise =
+        _loaded?.find(exerciseId) ??
+        starterExercises.where((item) => item.id == exerciseId).firstOrNull;
+    if (exercise == null) return name;
+    final translated = exercise.nameFor(language);
+    for (final catalogName in {exercise.name, exercise.displayName}) {
+      if (deviceId == null && name == catalogName) return translated;
+      final prefix = '$catalogName · ';
+      if (deviceId != null && name.startsWith(prefix)) {
+        return '$translated · ${name.substring(prefix.length)}';
+      }
+    }
+    return name;
   }
 
   static Future<ExerciseCatalog> fromBundle(AssetBundle bundle) async {
@@ -82,7 +107,7 @@ class ExerciseCatalog {
       final sourceId = fields['sourceId'] as String;
       if (packaged.containsKey(id) || !sourceIds.add(sourceId)) {
         throw const FormatException(
-          'Der Übungskatalog enthält doppelte Kennungen.',
+          'The exercise catalog contains duplicate IDs.',
         );
       }
       final original = legacy[id];
@@ -95,6 +120,7 @@ class ExerciseCatalog {
         name: original?.name ?? name,
         englishName: original?.englishName ?? englishName,
         equipment: original?.equipment ?? equipment,
+        englishEquipment: original?.englishEquipment,
         details: CatalogExerciseDetails.fromJson(fields['details']),
         aliases: List.unmodifiable({
           ...(fields['aliases'] as List<Object?>).cast<String>(),
@@ -203,8 +229,9 @@ class _SearchEntry {
   late final searchText = [
     ...names,
     normalizeCatalogSearch(exercise.equipment),
+    normalizeCatalogSearch(exercise.displayEquipment),
     ...exercise.details.equipment
-        .map(exerciseEquipmentLabel)
+        .expand(exerciseEquipmentSearchLabels)
         .map(normalizeCatalogSearch),
   ].join(' ');
 }

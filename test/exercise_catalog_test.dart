@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:fitness_app/app_language.dart';
 import 'package:fitness_app/device_data.dart';
 import 'package:fitness_app/device_form.dart';
 import 'package:fitness_app/device_photo.dart';
@@ -38,6 +39,73 @@ void main() {
     expect(catalog.search('Beindruecken').first.id, 'leg-press');
     expect(catalog.search('PEC deck').first.id, 'machine-chest-fly');
     expect(catalog.search('unbekanntes Studio-Gerät'), isEmpty);
+  });
+
+  test('localizes saved catalog names and preserves user names', () async {
+    await ExerciseCatalog.load();
+    const benchId = 'barbell-bench-press';
+    expect(
+      ExerciseCatalog.displaySourceName(
+        name: 'Langhantel-Bankdrücken',
+        exerciseId: benchId,
+        deviceId: null,
+      ),
+      'Barbell Bench Press',
+    );
+    expect(
+      ExerciseCatalog.displaySourceName(
+        name: 'Langhantel-Bankdrücken · Studio West',
+        exerciseId: benchId,
+        deviceId: 'legacy-device',
+      ),
+      'Barbell Bench Press · Studio West',
+    );
+    expect(
+      ExerciseCatalog.displaySourceName(
+        name: 'Kettlebell-Kreuzheben',
+        exerciseId: 'oedb:1003',
+        deviceId: null,
+      ),
+      'Kettlebell Deadlift',
+    );
+    expect(
+      ExerciseCatalog.displaySourceName(
+        name: 'Barbell Bench Press · Studio West',
+        exerciseId: benchId,
+        deviceId: 'legacy-device',
+        language: AppLanguage.german,
+      ),
+      'Langhantel-Bankdrücken · Studio West',
+    );
+    expect(
+      ExerciseCatalog.displaySourceName(
+        name: 'Kettlebell Deadlift',
+        exerciseId: 'oedb:1003',
+        deviceId: null,
+        language: AppLanguage.german,
+      ),
+      'Kettlebell-Kreuzheben',
+    );
+    expect(
+      catalog.find(benchId)?.equipmentFor(AppLanguage.german),
+      'Langhantel und Flachbank',
+    );
+    expect(
+      ExerciseCatalog.displaySourceName(
+        name: 'Langhantel-Bankdrücken',
+        exerciseId: 'custom:12345678901234567890123456789012',
+        deviceId: null,
+      ),
+      'Langhantel-Bankdrücken',
+    );
+    expect(
+      ExerciseCatalog.displaySourceName(
+        name: 'Mein Bankdrücken',
+        exerciseId: benchId,
+        deviceId: 'legacy-device',
+      ),
+      'Mein Bankdrücken',
+    );
   });
 
   test(
@@ -98,27 +166,27 @@ void main() {
           ),
         ),
       );
-      final assignment = find.widgetWithText(ListTile, 'Übungen zuordnen');
-      expect(find.text('Beinpresse'), findsOneWidget);
+      final assignment = find.widgetWithText(ListTile, 'Assign exercises');
+      expect(find.text('Leg Press'), findsOneWidget);
       await tester.ensureVisible(assignment);
       await tester.tap(assignment);
       await tester.pumpAndSettle();
 
-      final search = find.widgetWithText(TextField, 'Übung suchen');
+      final search = find.widgetWithText(TextField, 'Search exercises');
       await tester.enterText(search, 'Kettlebell Deadlift');
       await tester.pumpAndSettle();
       await tester.tap(
-        find.widgetWithText(CheckboxListTile, 'Kettlebell-Kreuzheben'),
+        find.widgetWithText(CheckboxListTile, 'Kettlebell Deadlift'),
       );
       await tester.enterText(search, 'Studio-Übung');
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(CheckboxListTile, 'Studio-Übung'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Auswahl übernehmen (3)'));
+      await tester.tap(find.text('Done (3)'));
       await tester.pumpAndSettle();
 
       expect(
-        find.text('Beinpresse, Kettlebell-Kreuzheben, Studio-Übung'),
+        find.text('Leg Press, Kettlebell Deadlift, Studio-Übung'),
         findsOneWidget,
       );
       expect(tester.takeException(), isNull);

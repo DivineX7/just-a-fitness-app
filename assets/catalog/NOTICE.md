@@ -1,19 +1,19 @@
-# OpenExerciseDB – Übungskatalog
+# OpenExerciseDB exercise catalog
 
-Die Übungsdaten stammen aus OpenExerciseDB und basieren teilweise auf wger. Für den mitgelieferten, bearbeiteten Datenbestand gilt die Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0 International.
+The exercise data comes from OpenExerciseDB, which is based in part on wger. The bundled, adapted dataset is licensed under Creative Commons Attribution-ShareAlike 4.0 International.
 
 [OpenExerciseDB](https://github.com/rfivesix/OpenExerciseDB) · [wger](https://wger.de/) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-Der JSON-Katalog mit der Version 202612021235 wurde am 2. Dezember 2026 veröffentlicht. Die SHA-256-Prüfsumme der Quelldatei steht in `source.json`. [Veröffentlichter Katalog](https://rfivesix.github.io/OpenExerciseDB/exercises.json)
+Version 202612021235 of the JSON catalog was published on December 2, 2026. The SHA-256 checksum of the source file is recorded in `source.json`. [Published catalog](https://rfivesix.github.io/OpenExerciseDB/exercises.json)
 
-Enthalten sind die 868 als aktiv markierten Einträge mit deutschen und englischen Namen und Geräteangaben. Für die App wurden die Gerätebezeichnungen lokalisiert und Suchbegriffe ergänzt. Die bisherigen Kennungen und gebräuchlichen Namen bleiben bei zwölf gleichartigen Übungen erhalten. Die Quellkennung steht bei jedem Eintrag als sourceId.
+The app includes all 868 entries marked active, with exercise names and equipment information. The catalog displays names and equipment labels in the selected language and supports search in English and German. Twelve equivalent exercises retain their previously used IDs. Each entry records its original catalog ID as `sourceId`.
 
-Haupt- und Nebenmuskeln, Gerät und Zubehör, Trainingsart, Schwierigkeit, Bewegungsmuster und Erfassungsart stammen aus demselben Katalog. Die App verwendet deutsche Bezeichnungen und fasst Muskeln für die Filter in Gruppen zusammen.
+The same catalog supplies primary and secondary muscles, equipment and accessories, exercise type, difficulty, movement pattern, and set tracking type. The app groups related muscles for filtering.
 
-Die vollständige Namensnennung steht in `OPENEXERCISEDB-ATTRIBUTION.md`. Der Lizenztext liegt in `LICENSE-CC-BY-SA-4.0.txt`. [Namensnennung zum geprüften Stand](https://github.com/rfivesix/OpenExerciseDB/blob/a672f32bc544224d4870b2533d5f894a61b62cdf/ATTRIBUTION.md)
+Full attribution is available in `OPENEXERCISEDB-ATTRIBUTION.md`. The license text is in `LICENSE-CC-BY-SA-4.0.txt`. [Attribution at the reviewed revision](https://github.com/rfivesix/OpenExerciseDB/blob/a672f32bc544224d4870b2533d5f894a61b62cdf/ATTRIBUTION.md)
 
-## Bilder für den Offlinekatalog
+## Offline catalog images
 
-Für 56 weitere Übungen verwendet die App passende Bilder von Open Exercise Illustrations (hitmanrepo). Die KI-Illustrationen wurden für die Einbindung verkleinert. Die jeweiligen Bilddateien sind mit ihrer Quelle gekennzeichnet. [Open Exercise Illustrations zum geprüften Stand](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+For 56 additional exercises, the app uses images from Open Exercise Illustrations (hitmanrepo). The AI-generated illustrations were resized for inclusion. The image files identify their source. [Open Exercise Illustrations at the reviewed revision](https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
-Weitere 482 Übungen erhalten eine eigens gezeichnete Muskelübersicht unter CC BY-SA 4.0. Dunkle Flächen markieren die Regionen der Hauptmuskeln, hellere Flächen die Regionen der Nebenmuskeln. Die Darstellung fasst benachbarte und tiefe Muskeln nach ihrer ungefähren Lage zusammen. Die Zuordnung stammt aus OpenExerciseDB. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+A further 482 exercises have custom muscle diagrams licensed under CC BY-SA 4.0. Dark areas represent the regions of the primary muscles, and lighter areas represent the regions of the secondary muscles. The diagrams group neighboring and deep muscles by approximate location. Muscle assignments come from OpenExerciseDB. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

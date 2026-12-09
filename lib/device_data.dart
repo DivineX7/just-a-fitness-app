@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'app_language.dart';
 import 'exercise_catalog_details.dart';
 import 'exercise_tracking.dart';
 import 'local_fitness_storage.dart';
@@ -13,6 +14,7 @@ class CatalogExercise {
     required this.name,
     required this.englishName,
     required this.equipment,
+    this.englishEquipment,
     this.sourceId,
     this.aliases = const [],
     this.details = const CatalogExerciseDetails(),
@@ -22,12 +24,34 @@ class CatalogExercise {
   final String name;
   final String englishName;
   final String equipment;
+  final String? englishEquipment;
   final String? sourceId;
   final List<String> aliases;
   final CatalogExerciseDetails details;
 
-  bool matches(String query) =>
-      _matches(query, [name, englishName, equipment, ...aliases]);
+  String get displayName => nameFor(AppLanguage.english);
+
+  String nameFor(AppLanguage language) =>
+      language.text(englishName.isEmpty ? name : englishName, name);
+
+  String get displayEquipment => equipmentFor(AppLanguage.english);
+
+  String equipmentFor(AppLanguage language) {
+    if (language == AppLanguage.german) return equipment;
+    if (englishEquipment case final label?) return label;
+    final equipmentIds = details.equipment;
+    if (equipmentIds.isEmpty) return equipment;
+    return equipmentIds.map(exerciseEquipmentLabel).toSet().join(', ');
+  }
+
+  bool matches(String query) => _matches(query, [
+    name,
+    englishName,
+    equipment,
+    displayEquipment,
+    ...details.equipment.expand(exerciseEquipmentSearchLabels),
+    ...aliases,
+  ]);
 }
 
 const starterExercises = [
@@ -36,6 +60,7 @@ const starterExercises = [
     name: 'Latzug',
     englishName: 'Lat Pulldown',
     equipment: 'Latzugmaschine',
+    englishEquipment: 'Lat pulldown machine',
     aliases: ['Kabelzug', 'Latziehen'],
   ),
   CatalogExercise(
@@ -43,6 +68,7 @@ const starterExercises = [
     name: 'Beinpresse',
     englishName: 'Leg Press',
     equipment: 'Beinpresse',
+    englishEquipment: 'Leg press machine',
     aliases: ['Beindrücken', 'Schlittenpresse'],
   ),
   CatalogExercise(
@@ -50,6 +76,7 @@ const starterExercises = [
     name: 'Brustpresse',
     englishName: 'Chest Press',
     equipment: 'Brustpresse',
+    englishEquipment: 'Chest press machine',
     aliases: ['Bankdrücken an der Maschine'],
   ),
   CatalogExercise(
@@ -57,6 +84,7 @@ const starterExercises = [
     name: 'Butterfly',
     englishName: 'Machine Chest Fly',
     equipment: 'Butterfly-Maschine',
+    englishEquipment: 'Pec deck machine',
     aliases: ['Pec Deck', 'Pectoral Fly'],
   ),
   CatalogExercise(
@@ -64,6 +92,7 @@ const starterExercises = [
     name: 'Rudern am Kabelzug',
     englishName: 'Seated Cable Row',
     equipment: 'Kabelzug',
+    englishEquipment: 'Cable machine',
     aliases: ['Kabelrudern', 'Ruderzug'],
   ),
   CatalogExercise(
@@ -71,6 +100,7 @@ const starterExercises = [
     name: 'Beinstrecken',
     englishName: 'Leg Extension',
     equipment: 'Beinstrecker',
+    englishEquipment: 'Leg extension machine',
     aliases: ['Beinstrecker-Maschine'],
   ),
   CatalogExercise(
@@ -78,6 +108,7 @@ const starterExercises = [
     name: 'Beinbeugen sitzend',
     englishName: 'Seated Leg Curl',
     equipment: 'Beinbeuger',
+    englishEquipment: 'Leg curl machine',
     aliases: ['Beinbeuger-Maschine'],
   ),
   CatalogExercise(
@@ -85,6 +116,7 @@ const starterExercises = [
     name: 'Schulterdrücken',
     englishName: 'Shoulder Press',
     equipment: 'Schulterpresse',
+    englishEquipment: 'Shoulder press machine',
     aliases: ['Schulterdrücken an der Maschine'],
   ),
   CatalogExercise(
@@ -92,6 +124,7 @@ const starterExercises = [
     name: 'Trizepsdrücken am Kabelzug',
     englishName: 'Cable Triceps Pushdown',
     equipment: 'Kabelzug',
+    englishEquipment: 'Cable machine',
     aliases: ['Trizeps am Seil', 'Pushdown'],
   ),
   CatalogExercise(
@@ -99,6 +132,7 @@ const starterExercises = [
     name: 'Kurzhantel-Bizepscurl',
     englishName: 'Dumbbell Biceps Curl',
     equipment: 'Kurzhantel',
+    englishEquipment: 'Dumbbells',
     aliases: ['Bizepscurl', 'Dumbbell Curl'],
   ),
   CatalogExercise(
@@ -106,6 +140,7 @@ const starterExercises = [
     name: 'Langhantel-Bankdrücken',
     englishName: 'Barbell Bench Press',
     equipment: 'Langhantel und Flachbank',
+    englishEquipment: 'Barbell, Flat bench',
     aliases: ['Bankdrücken', 'Bench Press'],
   ),
   CatalogExercise(
@@ -113,6 +148,7 @@ const starterExercises = [
     name: 'Langhantel-Kniebeuge',
     englishName: 'Barbell Squat',
     equipment: 'Langhantel',
+    englishEquipment: 'Barbell',
     aliases: ['Kniebeuge', 'Squat'],
   ),
 ];
@@ -332,7 +368,7 @@ class DeviceStore {
         ? null
         : Uint8List.fromList(photoBytes);
     if (removePhoto && photo != null) {
-      throw ArgumentError('Foto entfernen und ersetzen schließen sich aus.');
+      throw ArgumentError('Choose either to remove or to replace the photo.');
     }
 
     return _storage.run((directory) async {
@@ -342,7 +378,7 @@ class DeviceStore {
           ? -1
           : devices.indexWhere((item) => item.id == id);
       if (id != null && index < 0) {
-        throw StateError('Das Gerät wurde nicht gefunden.');
+        throw StateError('Device not found.');
       }
 
       final existing = index < 0 ? null : devices[index];
@@ -353,9 +389,7 @@ class DeviceStore {
       if (linkedIds.any(
         (id) => id.startsWith('custom:') && !customIds.contains(id),
       )) {
-        throw ArgumentError(
-          'Eine zugeordnete eigene Übung wurde nicht gefunden.',
-        );
+        throw ArgumentError('An assigned custom exercise could not be found.');
       }
 
       final photoName = 'device-$deviceId.png';
@@ -438,7 +472,7 @@ class DeviceStore {
           ? -1
           : exercises.indexWhere((item) => item.id == id);
       if (id != null && index < 0) {
-        throw StateError('Die eigene Übung wurde nicht gefunden.');
+        throw StateError('Custom exercise not found.');
       }
       final exercise = CustomExercise(
         id: id ?? 'custom:${_newId()}',
@@ -525,9 +559,7 @@ class DeviceStore {
   }
 }
 
-const _invalidLibrary = FormatException(
-  'Die gespeicherten Gerätedaten sind ungültig.',
-);
+const _invalidLibrary = FormatException('The saved device data is invalid.');
 final _customExerciseId = RegExp(r'^custom:[0-9a-f]{32}$');
 
 Map<String, Object?> _libraryRecord(Object? value) {
@@ -547,7 +579,9 @@ String? _libraryText(Object? value) {
 
 String _requiredName(String value) {
   final name = value.trim();
-  if (name.isEmpty) throw ArgumentError.value(value, 'name', 'Name fehlt.');
+  if (name.isEmpty) {
+    throw ArgumentError.value(value, 'name', 'A name is required.');
+  }
   return name;
 }
 

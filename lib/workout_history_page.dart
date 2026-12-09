@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'active_workout_page.dart' show showWorkoutSetCorrection;
+import 'app_language.dart';
 import 'device_data.dart';
 import 'exercise_catalog.dart';
 import 'training_plan_data.dart';
@@ -33,29 +34,33 @@ Future<List<WorkoutHistoryEntry>> loadWorkoutHistory(
         final exerciseId = source.exerciseId;
         final custom = customById[exerciseId];
         final exercise = catalog.find(exerciseId);
-        final exerciseName = custom?.name ?? exercise?.name;
-        final String name;
-        if (device == null) {
-          name = source.deviceId == null
-              ? custom?.name ?? source.name
-              : source.name;
-        } else if (exerciseName != null &&
-            exerciseId != null &&
-            (device.exerciseIds.length != 1 ||
-                !device.exerciseIds.contains(exerciseId))) {
-          name = '$exerciseName · ${device.name}';
-        } else {
-          name = device.name;
+        String nameFor(AppLanguage language) {
+          if (device == null) {
+            return (source.deviceId == null ? custom?.name : null) ??
+                source.nameFor(language);
+          }
+          final exerciseName = custom?.name ?? exercise?.nameFor(language);
+          if (exerciseName != null &&
+              exerciseId != null &&
+              (device.exerciseIds.length != 1 ||
+                  !device.exerciseIds.contains(exerciseId))) {
+            return '$exerciseName · ${device.name}';
+          }
+          return device.name;
         }
+
         return (
-          name: name,
+          englishName: nameFor(AppLanguage.english),
+          germanName: nameFor(AppLanguage.german),
           searchLabels: [
             ?device?.name,
             ?device?.manufacturer,
             ?device?.model,
-            ?exerciseName,
+            ?custom?.name,
             ?exercise?.englishName,
+            ?exercise?.name,
             ?exercise?.equipment,
+            ?exercise?.displayEquipment,
             ...?exercise?.aliases,
             ?custom?.equipment,
           ],
@@ -101,13 +106,14 @@ class WorkoutHistoryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final language = context.appLanguage;
     return Card.filled(
       margin: const EdgeInsets.only(bottom: 6),
       child: ListTile(
         leading: const Icon(Icons.history_rounded),
-        title: Text(entry.session.name),
+        title: Text(entry.session.nameFor(language)),
         subtitle: Text(
-          '${_localDateTime(entry._completedAt)}\n${entry._summary}',
+          '${formatWorkoutDateTime(entry._completedAt, language: language)}\n${entry._summary(language)}',
         ),
         isThreeLine: true,
         trailing: const Icon(Icons.chevron_right_rounded),
@@ -179,7 +185,9 @@ class _WorkoutHistoryPageState extends State<WorkoutHistoryPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Trainingsverlauf')),
+      appBar: AppBar(
+        title: Text(context.t('Workout history', 'Trainingsverlauf')),
+      ),
       body: SafeArea(
         top: false,
         child: Center(
@@ -190,22 +198,28 @@ class _WorkoutHistoryPageState extends State<WorkoutHistoryPage> {
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
                   return ListTile(
-                    title: const Text(
-                      'Der Verlauf konnte nicht geladen werden.',
+                    title: Text(
+                      context.t(
+                        'Could not load workout history.',
+                        'Der Trainingsverlauf konnte nicht geladen werden.',
+                      ),
                     ),
                     trailing: TextButton(
                       onPressed: _reloadHistory,
-                      child: const Text('Erneut versuchen'),
+                      child: Text(context.t('Try again', 'Erneut versuchen')),
                     ),
                   );
                 }
                 if (!snapshot.hasData) return const CircularProgressIndicator();
                 final entries = snapshot.requireData;
                 if (entries.isEmpty) {
-                  return const Padding(
-                    padding: EdgeInsets.all(24),
+                  return Padding(
+                    padding: const EdgeInsets.all(24),
                     child: Text(
-                      'Hier erscheinen deine abgeschlossenen Trainings.',
+                      context.t(
+                        'Completed workouts will appear here.',
+                        'Abgeschlossene Trainings erscheinen hier.',
+                      ),
                     ),
                   );
                 }
@@ -235,12 +249,12 @@ class _WorkoutHistoryPageState extends State<WorkoutHistoryPage> {
             textInputAction: TextInputAction.search,
             onSubmitted: (_) => FocusScope.of(context).unfocus(),
             decoration: InputDecoration(
-              labelText: 'Verlauf durchsuchen',
+              labelText: context.t('Search history', 'Verlauf durchsuchen'),
               prefixIcon: const Icon(Icons.search_rounded),
               suffixIcon: _search.text.isEmpty
                   ? null
                   : IconButton(
-                      tooltip: 'Suche leeren',
+                      tooltip: context.t('Clear search', 'Suche löschen'),
                       icon: const Icon(Icons.clear_rounded),
                       onPressed: () {
                         _search.clear();
@@ -252,10 +266,15 @@ class _WorkoutHistoryPageState extends State<WorkoutHistoryPage> {
         ),
         Expanded(
           child: matches.isEmpty
-              ? const Center(
+              ? Center(
                   child: Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Text('Keine passenden Einträge im Verlauf.'),
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      context.t(
+                        'No matching workouts.',
+                        'Keine passenden Trainings.',
+                      ),
+                    ),
                   ),
                 )
               : Scrollbar(
@@ -319,7 +338,20 @@ class _WorkoutHistoryDetailPageState extends State<_WorkoutHistoryDetailPage> {
       await action();
     } catch (error) {
       if (!mounted) return;
-      final message = error is StateError ? error.message : failure;
+      final message = switch (error) {
+        StateError(:final message)
+            when context.appLanguage == AppLanguage.english =>
+          message,
+        StateError(message: 'A workout is already in progress.') =>
+          'Es läuft bereits ein Training.',
+        StateError(message: 'Completed workout not found.') =>
+          'Das abgeschlossene Training wurde nicht gefunden.',
+        StateError(message: 'Set not found.') =>
+          'Der Satz wurde nicht gefunden.',
+        StateError(message: 'This set has not been completed.') =>
+          'Dieser Satz ist noch nicht abgeschlossen.',
+        _ => failure,
+      };
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
     } finally {
@@ -342,75 +374,103 @@ class _WorkoutHistoryDetailPageState extends State<_WorkoutHistoryDetailPage> {
     WorkoutExercise exercise,
     WorkoutSet set,
     int number,
-  ) => _runAction(() async {
-    final source = exercise.source;
-    final values = await showWorkoutSetCorrection(
-      context,
-      set: set,
-      number: number,
-      tracking: source.tracking,
-      loadMode: source.loadMode,
-    );
-    if (!mounted || values == null) return;
-    _update(
-      await saveWorkoutSetValues(
-        widget.store,
-        _session.id,
-        exercise.id,
-        set.id,
-        source.tracking,
-        values,
-      ),
-    );
-  }, 'Der Satz konnte nicht gespeichert werden.');
-
-  Future<void> _editCompletion() => _runAction(() async {
-    final timestamp = await showDialog<DateTime>(
-      context: context,
-      builder: (context) => _CompletionTimeDialog(
-        startedAt: _session.startedAt,
-        completedAt: _session.completedAt ?? _session.startedAt,
-      ),
-    );
-    if (!mounted || timestamp == null) return;
-    _update(await widget.store.updateCompletionTime(_session.id, timestamp));
-  }, 'Die Abschlusszeit konnte nicht gespeichert werden.');
-
-  Future<void> _deleteWorkout() => _runAction(() async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        scrollable: true,
-        title: const Text('Training löschen?'),
-        content: Text(
-          '„${_session.name}“ wird mit allen Sätzen aus dem Verlauf gelöscht.',
+  ) => _runAction(
+    () async {
+      final source = exercise.source;
+      final values = await showWorkoutSetCorrection(
+        context,
+        set: set,
+        number: number,
+        tracking: source.tracking,
+        loadMode: source.loadMode,
+      );
+      if (!mounted || values == null) return;
+      _update(
+        await saveWorkoutSetValues(
+          widget.store,
+          _session.id,
+          exercise.id,
+          set.id,
+          source.tracking,
+          values,
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Abbrechen'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: FilledButton.styleFrom(
-              backgroundColor: Theme.of(context).colorScheme.error,
-              foregroundColor: Theme.of(context).colorScheme.onError,
-            ),
-            child: const Text('Training löschen'),
-          ),
-        ],
-      ),
-    );
-    if (!mounted || confirmed != true) return;
-    await widget.store.deleteCompletedWorkout(_session.id);
-    widget.onChanged();
-    if (mounted) Navigator.of(context).pop();
-  }, 'Das Training konnte nicht gelöscht werden.');
+      );
+    },
+    context.t(
+      'Could not save the set.',
+      'Der Satz konnte nicht gespeichert werden.',
+    ),
+  );
 
-  Future<void> _resumeWorkout() => _runAction(() async {
-    final updated = await widget.store.reopenWorkout(_session.id);
-    if (mounted) Navigator.of(context).pop(updated);
-  }, 'Das Training konnte nicht fortgesetzt werden.');
+  Future<void> _editCompletion() => _runAction(
+    () async {
+      final timestamp = await showDialog<DateTime>(
+        context: context,
+        builder: (context) => _CompletionTimeDialog(
+          startedAt: _session.startedAt,
+          completedAt: _session.completedAt ?? _session.startedAt,
+        ),
+      );
+      if (!mounted || timestamp == null) return;
+      _update(await widget.store.updateCompletionTime(_session.id, timestamp));
+    },
+    context.t(
+      'Could not save the completion time.',
+      'Die Abschlusszeit konnte nicht gespeichert werden.',
+    ),
+  );
+
+  Future<void> _deleteWorkout() => _runAction(
+    () async {
+      final name = _session.nameFor(context.appLanguage);
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          scrollable: true,
+          title: Text(context.t('Delete workout?', 'Training löschen?')),
+          content: Text(
+            context.t(
+              '“$name” and its sets will be deleted from your history.',
+              '„$name“ und alle zugehörigen Sätze werden aus deinem Verlauf gelöscht.',
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(context.t('Cancel', 'Abbrechen')),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              style: FilledButton.styleFrom(
+                backgroundColor: Theme.of(context).colorScheme.error,
+                foregroundColor: Theme.of(context).colorScheme.onError,
+              ),
+              child: Text(context.t('Delete workout', 'Training löschen')),
+            ),
+          ],
+        ),
+      );
+      if (!mounted || confirmed != true) return;
+      await widget.store.deleteCompletedWorkout(_session.id);
+      widget.onChanged();
+      if (mounted) Navigator.of(context).pop();
+    },
+    context.t(
+      'Could not delete the workout.',
+      'Das Training konnte nicht gelöscht werden.',
+    ),
+  );
+
+  Future<void> _resumeWorkout() => _runAction(
+    () async {
+      final updated = await widget.store.reopenWorkout(_session.id);
+      if (mounted) Navigator.of(context).pop(updated);
+    },
+    context.t(
+      'Could not resume the workout.',
+      'Das Training konnte nicht fortgesetzt werden.',
+    ),
+  );
 
   void _handleAction(_WorkoutHistoryAction action) {
     switch (action) {
@@ -425,30 +485,40 @@ class _WorkoutHistoryDetailPageState extends State<_WorkoutHistoryDetailPage> {
 
   @override
   Widget build(BuildContext context) {
+    final language = context.appLanguage;
     final entry = WorkoutHistoryEntry._(_session, widget.entry._sources);
     final exercises = entry._completedExercises;
     return PopScope(
       canPop: !_busy,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(_session.name),
+          title: Text(_session.nameFor(language)),
           actions: [
             PopupMenuButton<_WorkoutHistoryAction>(
               enabled: !_busy,
-              tooltip: 'Trainingsoptionen',
+              tooltip: language.text('Workout options', 'Trainingsoptionen'),
               onSelected: _handleAction,
-              itemBuilder: (context) => const [
+              itemBuilder: (context) => [
                 PopupMenuItem(
                   value: _WorkoutHistoryAction.editCompletion,
-                  child: Text('Abschlusszeit bearbeiten'),
+                  child: Text(
+                    language.text(
+                      'Edit completion time',
+                      'Abschlusszeit bearbeiten',
+                    ),
+                  ),
                 ),
                 PopupMenuItem(
                   value: _WorkoutHistoryAction.resume,
-                  child: Text('Training fortsetzen'),
+                  child: Text(
+                    language.text('Resume workout', 'Training fortsetzen'),
+                  ),
                 ),
                 PopupMenuItem(
                   value: _WorkoutHistoryAction.delete,
-                  child: Text('Training löschen'),
+                  child: Text(
+                    language.text('Delete workout', 'Training löschen'),
+                  ),
                 ),
               ],
             ),
@@ -464,14 +534,21 @@ class _WorkoutHistoryDetailPageState extends State<_WorkoutHistoryDetailPage> {
                 itemCount: exercises.length + 1,
                 itemBuilder: (context, index) {
                   if (index == 0) {
+                    final date = formatWorkoutDateTime(
+                      entry._completedAt,
+                      language: language,
+                    );
+                    final completed = language.text(
+                      'Completed on $date',
+                      'Abgeschlossen am $date',
+                    );
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Padding(
                           padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
                           child: Text(
-                            'Abgeschlossen am ${_localDateTime(entry._completedAt)}\n'
-                            '${entry._summary}',
+                            '$completed\n${entry._summary(language)}',
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
                         ),
@@ -481,7 +558,11 @@ class _WorkoutHistoryDetailPageState extends State<_WorkoutHistoryDetailPage> {
                     );
                   }
                   final exercise = exercises[index - 1];
-                  return _exerciseCard(entry._nameOf(exercise), exercise);
+                  return _exerciseCard(
+                    entry._nameOf(exercise, language),
+                    exercise,
+                    language,
+                  );
                 },
               ),
             ),
@@ -491,7 +572,11 @@ class _WorkoutHistoryDetailPageState extends State<_WorkoutHistoryDetailPage> {
     );
   }
 
-  Widget _exerciseCard(String name, WorkoutExercise exercise) {
+  Widget _exerciseCard(
+    String name,
+    WorkoutExercise exercise,
+    AppLanguage language,
+  ) {
     final sets = exercise.sets.where((set) => set.completed).toList();
     final change = _progress.exerciseChanges[exercise.id];
     return Card.filled(
@@ -528,19 +613,23 @@ class _WorkoutHistoryDetailPageState extends State<_WorkoutHistoryDetailPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Satz ${index + 1}',
+                          language.text(
+                            'Set ${index + 1}',
+                            'Satz ${index + 1}',
+                          ),
                           style: Theme.of(context).textTheme.bodyLarge,
                         ),
                         Text(
                           formatWorkoutSet(
                             set,
                             loadMode: exercise.source.loadMode,
+                            language: language,
                           ),
                         ),
                       ],
                     ),
                     Text(
-                      'Korrigieren',
+                      language.text('Edit', 'Korrigieren'),
                       style: Theme.of(context).textTheme.labelLarge?.copyWith(
                         color: _busy
                             ? null
@@ -597,9 +686,9 @@ class _CompletionTimeDialogState extends State<_CompletionTimeDialog> {
       initialDate: _date,
       firstDate: first,
       lastDate: last,
-      helpText: 'Abschlussdatum wählen',
-      cancelText: 'Abbrechen',
-      confirmText: 'Übernehmen',
+      helpText: context.t('Choose completion date', 'Abschlussdatum wählen'),
+      cancelText: context.t('Cancel', 'Abbrechen'),
+      confirmText: context.t('Apply', 'Übernehmen'),
     );
     if (!mounted || date == null) return;
     setState(() {
@@ -618,8 +707,10 @@ class _CompletionTimeDialogState extends State<_CompletionTimeDialog> {
         minute < 0 ||
         minute > 59) {
       setState(() {
-        _error =
-            'Gib eine Stunde von 00 bis 23 und eine Minute von 00 bis 59 ein.';
+        _error = context.t(
+          'Enter an hour from 00 to 23 and a minute from 00 to 59.',
+          'Gib eine Stunde von 00 bis 23 und eine Minute von 00 bis 59 ein.',
+        );
       });
       return;
     }
@@ -627,7 +718,10 @@ class _CompletionTimeDialogState extends State<_CompletionTimeDialog> {
     final selected = DateTime(_date.year, _date.month, _date.day, hour, minute);
     if (selected.hour != hour || selected.minute != minute) {
       setState(() {
-        _error = 'Diese Uhrzeit ist am gewählten Datum nicht verfügbar.';
+        _error = context.t(
+          'That time is unavailable on the selected date.',
+          'Diese Uhrzeit ist am gewählten Datum nicht verfügbar.',
+        );
       });
       return;
     }
@@ -646,7 +740,10 @@ class _CompletionTimeDialogState extends State<_CompletionTimeDialog> {
     final timestamp = startsInSelectedMinute ? start : selected;
     if (timestamp.isBefore(start) || timestamp.isAfter(DateTime.now())) {
       setState(() {
-        _error = 'Wähle eine Zeit zwischen Trainingsbeginn und jetzt.';
+        _error = context.t(
+          'Choose a time between the workout start and now.',
+          'Wähle eine Uhrzeit zwischen Trainingsbeginn und jetzt.',
+        );
       });
       return;
     }
@@ -670,23 +767,29 @@ class _CompletionTimeDialogState extends State<_CompletionTimeDialog> {
   @override
   Widget build(BuildContext context) {
     final fieldWidth = MediaQuery.textScalerOf(context).scale(56) + 36;
+    final date = formatWorkoutDate(_date, language: context.appLanguage);
     return AlertDialog(
       scrollable: true,
-      title: const Text('Abschlusszeit bearbeiten'),
+      title: Text(
+        context.t('Edit completion time', 'Abschlusszeit bearbeiten'),
+      ),
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           OutlinedButton.icon(
             onPressed: _pickDate,
             icon: const Icon(Icons.calendar_today_outlined),
-            label: Text('Datum: ${_localDate(_date)}'),
+            label: Text(context.t('Date: $date', 'Datum: $date')),
           ),
           const SizedBox(height: 6),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
-              SizedBox(width: fieldWidth, child: _timeField(_hour, 'Stunde')),
+              SizedBox(
+                width: fieldWidth,
+                child: _timeField(_hour, context.t('Hour', 'Stunde')),
+              ),
               SizedBox(width: fieldWidth, child: _timeField(_minute, 'Minute')),
             ],
           ),
@@ -702,15 +805,22 @@ class _CompletionTimeDialogState extends State<_CompletionTimeDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Abbrechen'),
+          child: Text(context.t('Cancel', 'Abbrechen')),
         ),
-        FilledButton(onPressed: _save, child: const Text('Speichern')),
+        FilledButton(
+          onPressed: _save,
+          child: Text(context.t('Save', 'Speichern')),
+        ),
       ],
     );
   }
 }
 
-typedef _SourceInfo = ({String name, List<String> searchLabels});
+typedef _SourceInfo = ({
+  String englishName,
+  String germanName,
+  List<String> searchLabels,
+});
 
 class WorkoutHistoryEntry {
   WorkoutHistoryEntry._(this.session, this._sources);
@@ -724,29 +834,40 @@ class WorkoutHistoryEntry {
       .where((exercise) => exercise.sets.any((set) => set.completed))
       .toList();
 
-  String get _summary {
+  String _summary(AppLanguage language) {
     final exercises = _completedExercises.length;
     final sets = _completedExercises.fold<int>(
       0,
       (total, exercise) =>
           total + exercise.sets.where((set) => set.completed).length,
     );
-    final exerciseLabel = exercises == 1 ? '1 Übung' : '$exercises Übungen';
-    final setLabel = sets == 1 ? '1 Satz' : '$sets Sätze';
+    final exerciseLabel = exercises == 1
+        ? language.text('1 exercise', '1 Übung')
+        : language.text('$exercises exercises', '$exercises Übungen');
+    final setLabel = sets == 1
+        ? language.text('1 set', '1 Satz')
+        : language.text('$sets sets', '$sets Sätze');
     return '$exerciseLabel · $setLabel';
   }
 
-  String _nameOf(WorkoutExercise exercise) =>
-      _sources[exercise.id]?.name ?? exercise.source.name;
+  String _nameOf(WorkoutExercise exercise, AppLanguage language) {
+    final source = _sources[exercise.id];
+    return source == null
+        ? exercise.source.nameFor(language)
+        : language.text(source.englishName, source.germanName);
+  }
 
   late final _searchText = normalizeCatalogSearch(
     {
       session.name,
-      _localDateTime(_completedAt),
-      _localDate(session.startedAt),
+      for (final language in AppLanguage.values) ...[
+        session.nameFor(language),
+        formatWorkoutDateTime(_completedAt, language: language),
+        formatWorkoutDate(session.startedAt, language: language),
+      ],
       for (final exercise in _completedExercises) ...[
         exercise.source.name,
-        _nameOf(exercise),
+        for (final language in AppLanguage.values) _nameOf(exercise, language),
         ...?_sources[exercise.id]?.searchLabels,
       ],
     }.join(' '),
@@ -768,16 +889,6 @@ List<WorkoutHistoryEntry> _buildHistory(
       }),
   ];
   return entries..sort((a, b) => b._completedAt.compareTo(a._completedAt));
-}
-
-String _localDate(DateTime value) {
-  final date = value.toLocal();
-  return '${_twoDigits(date.day)}.${_twoDigits(date.month)}.${date.year}';
-}
-
-String _localDateTime(DateTime value) {
-  final date = value.toLocal();
-  return '${_localDate(date)} · ${_twoDigits(date.hour)}:${_twoDigits(date.minute)} Uhr';
 }
 
 String _twoDigits(int number) => number.toString().padLeft(2, '0');

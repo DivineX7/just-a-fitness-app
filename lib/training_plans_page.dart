@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'app_language.dart';
 import 'training_plan_data.dart';
 import 'training_plan_editor.dart';
 
@@ -75,7 +76,10 @@ class _TrainingPlansPageState extends State<TrainingPlansPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Trainingspläne')),
+      appBar: AppBar(
+        title: Text(context.t('Workout plans', 'Trainingspläne')),
+        actions: const [AppLanguageButton()],
+      ),
       body: SafeArea(
         top: false,
         child: Center(
@@ -92,7 +96,12 @@ class _TrainingPlansPageState extends State<TrainingPlansPage> {
     if (_loading) return const CircularProgressIndicator();
     if (_loadFailed) {
       return ListTile(
-        title: const Text('Trainingspläne konnten nicht geladen werden.'),
+        title: Text(
+          context.t(
+            'Could not load workout plans.',
+            'Trainingspläne konnten nicht geladen werden.',
+          ),
+        ),
         trailing: TextButton(
           onPressed: () {
             setState(() {
@@ -101,7 +110,7 @@ class _TrainingPlansPageState extends State<TrainingPlansPage> {
             });
             _loadPlans();
           },
-          child: const Text('Erneut versuchen'),
+          child: Text(context.t('Try again', 'Erneut versuchen')),
         ),
       );
     }
@@ -115,7 +124,9 @@ class _TrainingPlansPageState extends State<TrainingPlansPage> {
             child: FilledButton.icon(
               onPressed: () => _editPlan(),
               icon: const Icon(Icons.add_rounded),
-              label: const Text('Trainingsplan erstellen'),
+              label: Text(
+                context.t('Create workout plan', 'Trainingsplan erstellen'),
+              ),
             ),
           );
         }
@@ -128,7 +139,9 @@ class _TrainingPlansPageState extends State<TrainingPlansPage> {
             leading: const Icon(Icons.calendar_today_outlined),
             title: Text(plan.name),
             subtitle: Text(
-              dayCount == 1 ? '1 Trainingstag' : '$dayCount Trainingstage',
+              dayCount == 1
+                  ? context.t('1 session', '1 Einheit')
+                  : context.t('$dayCount sessions', '$dayCount Einheiten'),
             ),
             trailing: const Icon(Icons.chevron_right_rounded),
             onTap: () => _editPlan(plan),

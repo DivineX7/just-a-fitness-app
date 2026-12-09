@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 
+import 'app_language.dart';
 import 'backup_page.dart';
 import 'backup_service.dart';
 import 'custom_exercise_form.dart';
@@ -19,27 +21,90 @@ import 'training_plan_data.dart';
 import 'training_plans_page.dart';
 import 'workout_data.dart';
 
-void main() {
-  runApp(FitnessApp(store: DeviceStore()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final languageStore = AppLanguageStore();
+  var language = AppLanguage.german;
+  try {
+    language = await languageStore.load();
+  } on IOException {
+    // The German default keeps the app usable if preferences cannot be read.
+  } on FormatException {
+    // Corrupt preferences fall back to German as well.
+  }
+  try {
+    await ExerciseCatalog.load();
+  } catch (_) {
+    // The catalog screen can retry if the bundled assets could not be loaded.
+  }
+  runApp(
+    FitnessApp(
+      store: DeviceStore(),
+      initialLanguage: language,
+      languageStore: languageStore,
+    ),
+  );
 }
 
-class FitnessApp extends StatelessWidget {
+class FitnessApp extends StatefulWidget {
   const FitnessApp({
     super.key,
     required this.store,
     this.planStore,
     this.workoutStore,
+    this.initialLanguage = AppLanguage.german,
+    this.languageStore,
   });
 
   final DeviceStore store;
   final TrainingPlanStore? planStore;
   final WorkoutStore? workoutStore;
+  final AppLanguage initialLanguage;
+  final AppLanguageStore? languageStore;
+
+  @override
+  State<FitnessApp> createState() => _FitnessAppState();
+}
+
+class _FitnessAppState extends State<FitnessApp> {
+  late AppLanguage _language = widget.initialLanguage;
+  final _messenger = GlobalKey<ScaffoldMessengerState>();
+
+  void _changeLanguage(AppLanguage language) {
+    if (_language == language) return;
+    setState(() => _language = language);
+    unawaited(_saveLanguage(language));
+  }
+
+  Future<void> _saveLanguage(AppLanguage language) async {
+    try {
+      await widget.languageStore?.save(language);
+    } catch (_) {
+      if (!mounted || _language != language) return;
+      _messenger.currentState?.showSnackBar(
+        SnackBar(
+          content: Text(
+            language.text(
+              'Could not save your language preference.',
+              'Die Spracheinstellung konnte nicht gespeichert werden.',
+            ),
+          ),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final colors = ColorScheme.fromSeed(seedColor: const Color(0xff205946));
     return MaterialApp(
-      title: 'Fitness-App',
+      title: 'Just Workout',
+      locale: Locale(_language.code),
+      supportedLocales: const [Locale('de'), Locale('en')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      scaffoldMessengerKey: _messenger,
+      builder: (context, child) =>
+          AppLanguageScope(onChanged: _changeLanguage, child: child!),
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
@@ -59,9 +124,9 @@ class FitnessApp extends StatelessWidget {
         ),
       ),
       home: _FitnessHome(
-        store: store,
-        planStore: planStore,
-        workoutStore: workoutStore,
+        store: widget.store,
+        planStore: widget.planStore,
+        workoutStore: widget.workoutStore,
       ),
     );
   }
@@ -144,25 +209,25 @@ class _FitnessHomeState extends State<_FitnessHome> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _destination,
         onDestinationSelected: (index) => setState(() => _destination = index),
-        destinations: const [
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.play_circle_outline_rounded),
-            selectedIcon: Icon(Icons.play_circle_fill_rounded),
-            label: 'Training',
+            icon: const Icon(Icons.play_circle_outline_rounded),
+            selectedIcon: const Icon(Icons.play_circle_fill_rounded),
+            label: context.t('Workout', 'Training'),
           ),
           NavigationDestination(
-            icon: Icon(Icons.calendar_today_outlined),
-            selectedIcon: Icon(Icons.calendar_month_rounded),
-            label: 'Pläne',
+            icon: const Icon(Icons.calendar_today_outlined),
+            selectedIcon: const Icon(Icons.calendar_month_rounded),
+            label: context.t('Plans', 'Pläne'),
           ),
           NavigationDestination(
-            icon: Icon(Icons.fitness_center_rounded),
-            label: 'Katalog',
+            icon: const Icon(Icons.fitness_center_rounded),
+            label: context.t('Catalog', 'Katalog'),
           ),
           NavigationDestination(
-            icon: Icon(Icons.save_outlined),
-            selectedIcon: Icon(Icons.save_rounded),
-            label: 'Sicherung',
+            icon: const Icon(Icons.save_outlined),
+            selectedIcon: const Icon(Icons.save_rounded),
+            label: context.t('Backup', 'Sicherung'),
           ),
         ],
       ),
@@ -259,7 +324,9 @@ class _CatalogPageState extends State<CatalogPage> {
       ),
       if (_filters.muscle.isNotEmpty)
         InputChip(
-          label: Text(exerciseMuscleLabel(_filters.muscle)),
+          label: Text(
+            exerciseMuscleLabel(_filters.muscle, language: context.appLanguage),
+          ),
           onDeleted: () => _applyFilters(
             ExerciseFilters(
               modality: _filters.modality,
@@ -269,7 +336,12 @@ class _CatalogPageState extends State<CatalogPage> {
         ),
       if (_filters.modality.isNotEmpty)
         InputChip(
-          label: Text(exerciseModalityLabels[_filters.modality]!),
+          label: Text(
+            exerciseModalityLabel(
+              _filters.modality,
+              language: context.appLanguage,
+            )!,
+          ),
           onDeleted: () => _applyFilters(
             ExerciseFilters(
               muscle: _filters.muscle,
@@ -279,7 +351,12 @@ class _CatalogPageState extends State<CatalogPage> {
         ),
       if (_filters.equipment.isNotEmpty)
         InputChip(
-          label: Text(exerciseEquipmentLabel(_filters.equipment)),
+          label: Text(
+            exerciseEquipmentLabel(
+              _filters.equipment,
+              language: context.appLanguage,
+            ),
+          ),
           onDeleted: () => _applyFilters(
             ExerciseFilters(
               muscle: _filters.muscle,
@@ -338,8 +415,13 @@ class _CatalogPageState extends State<CatalogPage> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Das Gerätefoto konnte nicht geladen werden.'),
+          SnackBar(
+            content: Text(
+              context.t(
+                'Could not load the device photo.',
+                'Das Gerätefoto konnte nicht geladen werden.',
+              ),
+            ),
           ),
         );
       }
@@ -393,8 +475,13 @@ class _CatalogPageState extends State<CatalogPage> {
       _search.clear();
       _updateSearch();
     }
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text('${device.name} gespeichert.')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          context.t('Saved ${device.name}.', '${device.name} gespeichert.'),
+        ),
+      ),
+    );
   }
 
   Future<void> _saveCustomExercise({CustomExercise? existingExercise}) async {
@@ -418,14 +505,19 @@ class _CatalogPageState extends State<CatalogPage> {
       _search.clear();
       _updateSearch();
     }
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text('${exercise.name} gespeichert.')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          context.t('Saved ${exercise.name}.', '${exercise.name} gespeichert.'),
+        ),
+      ),
+    );
   }
 
   void _selectExercise(CatalogExercise exercise) {
     Navigator.of(context).pop(
       PlanExerciseSource(
-        name: exercise.name,
+        name: exercise.displayName,
         exerciseId: exercise.id,
         tracking: exercise.details.tracking,
         loadMode: exercise.details.loadMode,
@@ -455,13 +547,16 @@ class _CatalogPageState extends State<CatalogPage> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
                 child: Text(
-                  'Übung am Gerät wählen',
+                  context.t(
+                    'Choose an exercise for this device',
+                    'Übung am Gerät wählen',
+                  ),
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
               for (final entry in exercises)
                 ListTile(
-                  title: Text(entry.name),
+                  title: Text(entry.nameFor(context.appLanguage)),
                   subtitle: Text(device.name),
                   onTap: () => Navigator.pop(context, entry),
                 ),
@@ -476,7 +571,7 @@ class _CatalogPageState extends State<CatalogPage> {
     Navigator.of(context).pop(
       PlanExerciseSource(
         name: exercise != null && device.exerciseIds.length > 1
-            ? '${exercise.name} · ${device.name}'
+            ? '${exercise.displayName} · ${device.name}'
             : device.name,
         deviceId: device.id,
         exerciseId: exercise?.id ?? device.exerciseId,
@@ -501,11 +596,11 @@ class _CatalogPageState extends State<CatalogPage> {
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
             children: [
               Text(
-                exercise.name,
+                exercise.nameFor(context.appLanguage),
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
               const SizedBox(height: 8),
-              Text(_exerciseSubtitle(exercise)),
+              Text(exercise.equipmentFor(context.appLanguage)),
               const SizedBox(height: 20),
               FilledButton.icon(
                 onPressed: () {
@@ -519,17 +614,25 @@ class _CatalogPageState extends State<CatalogPage> {
                 icon: const Icon(Icons.add),
                 label: Text(
                   widget.pickSource
-                      ? 'Übung auswählen'
-                      : 'Eigenes Gerät hinzufügen',
+                      ? context.t('Select exercise', 'Übung auswählen')
+                      : context.t(
+                          'Add a custom device',
+                          'Eigenes Gerät hinzufügen',
+                        ),
                 ),
               ),
               const SizedBox(height: 20),
               if (images.isEmpty)
-                const Text('Für diese Übung ist noch kein Bild im Katalog.'),
+                Text(
+                  context.t(
+                    'This exercise has no catalog image yet.',
+                    'Für diese Übung gibt es noch kein Katalogbild.',
+                  ),
+                ),
               for (final (index, image) in images.indexed) ...[
                 if (image.isMuscleMap) ...[
                   Text(
-                    'Muskelübersicht',
+                    context.t('Muscle diagram', 'Muskelgrafik'),
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   const SizedBox(height: 8),
@@ -541,10 +644,20 @@ class _CatalogPageState extends State<CatalogPage> {
                     height: 240,
                     fit: BoxFit.contain,
                     semanticLabel: image.isMuscleMap
-                        ? 'Muskelübersicht zu ${exercise.name}'
-                        : 'Übungsbild ${index + 1} von ${exercise.name}',
-                    errorBuilder: (_, _, _) =>
-                        const Text('Übungsbild konnte nicht geöffnet werden.'),
+                        ? context.t(
+                            'Muscle diagram for ${exercise.nameFor(context.appLanguage)}',
+                            'Muskelgrafik für ${exercise.nameFor(context.appLanguage)}',
+                          )
+                        : context.t(
+                            'Image ${index + 1} for ${exercise.nameFor(context.appLanguage)}',
+                            'Bild ${index + 1} für ${exercise.nameFor(context.appLanguage)}',
+                          ),
+                    errorBuilder: (_, _, _) => Text(
+                      context.t(
+                        'Could not open the exercise image.',
+                        'Das Übungsbild konnte nicht geöffnet werden.',
+                      ),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -557,7 +670,7 @@ class _CatalogPageState extends State<CatalogPage> {
               ..._exerciseDetails(context, exercise.details),
               if (images.isNotEmpty)
                 ExpansionTile(
-                  title: const Text('Bildquellen'),
+                  title: Text(context.t('Image credits', 'Bildquellen')),
                   childrenPadding: const EdgeInsets.only(bottom: 12),
                   children: [
                     for (final image in images)
@@ -602,7 +715,7 @@ class _CatalogPageState extends State<CatalogPage> {
                   _createDevice(existingDevice: device);
                 },
                 icon: const Icon(Icons.edit_outlined),
-                label: const Text('Gerät bearbeiten'),
+                label: Text(context.t('Edit device', 'Gerät bearbeiten')),
               ),
               if (photoPath != null) ...[
                 const SizedBox(height: 16),
@@ -612,9 +725,13 @@ class _CatalogPageState extends State<CatalogPage> {
                     File(photoPath),
                     height: 240,
                     fit: BoxFit.contain,
-                    semanticLabel: 'Foto von ${device.name}',
-                    errorBuilder: (_, _, _) =>
-                        const Text('Foto nicht verfügbar.'),
+                    semanticLabel: context.t(
+                      'Photo of ${device.name}',
+                      'Foto von ${device.name}',
+                    ),
+                    errorBuilder: (_, _, _) => Text(
+                      context.t('Photo unavailable.', 'Foto nicht verfügbar.'),
+                    ),
                   ),
                 ),
               ],
@@ -625,14 +742,14 @@ class _CatalogPageState extends State<CatalogPage> {
               if (exercises.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 Text(
-                  'Zugeordnete Übungen',
+                  context.t('Assigned exercises', 'Zugeordnete Übungen'),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 for (final exercise in exercises)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.fitness_center_rounded),
-                    title: Text(exercise.name),
+                    title: Text(exercise.nameFor(context.appLanguage)),
                   ),
               ],
             ],
@@ -686,15 +803,24 @@ class _CatalogPageState extends State<CatalogPage> {
       appBar: AppBar(
         title: Text(
           widget.replacementSource != null
-              ? 'Ersatzübung wählen'
+              ? context.t(
+                  'Choose a replacement exercise',
+                  'Ersatzübung auswählen',
+                )
               : widget.pickSource
-              ? 'Übung oder Gerät wählen'
-              : 'Geräte & Übungen',
+              ? context.t(
+                  'Choose an exercise or device',
+                  'Übung oder Gerät auswählen',
+                )
+              : context.t('Devices & exercises', 'Geräte & Übungen'),
         ),
         actions: [
           if (!widget.pickSource)
             IconButton(
-              tooltip: 'Quellen und Lizenzen',
+              tooltip: context.t(
+                'Sources and licenses',
+                'Quellen und Lizenzen',
+              ),
               icon: const Icon(Icons.info_outline_rounded),
               onPressed: () => Navigator.of(context).push<void>(
                 MaterialPageRoute(
@@ -702,6 +828,7 @@ class _CatalogPageState extends State<CatalogPage> {
                 ),
               ),
             ),
+          if (!widget.pickSource) const AppLanguageButton(),
         ],
       ),
       body: SafeArea(
@@ -718,12 +845,18 @@ class _CatalogPageState extends State<CatalogPage> {
                     onChanged: (_) => _updateSearch(),
                     textInputAction: TextInputAction.search,
                     decoration: InputDecoration(
-                      labelText: 'Übung oder Gerät suchen',
+                      labelText: context.t(
+                        'Search exercises or devices',
+                        'Übungen oder Geräte suchen',
+                      ),
                       prefixIcon: const Icon(Icons.search_rounded),
                       suffixIcon: query.isEmpty
                           ? null
                           : IconButton(
-                              tooltip: 'Suche leeren',
+                              tooltip: context.t(
+                                'Clear search',
+                                'Suche löschen',
+                              ),
                               onPressed: () {
                                 _search.clear();
                                 _updateSearch();
@@ -746,8 +879,11 @@ class _CatalogPageState extends State<CatalogPage> {
                             if (_loading) const LinearProgressIndicator(),
                             if (_loadFailed)
                               ListTile(
-                                title: const Text(
-                                  'Geräte und Übungen konnten nicht geladen werden.',
+                                title: Text(
+                                  context.t(
+                                    'Could not load devices and exercises.',
+                                    'Geräte und Übungen konnten nicht geladen werden.',
+                                  ),
                                 ),
                                 trailing: TextButton(
                                   onPressed: () {
@@ -757,7 +893,9 @@ class _CatalogPageState extends State<CatalogPage> {
                                     });
                                     _initialize();
                                   },
-                                  child: const Text('Erneut versuchen'),
+                                  child: Text(
+                                    context.t('Try again', 'Erneut versuchen'),
+                                  ),
                                 ),
                               ),
                             if (ready) ...[
@@ -766,8 +904,14 @@ class _CatalogPageState extends State<CatalogPage> {
                               if (noMatches) ...[
                                 Text(
                                   query.isEmpty
-                                      ? 'Keine Übungen für diese Filter.'
-                                      : 'Kein Treffer für „$query“.',
+                                      ? context.t(
+                                          'No exercises match these filters.',
+                                          'Zu diesen Filtern gibt es keine passenden Übungen.',
+                                        )
+                                      : context.t(
+                                          'No results for “$query”.',
+                                          'Keine Ergebnisse für „$query“.',
+                                        ),
                                 ),
                                 const SizedBox(height: 8),
                               ],
@@ -778,15 +922,21 @@ class _CatalogPageState extends State<CatalogPage> {
                                   OutlinedButton.icon(
                                     onPressed: () => _createDevice(),
                                     icon: const Icon(Icons.add_rounded),
-                                    label: const Text(
-                                      'Eigenes Gerät hinzufügen',
+                                    label: Text(
+                                      context.t(
+                                        'Add a custom device',
+                                        'Eigenes Gerät hinzufügen',
+                                      ),
                                     ),
                                   ),
                                   OutlinedButton.icon(
                                     onPressed: () => _saveCustomExercise(),
                                     icon: const Icon(Icons.add_rounded),
-                                    label: const Text(
-                                      'Eigene Übung hinzufügen',
+                                    label: Text(
+                                      context.t(
+                                        'Add a custom exercise',
+                                        'Eigene Übung hinzufügen',
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -794,7 +944,13 @@ class _CatalogPageState extends State<CatalogPage> {
                               const SizedBox(height: 12),
                             ],
                             if (suggestions.isNotEmpty) ...[
-                              _sectionTitle(context, 'Vorschläge zum Tausch'),
+                              _sectionTitle(
+                                context,
+                                context.t(
+                                  'Suggested replacements',
+                                  'Passende Ersatzübungen',
+                                ),
+                              ),
                               for (final item in suggestions)
                                 item.device == null
                                     ? _catalogEntry(item.exercise, ready)
@@ -805,7 +961,10 @@ class _CatalogPageState extends State<CatalogPage> {
                               const SizedBox(height: 12),
                             ],
                             if (remainingDevices.isNotEmpty)
-                              _sectionTitle(context, 'Meine Geräte'),
+                              _sectionTitle(
+                                context,
+                                context.t('My devices', 'Meine Geräte'),
+                              ),
                           ],
                         ),
                       ),
@@ -822,7 +981,10 @@ class _CatalogPageState extends State<CatalogPage> {
                         SliverPadding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           sliver: SliverToBoxAdapter(
-                            child: _sectionTitle(context, 'Meine Übungen'),
+                            child: _sectionTitle(
+                              context,
+                              context.t('My exercises', 'Meine Übungen'),
+                            ),
                           ),
                         ),
                         SliverPadding(
@@ -840,7 +1002,10 @@ class _CatalogPageState extends State<CatalogPage> {
                           sliver: SliverToBoxAdapter(
                             child: _sectionTitle(
                               context,
-                              'Übungskatalog · ${remainingExercises.length}',
+                              context.t(
+                                'Exercise catalog · ${remainingExercises.length}',
+                                'Übungskatalog · ${remainingExercises.length}',
+                              ),
                             ),
                           ),
                         ),
@@ -893,7 +1058,9 @@ class _CatalogPageState extends State<CatalogPage> {
     }
     candidates.sort((a, b) {
       final score = b.score.compareTo(a.score);
-      return score == 0 ? a.exercise.name.compareTo(b.exercise.name) : score;
+      return score == 0
+          ? a.exercise.displayName.compareTo(b.exercise.displayName)
+          : score;
     });
     return candidates.take(5).toList();
   }
@@ -905,14 +1072,18 @@ class _CatalogPageState extends State<CatalogPage> {
     final detail = _deviceSubtitle(device);
     final exerciseNames = switch (_deviceExercises(device).toList()) {
       [] => null,
-      [final exercise] => exercise.name,
-      final entries => '${entries.length} Übungen',
+      [final exercise] => exercise.nameFor(context.appLanguage),
+      final entries => context.t(
+        '${entries.length} exercises',
+        '${entries.length} Übungen',
+      ),
     };
     return _entry(
       title: device.name,
       subtitle: _joinDetails([
-        if (suggestedExercise != null) 'Eigenes Gerät',
-        suggestedExercise?.name ?? exerciseNames,
+        if (suggestedExercise != null)
+          context.t('Custom device', 'Eigenes Gerät'),
+        suggestedExercise?.nameFor(context.appLanguage) ?? exerciseNames,
         detail,
       ]),
       photoPath: device.photoPath,
@@ -921,7 +1092,10 @@ class _CatalogPageState extends State<CatalogPage> {
           : () => _showDevice(device),
       trailing: widget.pickSource
           ? IconButton(
-              tooltip: 'Gerätedetails ansehen',
+              tooltip: context.t(
+                'View device details',
+                'Gerätedetails ansehen',
+              ),
               icon: const Icon(Icons.info_outline_rounded),
               onPressed: () => _showDevice(device),
             )
@@ -936,7 +1110,7 @@ class _CatalogPageState extends State<CatalogPage> {
         ? () => _selectExercise(exercise.asCatalogExercise())
         : () => _saveCustomExercise(existingExercise: exercise),
     trailing: IconButton(
-      tooltip: 'Übung bearbeiten',
+      tooltip: context.t('Edit exercise', 'Übung bearbeiten'),
       icon: const Icon(Icons.edit_outlined),
       onPressed: () => _saveCustomExercise(existingExercise: exercise),
     ),
@@ -945,12 +1119,15 @@ class _CatalogPageState extends State<CatalogPage> {
   Widget _catalogEntry(CatalogExercise exercise, bool ready) {
     final images = _catalog?.imagesFor(exercise) ?? const <CatalogImage>[];
     return _entry(
-      title: exercise.name,
-      subtitle: _exerciseSubtitle(exercise),
+      title: exercise.nameFor(context.appLanguage),
+      subtitle: exercise.equipmentFor(context.appLanguage),
       imageAsset: images.isEmpty ? null : images.first.asset,
       trailing: widget.pickSource
           ? IconButton(
-              tooltip: 'Übungsdetails ansehen',
+              tooltip: context.t(
+                'View exercise details',
+                'Übungsdetails ansehen',
+              ),
               icon: const Icon(Icons.info_outline_rounded),
               onPressed: () => _showExercise(exercise),
             )
@@ -1057,20 +1234,34 @@ List<Widget> _exerciseDetails(
   final facts = [
     if (details.primaryMuscles.isNotEmpty)
       (
-        'Hauptmuskeln',
-        details.primaryMuscles.map(exerciseMuscleLabel).toSet().join(', '),
+        context.t('Primary muscles', 'Hauptmuskeln'),
+        details.primaryMuscles
+            .map((id) => exerciseMuscleLabel(id, language: context.appLanguage))
+            .toSet()
+            .join(', '),
       ),
     if (details.secondaryMuscles.isNotEmpty)
       (
-        'Nebenmuskeln',
-        details.secondaryMuscles.map(exerciseMuscleLabel).toSet().join(', '),
+        context.t('Secondary muscles', 'Nebenmuskeln'),
+        details.secondaryMuscles
+            .map((id) => exerciseMuscleLabel(id, language: context.appLanguage))
+            .toSet()
+            .join(', '),
       ),
-    if (exerciseDifficultyLabels[details.difficulty] case final difficulty?)
-      ('Schwierigkeit', difficulty),
+    if (exerciseDifficultyLabel(
+          details.difficulty,
+          language: context.appLanguage,
+        )
+        case final difficulty?)
+      (context.t('Difficulty', 'Schwierigkeit'), difficulty),
     if (details.setupEquipment.isNotEmpty)
       (
-        'Benötigtes Zubehör',
-        details.setupEquipment.map(exerciseEquipmentLabel).join(', '),
+        context.t('Required accessories', 'Benötigtes Zubehör'),
+        details.setupEquipment
+            .map(
+              (id) => exerciseEquipmentLabel(id, language: context.appLanguage),
+            )
+            .join(', '),
       ),
   ];
   return [
@@ -1082,11 +1273,6 @@ List<Widget> _exerciseDetails(
     ],
   ];
 }
-
-String _exerciseSubtitle(CatalogExercise exercise) => [
-  if (exercise.englishName != exercise.name) exercise.englishName,
-  if (exercise.equipment.isNotEmpty) exercise.equipment,
-].join(' · ');
 
 String? _deviceSubtitle(StudioDevice device) =>
     _joinDetails([device.manufacturer, device.model]);

@@ -1,47 +1,79 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-const _documents = [
-  (
-    title: 'OpenExerciseDB – Quelle und Änderungen',
-    asset: 'assets/catalog/NOTICE.md',
-  ),
-  (
-    title: 'OpenExerciseDB – Namensnennung',
-    asset: 'assets/catalog/OPENEXERCISEDB-ATTRIBUTION.md',
-  ),
-  (
-    title: 'Creative Commons BY-SA 4.0',
-    asset: 'assets/catalog/LICENSE-CC-BY-SA-4.0.txt',
-  ),
-  (
-    title: 'wger – Herkunft der Bilder',
-    asset: 'assets/catalog/wger-image-credits.txt',
-  ),
-  (
-    title: 'Open Exercise Art – Herkunft der Bilder',
-    asset: 'assets/catalog/open-exercise-art-credits.txt',
-  ),
-];
+import 'app_language.dart';
+
+const _documents =
+    <({String title, String germanTitle, String asset, String? germanAsset})>[
+      (
+        title: 'OpenExerciseDB – source and changes',
+        germanTitle: 'OpenExerciseDB – Quelle und Änderungen',
+        asset: 'assets/catalog/NOTICE.md',
+        germanAsset: 'assets/catalog/NOTICE.de.md',
+      ),
+      (
+        title: 'OpenExerciseDB – attribution',
+        germanTitle: 'OpenExerciseDB – Namensnennung',
+        asset: 'assets/catalog/OPENEXERCISEDB-ATTRIBUTION.md',
+        germanAsset: null,
+      ),
+      (
+        title: 'Creative Commons BY-SA 4.0',
+        germanTitle: 'Creative Commons BY-SA 4.0',
+        asset: 'assets/catalog/LICENSE-CC-BY-SA-4.0.txt',
+        germanAsset: null,
+      ),
+      (
+        title: 'wger – image credits',
+        germanTitle: 'wger – Herkunft der Bilder',
+        asset: 'assets/catalog/wger-image-credits.txt',
+        germanAsset: 'assets/catalog/wger-image-credits.de.txt',
+      ),
+      (
+        title: 'Open Exercise Art – image credits',
+        germanTitle: 'Open Exercise Art – Herkunft der Bilder',
+        asset: 'assets/catalog/open-exercise-art-credits.txt',
+        germanAsset: 'assets/catalog/open-exercise-art-credits.de.txt',
+      ),
+    ];
 
 class ExerciseCatalogCreditsPage extends StatelessWidget {
   const ExerciseCatalogCreditsPage({super.key});
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Quellen und Lizenzen')),
+    appBar: AppBar(
+      title: Text(context.t('Sources and licenses', 'Quellen und Lizenzen')),
+    ),
     body: FutureBuilder<AssetManifest>(
       future: AssetManifest.loadFromAssetBundle(rootBundle),
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return const Center(
-            child: Text('Quellen konnten nicht geladen werden.'),
+          return Center(
+            child: Text(
+              context.t(
+                'Could not load the sources.',
+                'Quellen konnten nicht geladen werden.',
+              ),
+            ),
           );
         }
         if (!snapshot.hasData) {
           return const Center(child: CircularProgressIndicator());
         }
         final assets = snapshot.requireData.listAssets().toSet();
+        final language = context.appLanguage;
+        final documents = [
+          for (final document in _documents)
+            (
+              title: language.text(document.title, document.germanTitle),
+              asset:
+                  language == AppLanguage.german &&
+                      assets.contains(document.germanAsset)
+                  ? document.germanAsset!
+                  : document.asset,
+            ),
+        ];
         return SafeArea(
           top: false,
           child: Center(
@@ -50,7 +82,7 @@ class ExerciseCatalogCreditsPage extends StatelessWidget {
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
-                  for (final document in _documents)
+                  for (final document in documents)
                     if (assets.contains(document.asset))
                       ListTile(
                         title: Text(document.title),
@@ -89,8 +121,13 @@ class _CreditDocumentPage extends StatelessWidget {
         future: rootBundle.loadString(asset),
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return const Center(
-              child: Text('Dokument konnte nicht geladen werden.'),
+            return Center(
+              child: Text(
+                context.t(
+                  'Could not load the document.',
+                  'Dokument konnte nicht geladen werden.',
+                ),
+              ),
             );
           }
           if (!snapshot.hasData) {

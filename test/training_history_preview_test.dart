@@ -25,16 +25,23 @@ void main() {
       ]);
       await _openTraining(tester, workouts);
 
-      final bar = tester.widget<AppBar>(find.byType(AppBar));
-      expect(bar.actions ?? const <Widget>[], isEmpty);
-      final plannedDay = find.text('Oberkörper A');
+      expect(
+        find.descendant(
+          of: find.byType(AppBar),
+          matching: find.byTooltip('Open full history'),
+        ),
+        findsNothing,
+      );
+      final plannedDay = find.widgetWithText(ListTile, 'Kraftplan');
+      expect(plannedDay, findsOneWidget);
+      expect(find.text('Oberkörper A'), findsNothing);
       final recent = find.text('Training 14');
       expect(recent, findsOneWidget);
       expect(
         tester.getTopLeft(recent).dy,
         greaterThan(tester.getBottomLeft(plannedDay).dy),
       );
-      expect(find.textContaining('14.12.2026 · 13:39 Uhr'), findsOneWidget);
+      expect(find.textContaining('Dec 14, 2026 · 13:39'), findsOneWidget);
       expect(find.text('Training 13'), findsOneWidget);
       expect(find.text('Rückentag B'), findsNothing);
 
@@ -45,12 +52,12 @@ void main() {
       tester.view.physicalSize = const Size(400, 660);
       await tester.pumpAndSettle();
 
-      final openHistory = find.byTooltip('Gesamten Verlauf öffnen');
+      final openHistory = find.byTooltip('Open full history');
       await tester.ensureVisible(openHistory);
       await tester.tap(openHistory);
       await tester.pumpAndSettle();
-      expect(find.text('Trainingsverlauf'), findsOneWidget);
-      final search = find.widgetWithText(TextField, 'Verlauf durchsuchen');
+      expect(find.text('Workout history'), findsOneWidget);
+      final search = find.widgetWithText(TextField, 'Search history');
       expect(search, findsOneWidget);
 
       final oldest = find.widgetWithText(ListTile, 'Rückentag B');
@@ -72,7 +79,7 @@ void main() {
       await tester.enterText(search, 'Latzug');
       await tester.pumpAndSettle();
       expect(oldest, findsOneWidget);
-      expect(find.textContaining('2 Übungen · 2 Sätze'), findsOneWidget);
+      expect(find.textContaining('2 exercises · 2 sets'), findsOneWidget);
       await tester.tap(oldest);
       await tester.pumpAndSettle();
       expect(find.text('Latzug am Fenster'), findsOneWidget);
@@ -80,6 +87,38 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('starts a numbered plan unit with its plan and day IDs', (
+    tester,
+  ) async {
+    final workouts = _MemoryWorkouts([]);
+    await _openTraining(
+      tester,
+      workouts,
+      plans: const [
+        TrainingPlan(
+          id: 'split-plan',
+          name: 'Kraftplan',
+          days: [
+            TrainingDay(id: 'empty-day', name: 'Leer'),
+            _plannedDay,
+          ],
+        ),
+      ],
+    );
+
+    final unit = find.widgetWithText(ListTile, 'Session 2');
+    expect(unit, findsOneWidget);
+    expect(find.text('Session 1'), findsNothing);
+    expect(find.text('Oberkörper A'), findsNothing);
+    await tester.tap(unit);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ActiveWorkoutPage), findsOneWidget);
+    expect(find.text('Kraftplan · Session 2'), findsOneWidget);
+    expect(workouts.active?.planId, 'split-plan');
+    expect(workouts.active?.dayId, _plannedDay.id);
+  });
 
   testWidgets(
     'shows corrected set values when reopening a session from the preview',
@@ -93,27 +132,24 @@ void main() {
       ]);
       await _openTraining(tester, workouts);
 
-      expect(find.byTooltip('Gesamten Verlauf öffnen'), findsNothing);
+      expect(find.byTooltip('Open full history'), findsNothing);
       final recent = find.text('Beintag 14');
       await tester.ensureVisible(recent);
       await tester.tap(recent);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Korrigieren'));
+      await tester.tap(find.text('Edit'));
       await tester.pumpAndSettle();
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'Wiederholungen'),
-        '11',
-      );
-      await tester.tap(find.text('Änderung speichern'));
+      await tester.enterText(find.widgetWithText(TextFormField, 'Reps'), '11');
+      await tester.tap(find.text('Save changes'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('11 Wdh.'), findsOneWidget);
+      expect(find.textContaining('11 reps'), findsOneWidget);
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       await tester.tap(recent);
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('11 Wdh.'), findsOneWidget);
-      expect(find.textContaining('13 Wdh.'), findsNothing);
+      expect(find.textContaining('11 reps'), findsOneWidget);
+      expect(find.textContaining('13 reps'), findsNothing);
     },
   );
 
@@ -130,15 +166,15 @@ void main() {
     ]);
     await _openTraining(tester, workouts);
 
-    final openHistory = find.byTooltip('Gesamten Verlauf öffnen');
+    final openHistory = find.byTooltip('Open full history');
     await tester.ensureVisible(openHistory);
     await tester.tap(openHistory);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Training 14'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Trainingsoptionen'));
+    await tester.tap(find.byTooltip('Workout options'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Training fortsetzen'));
+    await tester.tap(find.text('Resume workout'));
     await tester.pumpAndSettle();
 
     expect(find.byType(ActiveWorkoutPage), findsOneWidget);
@@ -153,13 +189,19 @@ void main() {
 
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    expect(find.text('Laufendes Training'), findsOneWidget);
-    expect(find.text('Trainingsverlauf'), findsNothing);
+    expect(find.text('Workout in progress'), findsOneWidget);
+    expect(find.text('Workout history'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }
 
-Future<void> _openTraining(WidgetTester tester, WorkoutStore workouts) async {
+Future<void> _openTraining(
+  WidgetTester tester,
+  WorkoutStore workouts, {
+  List<TrainingPlan> plans = const [
+    TrainingPlan(id: 'plan', name: 'Kraftplan', days: [_plannedDay]),
+  ],
+}) async {
   tester.view.physicalSize = const Size(400, 660);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
@@ -167,7 +209,7 @@ Future<void> _openTraining(WidgetTester tester, WorkoutStore workouts) async {
   await tester.pumpWidget(
     MaterialApp(
       home: TrainingPage(
-        planStore: _MemoryPlans(),
+        planStore: _MemoryPlans(plans),
         workoutStore: workouts,
         selectExercise: (_) async => null,
         openPlans: () {},
@@ -205,31 +247,26 @@ WorkoutExercise _recordedExercise(String key, String name) => WorkoutExercise(
   sets: [WorkoutSet(id: 'set-$key', reps: 13, weightKg: 65, completed: true)],
 );
 
-class _MemoryPlans extends TrainingPlanStore {
-  @override
-  Future<List<TrainingPlan>> load() async => const [
-    TrainingPlan(
-      id: 'plan',
-      name: 'Kraftplan',
-      days: [
-        TrainingDay(
-          id: 'day',
-          name: 'Oberkörper A',
-          exercises: [
-            PlannedExercise(
-              id: 'plan-entry',
-              source: PlanExerciseSource(
-                name: 'Bankdrücken',
-                exerciseId: 'bench',
-              ),
-              sets: 3,
-              reps: 10,
-            ),
-          ],
-        ),
-      ],
+const _plannedDay = TrainingDay(
+  id: 'day',
+  name: 'Oberkörper A',
+  exercises: [
+    PlannedExercise(
+      id: 'plan-entry',
+      source: PlanExerciseSource(name: 'Bankdrücken', exerciseId: 'bench'),
+      sets: 3,
+      reps: 10,
     ),
-  ];
+  ],
+);
+
+class _MemoryPlans extends TrainingPlanStore {
+  _MemoryPlans(this.plans);
+
+  final List<TrainingPlan> plans;
+
+  @override
+  Future<List<TrainingPlan>> load() async => plans;
 }
 
 class _MemoryWorkouts extends WorkoutStore {
@@ -241,6 +278,23 @@ class _MemoryWorkouts extends WorkoutStore {
   @override
   Future<WorkoutData> load() async =>
       WorkoutData(active: active, history: List.unmodifiable(history));
+
+  @override
+  Future<WorkoutSession> start({
+    TrainingDay? day,
+    String? planId,
+    String? sessionName,
+  }) async {
+    final session = WorkoutSession(
+      id: 'planned-workout',
+      name: sessionName ?? day?.name ?? 'Free workout',
+      planId: planId,
+      dayId: day?.id,
+      startedAt: DateTime(2026, 12, 14),
+    );
+    active = session;
+    return session;
+  }
 
   @override
   Future<WorkoutSession> reopenWorkout(String sessionId) async {

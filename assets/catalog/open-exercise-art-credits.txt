@@ -1,15 +1,15 @@
 Open Exercise Art / Alex Mollard
 
-Quelle
+Source
 https://github.com/AlexMollard/Open-Exercise-Art/tree/0f11ea4680746970e58b83448cdcdb64e4fc2793
 
-Lizenz
+License
 Creative Commons Attribution-ShareAlike 4.0 International
 https://creativecommons.org/licenses/by-sa/4.0/
 
-Die KI-Illustrationen stammen aus Open Exercise Art und wurden von Alex Mollard geprüft. Die Fitness-App führt die Originalgrafiken als 512-Pixel-PNGs mit graphitfarbenen Linien und transparentem Hintergrund. Posen und Geräte bleiben in der Grafik erhalten. Für diese Bearbeitung gilt dieselbe Lizenz.
+These AI illustrations are from Open Exercise Art and were reviewed by Alex Mollard. The app includes the original artwork as 512-pixel PNGs with graphite-colored lines and a transparent background. The poses and equipment are preserved. The same license applies to these adaptations.
 
-Originaldateien je Übung
+Original files by exercise
 355 · Lat Pulldown (Straight Back)
 https://github.com/AlexMollard/Open-Exercise-Art/blob/0f11ea4680746970e58b83448cdcdb64e4fc2793/png/lat-pulldown.png
 
