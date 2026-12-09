@@ -16,6 +16,7 @@ import java.io.OutputStream
 
 class MainActivity : FlutterActivity() {
     private var documentsChannel: MethodChannel? = null
+    private var externalLinksChannel: MethodChannel? = null
     private var pendingDocument: DocumentRequest? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -26,15 +27,40 @@ class MainActivity : FlutterActivity() {
         ).apply {
             setMethodCallHandler(::pickDocument)
         }
+        externalLinksChannel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "de.fitnessapp.fitness_app/external_links",
+        ).apply {
+            setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "openWebsite" -> result.success(openWebsite())
+                    else -> result.notImplemented()
+                }
+            }
+        }
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         documentsChannel?.setMethodCallHandler(null)
         documentsChannel = null
+        externalLinksChannel?.setMethodCallHandler(null)
+        externalLinksChannel = null
         val request = pendingDocument
         pendingDocument = null
         if (request != null && !request.transferring) removeTemporaryDocument(request.file)
         super.cleanUpFlutterEngine(flutterEngine)
+    }
+
+    private fun openWebsite(): Boolean {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://divine-labs.link/"))
+        return try {
+            startActivity(intent)
+            true
+        } catch (_: ActivityNotFoundException) {
+            false
+        } catch (_: SecurityException) {
+            false
+        }
     }
 
     @Suppress("DEPRECATION")

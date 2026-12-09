@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 
+import 'about_page.dart';
 import 'app_language.dart';
 import 'backup_page.dart';
 import 'backup_service.dart';
@@ -13,7 +14,6 @@ import 'device_data.dart';
 import 'device_form.dart';
 import 'device_photo.dart';
 import 'exercise_catalog.dart';
-import 'exercise_catalog_credits.dart';
 import 'exercise_catalog_details.dart';
 import 'exercise_filter_dialog.dart';
 import 'training_page.dart';
@@ -817,15 +817,10 @@ class _CatalogPageState extends State<CatalogPage> {
         actions: [
           if (!widget.pickSource)
             IconButton(
-              tooltip: context.t(
-                'Sources and licenses',
-                'Quellen und Lizenzen',
-              ),
+              tooltip: context.t('About Just Workout', 'Über Just Workout'),
               icon: const Icon(Icons.info_outline_rounded),
               onPressed: () => Navigator.of(context).push<void>(
-                MaterialPageRoute(
-                  builder: (_) => const ExerciseCatalogCreditsPage(),
-                ),
+                MaterialPageRoute(builder: (_) => const AboutPage()),
               ),
             ),
           if (!widget.pickSource) const AppLanguageButton(),
