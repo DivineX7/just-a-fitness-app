@@ -4,8 +4,6 @@
 
 Android prototype with a searchable offline catalog and support for custom gym equipment. Equipment entries and optional photos are stored in the app's private storage.
 
-See the [roadmap](UMSETZUNGSPLAN.md) for planned features.
-
 ## Design philosophy
 
 Just Workout is an ad-free, offline workout tracker built around minimalist product design. Every feature should make it easier to plan a workout, log a set, review progress, or take your training data to a new device.
