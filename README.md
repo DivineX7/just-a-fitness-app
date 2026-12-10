@@ -2,9 +2,9 @@
 
 <img src="assets/branding/just_workout_logo.png" alt="Just Workout" width="480" />
 
-Android-Prototyp mit durchsuchbarem Offline-Katalog und eigenen Studiogeräten. Geräte und optionale Fotos werden im privaten App-Speicher gespeichert.
+Android prototype with a searchable offline catalog and support for custom gym equipment. Equipment entries and optional photos are stored in the app's private storage.
 
-Die geplanten Funktionen stehen im [Umsetzungsplan](UMSETZUNGSPLAN.md).
+See the [roadmap](UMSETZUNGSPLAN.md) for planned features.
 
 ## Design philosophy
 
