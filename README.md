@@ -15,9 +15,9 @@ Privacy by design guides how the app handles your data. You can start without an
 I maintain the source code on [GitHub](https://github.com/DivineX7/just-a-fitness-app) and welcome ideas, feedback, and contributions.
 You can find my other projects on [Divine Labs](https://divine-labs.link/).
 
-## Android aus einem frischen Checkout bauen
+## Build the Android app from a fresh checkout
 
-Der Android-Build wurde mit Flutter 3.50.2, JDK 21 und Android SDK 36 geprüft. Richte Flutter und das Android-SDK ein. Die folgenden Befehle gelten im Projektordner.
+The Android build was verified with Flutter 3.50.2, JDK 21, and Android SDK 36. Set up Flutter and the Android SDK, then run these commands from the project directory.
 
 ```powershell
 flutter pub get
@@ -26,9 +26,9 @@ flutter test
 flutter build apk --release
 ```
 
-## Android mit den lokalen Windows-Werkzeugen bauen
+## Build the Android app with local Windows tools
 
-Flutter, OpenJDK und das Android-SDK liegen auf dem eingerichteten Rechner unter `.local-tools`. Die folgenden Einstellungen gelten für die aktuelle PowerShell-Sitzung im Projektordner.
+On the configured Windows machine, Flutter, OpenJDK, and the Android SDK are in `.local-tools`. Run the following in a PowerShell session from the project directory. The environment settings apply to that session.
 
 ```powershell
 $fitnessTools = Join-Path (Get-Location).Path '.local-tools'
@@ -46,4 +46,4 @@ $env:FLUTTER_SUPPRESS_ANALYTICS = 'true'
 & $fitnessFlutter build apk --release
 ```
 
-Die APK für den lokalen Test liegt nach dem Build unter `build/app/outputs/flutter-apk/app-release.apk`.
+After the build, the APK for local testing is available at `build/app/outputs/flutter-apk/app-release.apk`.
